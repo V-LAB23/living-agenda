@@ -28,6 +28,7 @@
       --muted: #AEB6AB;
       --green: #59C785;
       --border: #454C43;
+      --error: #ED6B70;
     }
 
     * {
@@ -51,7 +52,7 @@
     }
 
     .card {
-      padding: 40px 32px;
+      padding: 40px 30px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 28px;
@@ -97,7 +98,7 @@
     }
 
     .clock {
-      margin-top: 32px;
+      margin-top: 30px;
       font-weight: 700;
       font-size: 60px;
       line-height: 1;
@@ -118,6 +119,24 @@
       margin-top: 12px;
     }
 
+    .separator {
+      height: 1px;
+      background: var(--border);
+      margin: 26px 0;
+    }
+
+    .login-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    #google-button {
+      display: flex;
+      justify-content: center;
+      min-height: 44px;
+    }
+
     .status {
       display: flex;
       align-items: center;
@@ -128,14 +147,91 @@
       background: #243E2E;
       color: #A6EDBD;
       font-size: 12px;
-      margin-top: 32px;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+    .status.error {
+      background: #482B30;
+      color: #FFD3D5;
     }
 
     .dot {
+      flex-shrink: 0;
       width: 7px;
       height: 7px;
-      background: var(--green);
+      background: currentColor;
       border-radius: 50%;
+    }
+
+    .account {
+      background: #252A24;
+      border: 1px solid var(--border);
+      padding: 20px;
+      border-radius: 16px;
+      margin-top: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      margin-bottom: 12px;
+      background: var(--green);
+      display: inline-grid;
+      place-items: center;
+      color: #173321;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .account-name {
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .account-email {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .account-note {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+      margin-top: 15px;
+    }
+
+    .logout {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #40463D;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 16px;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .logout:hover {
+      background: #50584D;
+    }
+
+    .logout:active {
+      transform: scale(.97);
+    }
+
+    .privacy {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 20px;
     }
 
     footer {
@@ -143,6 +239,10 @@
       font-size: 11px;
       color: var(--muted);
       margin-top: 20px;
+    }
+
+    [hidden] {
+      display: none !important;
     }
 
     @keyframes enter {
@@ -156,10 +256,32 @@
       }
     }
 
+    @media (max-width: 420px) {
+
+      body {
+        padding: 16px;
+      }
+
+      .card {
+        padding: 30px 20px;
+      }
+
+      .clock {
+        font-size: 52px;
+      }
+
+    }
+
     @media (prefers-reduced-motion: reduce) {
+
       .shell {
         animation: none;
       }
+
+      * {
+        transition: none !important;
+      }
+
     }
 
   </style>
@@ -172,6 +294,7 @@
     <section class="card">
 
       <div class="logo">
+
         <svg viewBox="0 0 24 24"
              fill="none"
              stroke="currentColor"
@@ -188,6 +311,7 @@
           <path d="m8 15 3 3 5-5"/>
 
         </svg>
+
       </div>
 
       <div class="eyebrow">
@@ -197,8 +321,8 @@
       <h1>Living Agenda</h1>
 
       <div class="description">
-        Version 2.0<br>
-        Frontend initialization
+        Agenda Pimpinan<br>
+        Version 2.0
       </div>
 
       <div class="clock">
@@ -211,39 +335,115 @@
         Asia/Jakarta
       </div>
 
-      <div class="status">
+      <div class="separator"></div>
+
+      <section id="login-section">
+
+        <div class="login-title">
+          Masuk untuk melanjutkan
+        </div>
+
+        <div id="google-button"></div>
+
+      </section>
+
+      <section class="account"
+               id="account-section"
+               hidden>
+
+        <div class="avatar" id="avatar">
+          G
+        </div>
+
+        <div class="account-name"
+             id="account-name"></div>
+
+        <div class="account-email"
+             id="account-email"></div>
+
+        <div class="account-note">
+          Kredensial Google diterima.
+          Verifikasi identitas dan hak akses
+          oleh backend belum diaktifkan.
+        </div>
+
+        <button class="logout"
+                id="logout">
+          Keluar dari aplikasi
+        </button>
+
+      </section>
+
+      <div class="status" id="status">
+
         <span class="dot"></span>
-        Frontend online · Backend not connected
+
+        <span id="status-text"
+              role="status"
+              aria-live="polite">
+          Memuat Google Sign-In...
+        </span>
+
+      </div>
+
+      <div class="privacy">
+        Akses data kedinasan belum diaktifkan
       </div>
 
     </section>
 
     <footer>
-      Development Build · V2.0
+      Development Build · Authentication Test
     </footer>
 
   </main>
 
+
   <script>
 
-    const timezone = 'Asia/Jakarta';
+    /* ===================================
+       1. CONFIGURATION
+    =================================== */
+
+    const CONFIG = Object.freeze({
+
+      CLIENT_ID:
+        '609173932515-j5p4715973eo6j28e80svhjmi8v4d2me.apps.googleusercontent.com',
+
+      TIMEZONE: 'Asia/Jakarta',
+
+      MODE: 'AUTH_TEST'
+
+    });
+
+
+    /* ===================================
+       2. CLOCK WIB
+    =================================== */
 
     const timeFormatter =
       new Intl.DateTimeFormat('en-GB', {
-        timeZone: timezone,
+
+        timeZone: CONFIG.TIMEZONE,
+
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
+
         hourCycle: 'h23'
+
       });
 
     const dateFormatter =
       new Intl.DateTimeFormat('id-ID', {
-        timeZone: timezone,
+
+        timeZone: CONFIG.TIMEZONE,
+
         weekday: 'long',
         day: 'numeric',
         month: 'long',
         year: 'numeric'
+
       });
 
     function updateClock() {
@@ -269,6 +469,250 @@
 
     setInterval(updateClock, 1000);
 
+
+    /* ===================================
+       3. STATUS DISPLAY
+    =================================== */
+
+    function setStatus(message, error = false) {
+
+      document.getElementById('status-text')
+        .textContent = message;
+
+      document.getElementById('status')
+        .classList.toggle('error', error);
+
+    }
+
+
+    /* ===================================
+       4. DECODE GOOGLE TOKEN
+
+       DISPLAY ONLY.
+       Bukan validasi keamanan.
+       Tidak memberikan akses database.
+    =================================== */
+
+    function decodeCredential(token) {
+
+      const parts = token.split('.');
+
+      if (parts.length !== 3) {
+
+        throw new Error('INVALID_TOKEN_FORMAT');
+
+      }
+
+      let base64 = parts[1]
+        .replace(/-/g, '+')
+        .replace(/_/g, '/');
+
+      base64 = base64.padEnd(
+        Math.ceil(base64.length / 4) * 4,
+        '='
+      );
+
+      const binary = atob(base64);
+
+      const bytes = Uint8Array.from(
+        binary,
+        char => char.charCodeAt(0)
+      );
+
+      return JSON.parse(
+        new TextDecoder().decode(bytes)
+      );
+
+    }
+
+
+    /* ===================================
+       5. GOOGLE CALLBACK
+    =================================== */
+
+    function handleCredentialResponse(response) {
+
+      try {
+
+        if (!response.credential) {
+
+          throw new Error(
+            'CREDENTIAL_NOT_RECEIVED'
+          );
+
+        }
+
+        const profile =
+          decodeCredential(response.credential);
+
+        const name =
+          profile.name || 'Pengguna Google';
+
+        const email =
+          profile.email || '';
+
+        document.getElementById('avatar')
+          .textContent =
+            name.charAt(0).toUpperCase();
+
+        document.getElementById('account-name')
+          .textContent = name;
+
+        document.getElementById('account-email')
+          .textContent = email;
+
+        document.getElementById('login-section')
+          .hidden = true;
+
+        document.getElementById('account-section')
+          .hidden = false;
+
+        setStatus(
+          'Google credential diterima · ' +
+          'Backend belum terverifikasi'
+        );
+
+        // Token tidak disimpan pada localStorage,
+        // sessionStorage atau console.
+        // Belum dikirim ke backend.
+
+      } catch (error) {
+
+        setStatus(
+          'Kredensial Google tidak dapat dibaca.',
+          true
+        );
+
+      }
+
+    }
+
+
+    /* ===================================
+       6. INITIALIZE GOOGLE SIGN-IN
+    =================================== */
+
+    function initializeGoogleSignIn() {
+
+      if (
+        !window.google ||
+        !google.accounts ||
+        !google.accounts.id
+      ) {
+
+        setStatus(
+          'Google Sign-In gagal dimuat.',
+          true
+        );
+
+        return;
+
+      }
+
+      try {
+
+        google.accounts.id.initialize({
+
+          client_id: CONFIG.CLIENT_ID,
+
+          callback: handleCredentialResponse,
+
+          auto_select: false,
+
+          ux_mode: 'popup'
+
+        });
+
+        const target =
+          document.getElementById('google-button');
+
+        google.accounts.id.renderButton(
+
+          target,
+
+          {
+
+            type: 'standard',
+
+            theme: 'outline',
+
+            size: 'large',
+
+            text: 'signin_with',
+
+            shape: 'rectangular',
+
+            logo_alignment: 'left',
+
+            locale: 'id',
+
+            width: Math.min(
+              320,
+              target.clientWidth
+            )
+
+          }
+
+        );
+
+        setStatus(
+          'Google Sign-In siap diuji'
+        );
+
+      } catch (error) {
+
+        setStatus(
+          'Inisialisasi Google Sign-In gagal.',
+          true
+        );
+
+      }
+
+    }
+
+
+    /* ===================================
+       7. LOCAL SIGN-OUT
+    =================================== */
+
+    document.getElementById('logout')
+      .addEventListener('click', function() {
+
+        if (window.google?.accounts?.id) {
+
+          google.accounts.id.disableAutoSelect();
+
+        }
+
+        document.getElementById('account-name')
+          .textContent = '';
+
+        document.getElementById('account-email')
+          .textContent = '';
+
+        document.getElementById('avatar')
+          .textContent = 'G';
+
+        document.getElementById('account-section')
+          .hidden = true;
+
+        document.getElementById('login-section')
+          .hidden = false;
+
+        setStatus(
+          'Google Sign-In siap diuji'
+        );
+
+      });
+
+  </script>
+
+  <script
+    src="https://accounts.google.com/gsi/client"
+    async
+    defer
+    onload="initializeGoogleSignIn()"
+    onerror="setStatus('Library Google gagal dimuat.', true)">
   </script>
 
 </body>
