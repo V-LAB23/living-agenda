@@ -3025,5 +3025,158 @@ initialize();
 
 </script>
 
+<script>
+(() => {
+  const button = document.createElement('button');
+
+  button.className = 'action-button';
+  button.type = 'button';
+  button.textContent = 'Uji Koneksi Database';
+
+  const output = document.createElement('pre');
+
+  output.style.whiteSpace = 'pre-wrap';
+  output.style.textAlign = 'left';
+  output.style.fontSize = '12px';
+  output.style.lineHeight = '1.8';
+
+  const logoutButton = document.getElementById('logout');
+
+  logoutButton.before(button);
+  button.after(output);
+
+  button.addEventListener('click', async () => {
+
+    if (!state.session || state.busy) return;
+
+    const currentSession = state.session;
+    const results = [];
+    let target = null;
+
+    state.busy = true;
+    button.disabled = true;
+    refreshControls();
+
+    output.textContent = 'Memeriksa database...';
+
+    async function read(action, payload) {
+      if (
+        state.session !== currentSession ||
+        currentSession.expiresAt <= nowSeconds()
+      ) {
+        throw new Error('SESSION_EXPIRED');
+      }
+
+      const result = await api(action, {
+        sessionToken: currentSession.token,
+        payload
+      });
+
+      if (result.action !== action || !result.data) {
+        throw new Error('INVALID_READ_RESPONSE');
+      }
+
+      return result.data;
+    }
+
+    async function test(name, callback) {
+      try {
+        const result = await callback();
+
+        results.push({
+          name,
+          passed: true,
+          result
+        });
+
+      } catch (error) {
+
+        const code = String(error.message || '');
+
+        results.push({
+          name,
+          passed: false,
+          result: /^[A-Z0-9_]{1,80}$/.test(code)
+            ? code
+            : 'READ_TEST_FAILED'
+        });
+
+      }
+
+      output.textContent = results.map(r =>
+        (r.passed ? 'PASS' : 'FAIL') +
+        ' | ' + r.name +
+        '\n' + r.result
+      ).join('\n\n');
+    }
+
+    try {
+
+      await test('READ_DASHBOARD', async () => {
+
+        const data = await read(
+          'READ_DASHBOARD',
+          { date: '2026-12-11' }
+        );
+
+        if (!Number.isInteger(data.health?.totalAgenda)) {
+          throw new Error('INVALID_DASHBOARD');
+        }
+
+        return 'Total agenda: ' + data.health.totalAgenda;
+      });
+
+      await test('READ_AGENDA', async () => {
+
+        const data = await read('READ_AGENDA', {
+          startDate: '2026-12-11',
+          endDate: '2026-12-11',
+          offset: 0,
+          limit: 100
+        });
+
+        target = data.agenda.find(
+          a => a.identityReady && a.agendaId
+        );
+
+        return 'Agenda terbaca: ' + data.returned;
+      });
+
+      await test('READ_AGENDA_DETAIL', async () => {
+
+        if (!target) {
+          throw new Error('NO_ELIGIBLE_AGENDA');
+        }
+
+        const data = await read(
+          'READ_AGENDA_DETAIL',
+          { agendaId: target.agendaId }
+        );
+
+        if (data.agenda.agendaId !== target.agendaId) {
+          throw new Error('IDENTITY_MISMATCH');
+        }
+
+        return 'Detail agenda terverifikasi';
+      });
+
+      const passed = results.filter(r => r.passed).length;
+
+      output.textContent +=
+        '\n\nLIVE AUTHENTICATED READ: ' +
+        passed + '/3 PASS';
+
+      output.style.color =
+        passed === 3 ? '#A4E8BE' : '#ED6B70';
+
+    } finally {
+      state.busy = false;
+      button.disabled = false;
+      refreshControls();
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
