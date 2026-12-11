@@ -679,6 +679,7 @@ footer {
 
 /* =====================================
    01. CONFIGURATION
+   Updated OAuth Gateway Endpoint
 ===================================== */
 
 const CONFIG = Object.freeze({
@@ -689,7 +690,7 @@ const CONFIG = Object.freeze({
     '609173932515-j5p4715973eo6j28e80svhjmi8v4d2me.apps.googleusercontent.com',
 
   API_URL:
-    'https://script.google.com/macros/s/AKfycbztIW7O_R5vwmXDTrH1X3fV0Mzvo63bzRBGFbIYQIC2C63Kvn_aOfoADQYF3KDJfQ3T/exec',
+    'https://script.google.com/macros/s/AKfycbzJ8wsBAwqOpydyXSH2A1Zc-tezfipSAd7crTv69jN2pE8lTbs4QQ7dcu7aSQJkCFE/exec',
 
   ORIGIN: 'https://v-lab23.github.io',
 
@@ -1292,7 +1293,7 @@ function startLogin() {
   );
 
   try {
-    // Direct user gesture, to reduce popup blocking.
+
     state.codeClient.requestCode();
 
   } catch (error) {
@@ -1362,8 +1363,7 @@ async function handleAuthorizationCode(
     }
 
     /*
-     * Popup-mode state is checked when returned.
-     * This is an isolated development flow.
+     * Isolated development only.
      * Production CSRF protections remain pending.
      */
 
@@ -1400,8 +1400,6 @@ async function handleAuthorizationCode(
         'AUTHORIZATION_NOT_CONFIRMED'
       );
     }
-
-    // Verify the newly issued session separately.
 
     setStatus(
       'Memverifikasi sesi server...',
@@ -1591,10 +1589,6 @@ async function logout() {
     ) {
       throw new Error('INVALID_SERVER_RESPONSE');
     }
-
-    /*
-     * Verify the revoked token cannot be reused.
-     */
 
     let revocationVerified = false;
 
