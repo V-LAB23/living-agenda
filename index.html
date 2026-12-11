@@ -4,9 +4,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="referrer" content="no-referrer">
 
 <title>Living Agenda V2.0</title>
+
+<script>
+'use strict';
+
+/*
+ * Capture OAuth callback and remove sensitive
+ * query parameters before loading external assets.
+ */
+
+const OAUTH_CALLBACK = (() => {
+  const url = new URL(location.href);
+
+  const present =
+    url.searchParams.has('code') ||
+    url.searchParams.has('error') ||
+    url.searchParams.has('state');
+
+  if (!present) return null;
+
+  const result = {
+    code: url.searchParams.get('code'),
+    state: url.searchParams.get('state'),
+    error: url.searchParams.get('error'),
+    issuer: url.searchParams.get('iss'),
+
+    malformed:
+      url.searchParams.getAll('code').length > 1 ||
+      url.searchParams.getAll('state').length > 1 ||
+      url.searchParams.getAll('error').length > 1
+  };
+
+  history.replaceState(
+    null,
+    '',
+    location.pathname
+  );
+
+  return result;
+})();
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,6 +100,11 @@ button:disabled {
   cursor: default;
 }
 
+button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -67,6 +112,7 @@ button:disabled {
 .shell {
   width: 100%;
   max-width: 460px;
+  margin: auto;
 }
 
 .card {
@@ -239,6 +285,7 @@ h1 {
 .google-login svg {
   width: 19px;
   height: 19px;
+  flex-shrink: 0;
 }
 
 .login-note {
@@ -246,6 +293,23 @@ h1 {
   font-size: 11px;
   line-height: 1.6;
   margin-top: 13px;
+}
+
+.security-panel {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 17px;
+}
+
+.security-tag {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
 }
 
 .account {
@@ -294,6 +358,11 @@ h1 {
   color: var(--green-light);
   font-size: 11px;
   font-weight: 700;
+}
+
+.verified-label.unconfirmed {
+  color: var(--yellow);
+  background: var(--yellow-dark);
 }
 
 .session-panel {
@@ -356,11 +425,16 @@ h1 {
 .pass {
   color: var(--green-light);
   font-weight: 700;
+  text-align: right;
 }
 
 .locked {
   color: var(--muted);
   font-weight: 600;
+}
+
+.warning-text {
+  color: var(--yellow);
 }
 
 .action-button {
@@ -373,7 +447,9 @@ h1 {
   color: var(--text);
   font-size: 13px;
   font-weight: 600;
-  transition: background .2s, transform .2s;
+  transition:
+    background .2s,
+    transform .2s;
 }
 
 .action-button:hover:not(:disabled) {
@@ -440,22 +516,43 @@ footer {
   color: var(--muted);
   margin-top: 20px;
   text-align: center;
+  line-height: 1.7;
 }
 
 @keyframes pulse {
-  0%, 100% { opacity: .4; }
-  50% { opacity: 1; }
+  0%, 100% {
+    opacity: .4;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 420px) {
-  body { padding: 16px; }
-  .card { padding: 28px 20px; }
-  .clock { font-size: 52px; }
-  .account { padding: 16px; }
+  body {
+    padding: 16px;
+  }
+
+  .card {
+    padding: 28px 20px;
+  }
+
+  .clock {
+    font-size: 52px;
+  }
+
+  .account {
+    padding: 16px;
+  }
+
   .logo {
     width: 66px;
     height: 66px;
     margin-bottom: 24px;
+  }
+
+  .test-row {
+    font-size: 10px;
   }
 }
 
@@ -475,10 +572,14 @@ footer {
   <section class="card">
 
     <div class="logo">
-      <svg viewBox="0 0 24 24" fill="none"
-           stroke="currentColor" stroke-width="1.7"
-           stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="5" width="18" height="16" rx="3"/>
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.7"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+        <rect x="3" y="5" width="18"
+              height="16" rx="3"/>
         <path d="M16 3v4M8 3v4M3 10h18"/>
         <path d="m8 15 3 3 5-5"/>
       </svg>
@@ -497,7 +598,8 @@ footer {
 
     <div class="clock">
       <span id="clock">00:00</span><span
-        class="seconds" id="seconds">:00</span>
+        class="seconds"
+        id="seconds">:00</span>
     </div>
 
     <div class="date" id="date">
@@ -506,35 +608,46 @@ footer {
 
     <div class="separator"></div>
 
+    <!-- API CONNECTION -->
+
     <div class="connection" id="connection">
 
       <div class="connection-icon">
-        <svg viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="1.8"
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
              stroke-linecap="round"
              stroke-linejoin="round">
-          <rect x="3" y="3" width="18" height="8" rx="2"/>
-          <rect x="3" y="13" width="18" height="8" rx="2"/>
+          <rect x="3" y="3" width="18"
+                height="8" rx="2"/>
+          <rect x="3" y="13" width="18"
+                height="8" rx="2"/>
           <path d="M7 7h.01M7 17h.01"/>
         </svg>
       </div>
 
       <div class="connection-info">
-        <div class="connection-title" id="connection-title">
+        <div class="connection-title"
+             id="connection-title">
           API Gateway
         </div>
-        <div class="connection-detail" id="connection-detail">
+
+        <div class="connection-detail"
+             id="connection-detail">
           Memeriksa koneksi...
         </div>
       </div>
 
-      <button class="retry" id="retry" type="button">
+      <button class="retry"
+              id="retry"
+              type="button">
         Cek ulang
       </button>
 
     </div>
 
-    <!-- LOGIN -->
+    <!-- LOGIN SECTION -->
 
     <section id="login-section">
 
@@ -547,15 +660,16 @@ footer {
               type="button"
               disabled>
 
-        <svg viewBox="0 0 48 48" aria-hidden="true">
+        <svg viewBox="0 0 48 48"
+             aria-hidden="true">
           <path fill="#4285F4"
-                d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.43h11a9.4 9.4 0 0 1-4.08 6.18v5.14h6.62c3.87-3.57 6.07-8.83 6.07-14.83z"/>
+            d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.43h11a9.4 9.4 0 0 1-4.08 6.18v5.14h6.62c3.87-3.57 6.07-8.83 6.07-14.83z"/>
           <path fill="#34A853"
-                d="M24 44c5.51 0 10.13-1.83 13.54-4.71l-6.62-5.14c-1.83 1.23-4.18 1.95-6.92 1.95-5.32 0-9.83-3.59-11.44-8.42H5.73v5.29A20 20 0 0 0 24 44z"/>
+            d="M24 44c5.51 0 10.13-1.83 13.54-4.71l-6.62-5.14c-1.83 1.23-4.18 1.95-6.92 1.95-5.32 0-9.83-3.59-11.44-8.42H5.73v5.29A20 20 0 0 0 24 44z"/>
           <path fill="#FBBC05"
-                d="M12.56 27.68a12 12 0 0 1 0-7.36v-5.29H5.73a20 20 0 0 0 0 17.94z"/>
+            d="M12.56 27.68a12 12 0 0 1 0-7.36v-5.29H5.73v5.29a20 20 0 0 0 0 17.94z"/>
           <path fill="#EA4335"
-                d="M24 11.9c3 0 5.69 1.03 7.82 3.05l5.87-5.87A19.19 19.19 0 0 0 24 4 20 20 0 0 0 5.73 15.03l6.83 5.29C14.17 15.49 18.68 11.9 24 11.9z"/>
+            d="M24 11.9c3 0 5.69 1.03 7.82 3.05l5.87-5.87A19.19 19.19 0 0 0 24 4 20 20 0 0 0 5.73 15.03l6.83 5.29C14.17 15.49 18.68 11.9 24 11.9z"/>
         </svg>
 
         <span id="login-button-text">
@@ -566,30 +680,45 @@ footer {
 
       <div class="login-note">
         Google Authorization Code Flow<br>
-        Isolated Authentication Test
+        Secure Redirect Authentication
+      </div>
+
+      <div class="security-panel">
+        <span class="security-tag">PKCE S256</span>
+        <span class="security-tag">STATE</span>
+        <span class="security-tag">NONCE</span>
       </div>
 
     </section>
 
-    <!-- AUTHENTICATED ACCOUNT -->
+    <!-- ACCOUNT SECTION -->
 
     <section id="account-section"
-             class="account" hidden>
+             class="account"
+             hidden>
 
-      <div class="avatar" id="avatar">G</div>
-      <div class="account-name" id="account-name"></div>
-      <div class="account-email" id="account-email"></div>
+      <div class="avatar"
+           id="avatar">G</div>
 
-      <div class="verified-label">
-        ✓ Server Session Active
+      <div class="account-name"
+           id="account-name"></div>
+
+      <div class="account-email"
+           id="account-email"></div>
+
+      <div class="verified-label"
+           id="verified-label">
+        ✓ Secure Server Session Active
       </div>
 
       <div class="session-panel">
+
         <div class="session-caption">
           Masa berlaku sesi
         </div>
 
-        <div class="session-clock" id="session-clock">
+        <div class="session-clock"
+             id="session-clock">
           60:00
         </div>
 
@@ -597,6 +726,7 @@ footer {
           <div class="session-progress-fill"
                id="session-progress"></div>
         </div>
+
       </div>
 
       <div class="test-results">
@@ -612,20 +742,42 @@ footer {
         </div>
 
         <div class="test-row">
-          <span>Server Session Created</span>
+          <span>PKCE S256 Verification</span>
+          <span class="pass">PASS</span>
+        </div>
+
+        <div class="test-row">
+          <span>OAuth State Verification</span>
+          <span class="pass">PASS</span>
+        </div>
+
+        <div class="test-row">
+          <span>OIDC Nonce Verification</span>
+          <span class="pass">PASS</span>
+        </div>
+
+        <div class="test-row">
+          <span>Secure Session Created</span>
           <span class="pass">PASS</span>
         </div>
 
         <div class="test-row">
           <span>Session Verification</span>
-          <span class="pass" id="session-check-result">
+          <span class="pass"
+                id="session-check-result">
             PASS
           </span>
         </div>
 
         <div class="test-row">
           <span>Role</span>
-          <span class="pass" id="account-role"></span>
+          <span class="pass"
+                id="account-role"></span>
+        </div>
+
+        <div class="test-row">
+          <span>Legacy Authentication</span>
+          <span class="locked">DISABLED</span>
         </div>
 
         <div class="test-row">
@@ -641,35 +793,49 @@ footer {
       </div>
 
       <button class="action-button"
-              id="check-session" type="button">
+              id="check-session"
+              type="button">
         Periksa Sesi
       </button>
 
       <button class="action-button"
-              id="logout" type="button">
+              id="logout"
+              type="button">
         Keluar dari aplikasi
       </button>
 
     </section>
 
-    <div class="status loading" id="status">
+    <!-- APPLICATION STATUS -->
+
+    <div class="status loading"
+         id="status">
+
       <span class="dot"></span>
-      <span id="status-text" role="status" aria-live="polite">
+
+      <span id="status-text"
+            role="status"
+            aria-live="polite">
         Memuat aplikasi...
       </span>
+
     </div>
 
-    <div class="request-id" id="request-id" hidden></div>
+    <div class="request-id"
+         id="request-id"
+         hidden></div>
 
     <div class="privacy">
       Akses data kedinasan belum diaktifkan.<br>
-      Seluruh autentikasi masih dalam lingkungan pengujian.
+      Seluruh autentikasi masih dalam
+      lingkungan pengujian.
     </div>
 
   </section>
 
   <footer>
-    Development Build · OAuth Session Test
+    Development Build · Secure OAuth V2.1<br>
+    Phase 3.4D
   </footer>
 
 </main>
@@ -677,14 +843,16 @@ footer {
 <script>
 'use strict';
 
+
 /* =====================================
    01. CONFIGURATION
-   Updated OAuth Gateway Endpoint
 ===================================== */
 
 const CONFIG = Object.freeze({
-  VERSION: '2.0',
-  MODE: 'ISOLATED_AUTH_TEST',
+
+  VERSION: '2.1',
+
+  MODE: 'SECURE_AUTH_TEST',
 
   CLIENT_ID:
     '609173932515-j5p4715973eo6j28e80svhjmi8v4d2me.apps.googleusercontent.com',
@@ -692,61 +860,350 @@ const CONFIG = Object.freeze({
   API_URL:
     'https://script.google.com/macros/s/AKfycbzJ8wsBAwqOpydyXSH2A1Zc-tezfipSAd7crTv69jN2pE8lTbs4QQ7dcu7aSQJkCFE/exec',
 
-  ORIGIN: 'https://v-lab23.github.io',
+  ORIGIN:
+    'https://v-lab23.github.io',
+
+  REDIRECT_URI:
+    'https://v-lab23.github.io/living-agenda/',
+
+  AUTHORIZATION_URL:
+    'https://accounts.google.com/o/oauth2/v2/auth',
+
+  TRANSACTION_KEY:
+    'LIVING_AGENDA_SECURE_TX_V21',
+
+  AUTH_METHOD:
+    'GOOGLE_AUTHORIZATION_CODE_PKCE',
 
   TIMEZONE: 'Asia/Jakarta',
-  TIMEOUT: 30000
+
+  TRANSACTION_TTL: 300,
+
+  SESSION_TTL: 3600,
+
+  TIMEOUT: 45000
 });
 
-const $ = id => document.getElementById(id);
 
-/*
- * Test credentials remain in memory.
- * No localStorage, sessionStorage, URL tokens,
- * or Google credential logging.
- */
+const $ = id =>
+  document.getElementById(id);
+
 
 const state = {
+
   gatewayOnline: false,
-  googleReady: false,
+
+  environmentReady: false,
+
   busy: false,
-  transaction: null,
-  session: null,
-  codeClient: null,
-  generation: 0,
-  pendingLogin: false
+
+  redirecting: false,
+
+  session: null
+
 };
 
 
 /* =====================================
-   02. CLOCK WIB
+   02. SECURITY UTILITIES
+===================================== */
+
+function assert(condition, code) {
+
+  if (!condition) {
+    throw new Error(code);
+  }
+
+}
+
+
+function nowSeconds() {
+
+  return Math.floor(
+    Date.now() / 1000
+  );
+
+}
+
+
+function isToken(value) {
+
+  return typeof value === 'string' &&
+    /^[a-f0-9]{64}$/.test(value);
+
+}
+
+
+function isVerifier(value) {
+
+  return typeof value === 'string' &&
+    /^[A-Za-z0-9._~-]{43,128}$/.test(value);
+
+}
+
+
+function isChallenge(value) {
+
+  return typeof value === 'string' &&
+    /^[A-Za-z0-9_-]{43}$/.test(value);
+
+}
+
+
+function base64Url(bytes) {
+
+  let binary = '';
+
+  for (const byte of bytes) {
+
+    binary += String.fromCharCode(byte);
+
+  }
+
+  return btoa(binary)
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
+
+}
+
+
+function generateVerifier() {
+
+  const bytes =
+    crypto.getRandomValues(
+      new Uint8Array(32)
+    );
+
+  const verifier =
+    base64Url(bytes);
+
+  assert(
+    isVerifier(verifier),
+    'INVALID_PKCE_VERIFIER'
+  );
+
+  return verifier;
+
+}
+
+
+async function createChallenge(verifier) {
+
+  assert(
+    isVerifier(verifier),
+    'INVALID_PKCE_VERIFIER'
+  );
+
+  const encoded =
+    new TextEncoder().encode(verifier);
+
+  const digest =
+    await crypto.subtle.digest(
+      'SHA-256',
+      encoded
+    );
+
+  const challenge =
+    base64Url(
+      new Uint8Array(digest)
+    );
+
+  assert(
+    isChallenge(challenge),
+    'INVALID_PKCE_CHALLENGE'
+  );
+
+  return challenge;
+
+}
+
+
+/* =====================================
+   03. TEMPORARY TRANSACTION STORAGE
+
+   Only the OAuth transaction is stored
+   temporarily in sessionStorage.
+
+   Authenticated session tokens remain
+   in memory and are not persisted.
+===================================== */
+
+function saveTransaction(transaction) {
+
+  try {
+
+    sessionStorage.setItem(
+      CONFIG.TRANSACTION_KEY,
+      JSON.stringify(transaction)
+    );
+
+  } catch (error) {
+
+    throw new Error(
+      'SESSION_STORAGE_UNAVAILABLE'
+    );
+
+  }
+
+}
+
+
+function readTransaction() {
+
+  try {
+
+    const raw =
+      sessionStorage.getItem(
+        CONFIG.TRANSACTION_KEY
+      );
+
+    if (!raw) return null;
+
+    const transaction = JSON.parse(raw);
+
+    return transaction &&
+      typeof transaction === 'object'
+        ? transaction
+        : null;
+
+  } catch (error) {
+
+    return null;
+
+  }
+
+}
+
+
+function removeTransaction() {
+
+  try {
+
+    sessionStorage.removeItem(
+      CONFIG.TRANSACTION_KEY
+    );
+
+  } catch (error) {
+
+    throw new Error(
+      'SESSION_STORAGE_UNAVAILABLE'
+    );
+
+  }
+
+}
+
+
+function checkStorage() {
+
+  const testKey =
+    CONFIG.TRANSACTION_KEY + '_CHECK';
+
+  try {
+
+    sessionStorage.setItem(
+      testKey,
+      'ok'
+    );
+
+    assert(
+      sessionStorage.getItem(testKey) === 'ok',
+      'SESSION_STORAGE_UNAVAILABLE'
+    );
+
+    sessionStorage.removeItem(testKey);
+
+    return true;
+
+  } catch (error) {
+
+    throw new Error(
+      'SESSION_STORAGE_UNAVAILABLE'
+    );
+
+  }
+
+}
+
+
+/* =====================================
+   04. ENVIRONMENT VALIDATION
+===================================== */
+
+function validateEnvironment() {
+
+  assert(
+    location.origin === CONFIG.ORIGIN,
+    'INVALID_FRONTEND_ORIGIN'
+  );
+
+  assert(
+    location.origin + location.pathname ===
+      CONFIG.REDIRECT_URI,
+    'INVALID_FRONTEND_PATH'
+  );
+
+  assert(
+    window.isSecureContext &&
+    window.crypto &&
+    typeof crypto.getRandomValues === 'function' &&
+    crypto.subtle &&
+    typeof crypto.subtle.digest === 'function',
+    'WEB_CRYPTO_UNAVAILABLE'
+  );
+
+  checkStorage();
+
+  state.environmentReady = true;
+
+  return true;
+
+}
+
+
+/* =====================================
+   05. CLOCK WIB
 ===================================== */
 
 const timeFormatter =
   new Intl.DateTimeFormat('en-GB', {
+
     timeZone: CONFIG.TIMEZONE,
+
     hour: '2-digit',
+
     minute: '2-digit',
+
     second: '2-digit',
+
     hourCycle: 'h23'
+
   });
+
 
 const dateFormatter =
   new Intl.DateTimeFormat('id-ID', {
+
     timeZone: CONFIG.TIMEZONE,
+
     weekday: 'long',
+
     day: 'numeric',
+
     month: 'long',
+
     year: 'numeric'
+
   });
 
-function nowSeconds() {
-  return Math.floor(Date.now() / 1000);
-}
 
 function updateClock() {
+
   const now = new Date();
-  const parts = timeFormatter.format(now).split(':');
+
+  const parts =
+    timeFormatter.format(now).split(':');
 
   $('clock').textContent =
     parts[0] + ':' + parts[1];
@@ -758,41 +1215,55 @@ function updateClock() {
     dateFormatter.format(now) + ' · WIB';
 
   updateSessionTimer();
-}
 
-setInterval(updateClock, 1000);
+}
 
 
 /* =====================================
-   03. STATUS & UI
+   06. STATUS AND CONTROL
 ===================================== */
 
-function setStatus(message, type = 'success') {
-  $('status-text').textContent = message;
+function setStatus(
+  message,
+  type = 'success'
+) {
+
+  $('status-text').textContent =
+    message;
 
   $('status').classList.toggle(
-    'error', type === 'error'
+    'error',
+    type === 'error'
   );
 
   $('status').classList.toggle(
-    'loading', type === 'loading'
+    'loading',
+    type === 'loading'
   );
+
 }
 
+
 function showRequestId(id) {
+
   $('request-id').textContent =
     id ? 'Request ID: ' + id : '';
 
   $('request-id').hidden = !id;
+
 }
 
+
 function setConnection(type, detail) {
+
   $('connection').classList.toggle(
-    'online', type === 'online'
+    'online',
+    type === 'online'
   );
 
   $('connection').classList.toggle(
-    'offline', type === 'offline'
+    'offline',
+    type === 'offline'
   );
 
   $('connection-title').textContent =
@@ -802,175 +1273,296 @@ function setConnection(type, detail) {
         ? 'API Gateway Offline'
         : 'Memeriksa API Gateway';
 
-  $('connection-detail').textContent = detail;
+  $('connection-detail').textContent =
+    detail;
+
 }
+
 
 function refreshControls() {
-  $('google-login').disabled =
-    state.busy ||
-    state.pendingLogin ||
-    !state.googleReady ||
-    !state.gatewayOnline ||
-    !state.transaction;
 
-  $('retry').disabled =
-    state.busy || state.pendingLogin;
+  const blocked =
+    state.busy ||
+    state.redirecting;
+
+  $('google-login').disabled =
+    blocked ||
+    !state.environmentReady ||
+    !state.gatewayOnline ||
+    Boolean(state.session);
+
+  $('retry').disabled = blocked;
 
   $('check-session').disabled =
-    state.busy || !state.session;
+    blocked || !state.session;
 
   $('logout').disabled =
-    state.busy || !state.session;
+    blocked || !state.session;
+
+  $('login-button-text').textContent =
+    state.redirecting
+      ? 'Membuka Google...'
+      : 'Login dengan Google';
+
 }
 
+
+/* =====================================
+   07. ACCOUNT VIEW
+===================================== */
+
 function showAccount(user) {
+
   const name = String(
     user.name || 'Pengguna Google'
   );
 
-  $('account-name').textContent = name;
-  $('account-email').textContent = user.email;
-  $('account-role').textContent = user.role;
+  $('account-name').textContent =
+    name;
+
+  $('account-email').textContent =
+    user.email;
+
+  $('account-role').textContent =
+    user.role;
 
   $('avatar').textContent =
     name.charAt(0).toUpperCase();
 
   $('login-section').hidden = true;
+
   $('account-section').hidden = false;
 
-  $('session-check-result').textContent = 'PASS';
+  markSessionVerified(true);
 
   updateSessionTimer();
+
 }
 
+
+function markSessionVerified(verified) {
+
+  $('session-check-result').textContent =
+    verified ? 'PASS' : 'UNCONFIRMED';
+
+  $('session-check-result')
+    .classList.toggle(
+      'warning-text',
+      !verified
+    );
+
+  $('verified-label').textContent =
+    verified
+      ? '✓ Secure Server Session Active'
+      : 'Session Verification Unconfirmed';
+
+  $('verified-label')
+    .classList.toggle(
+      'unconfirmed',
+      !verified
+    );
+
+}
+
+
 function clearSession() {
-  state.generation++;
+
   state.session = null;
-  state.transaction = null;
-  state.pendingLogin = false;
-  state.codeClient = null;
 
   $('account-name').textContent = '';
+
   $('account-email').textContent = '';
+
   $('account-role').textContent = '';
+
   $('avatar').textContent = 'G';
 
   $('account-section').hidden = true;
+
   $('login-section').hidden = false;
 
   refreshControls();
+
 }
 
 
 /* =====================================
-   04. ERROR MESSAGES
+   08. SAFE ERROR MESSAGES
 ===================================== */
 
 const ERRORS = Object.freeze({
 
   NETWORK_ERROR:
-    'Koneksi server gagal. Periksa jaringan atau CORS.',
+    'Koneksi API gagal. Periksa jaringan.',
 
   REQUEST_TIMEOUT:
-    'Server tidak merespons. Coba kembali.',
+    'Server terlalu lama merespons.',
 
   INVALID_SERVER_RESPONSE:
     'Respons server tidak sesuai format.',
 
   INVALID_GATEWAY_MODE:
-    'Gateway bukan versi pengujian yang sesuai.',
+    'Gateway belum menggunakan versi V2.1.',
 
   GATEWAY_NOT_UPDATED:
-    'Deployment gateway belum diperbarui.',
+    'Deployment Secure Gateway belum diperbarui.',
 
   UNSAFE_RESPONSE:
-    'Pengujian dihentikan: akses produksi tidak terkunci.',
+    'Pengujian dihentikan. Akses produksi tidak terkunci.',
+
+  INVALID_FRONTEND_ORIGIN:
+    'Alamat aplikasi tidak sesuai konfigurasi.',
+
+  INVALID_FRONTEND_PATH:
+    'Buka alamat resmi Living Agenda.',
+
+  WEB_CRYPTO_UNAVAILABLE:
+    'Browser tidak mendukung Web Crypto.',
+
+  SESSION_STORAGE_UNAVAILABLE:
+    'Penyimpanan transaksi browser tidak tersedia.',
 
   ACCOUNT_NOT_AUTHORIZED:
     'Akun Google ini belum diizinkan.',
 
+  EMAIL_NOT_VERIFIED:
+    'Email Google belum terverifikasi.',
+
+  EMAIL_AUTHORITY_NOT_SUPPORTED:
+    'Jenis akun Google tidak didukung.',
+
+  ACCESS_DENIED:
+    'Login Google dibatalkan.',
+
+  INVALID_OAUTH_CALLBACK:
+    'Respons autentikasi Google tidak valid.',
+
+  OAUTH_STATE_MISMATCH:
+    'Transaksi login tidak cocok. Silakan login ulang.',
+
+  INVALID_OAUTH_STATE:
+    'State autentikasi tidak valid.',
+
+  INVALID_OAUTH_NONCE:
+    'Nonce autentikasi tidak valid.',
+
+  OAUTH_NONCE_REQUIRED:
+    'Nonce autentikasi tidak ditemukan.',
+
+  OAUTH_NONCE_MISMATCH:
+    'Verifikasi nonce gagal.',
+
   AUTHORIZATION_CODE_REQUIRED:
-    'Google tidak memberikan authorization code.',
+    'Kode autentikasi Google tidak ditemukan.',
 
   AUTHORIZATION_CODE_REJECTED:
-    'Authorization code ditolak Google.',
+    'Pertukaran kode autentikasi ditolak Google.',
 
   GOOGLE_TOKEN_EXCHANGE_UNAVAILABLE:
     'Pertukaran token Google gagal.',
 
   GOOGLE_SERVICE_UNAVAILABLE:
-    'Layanan Google sedang tidak tersedia.',
+    'Layanan Google tidak tersedia.',
 
   GOOGLE_USERINFO_REJECTED:
-    'Identitas Google tidak dapat diambil.',
+    'Identitas Google ditolak.',
 
   GOOGLE_USERINFO_UNAVAILABLE:
     'Layanan identitas Google tidak tersedia.',
 
-  ID_TOKEN_MISSING:
-    'Google tidak memberikan ID token.',
-
   INVALID_AUDIENCE:
     'Konfigurasi OAuth Client ID tidak cocok.',
 
+  INVALID_PKCE_VERIFIER:
+    'Kunci PKCE tidak valid.',
+
+  INVALID_PKCE_CHALLENGE:
+    'Challenge PKCE tidak valid.',
+
+  PKCE_CHALLENGE_MISMATCH:
+    'Verifikasi PKCE gagal.',
+
+  INVALID_AUTHORIZATION_URL:
+    'Alamat autentikasi Google tidak valid.',
+
   LOGIN_TRANSACTION_NOT_FOUND:
-    'Transaksi login sudah digunakan atau kedaluwarsa.',
+    'Transaksi login tidak ditemukan atau sudah digunakan.',
 
   LOGIN_TRANSACTION_EXPIRED:
-    'Transaksi login kedaluwarsa.',
+    'Transaksi login kedaluwarsa. Silakan login ulang.',
 
   LOGIN_TRANSACTION_PROOF_MISMATCH:
     'Verifikasi transaksi login gagal.',
 
-  OAUTH_STATE_MISMATCH:
-    'Respons login tidak sesuai transaksi.',
+  LOGIN_TRANSACTION_FLOW_MISMATCH:
+    'Metode transaksi login tidak sesuai.',
+
+  INVALID_SESSION_TOKEN:
+    'Token sesi tidak valid.',
 
   SESSION_NOT_FOUND:
     'Sesi tidak ditemukan. Silakan login kembali.',
 
   SESSION_EXPIRED:
-    'Sesi berakhir. Silakan login kembali.',
+    'Masa berlaku sesi telah habis.',
 
-  INVALID_SESSION_TOKEN:
-    'Token sesi tidak valid.',
+  SECURE_SESSION_REQUIRED:
+    'Sesi tidak memenuhi verifikasi keamanan PKCE.',
+
+  AUTHORIZATION_NOT_CONFIRMED:
+    'Hak akses belum dikonfirmasi server.',
 
   SESSION_ENGINE_BUSY:
     'Server sedang sibuk. Coba kembali.',
 
-  AUTHORIZATION_NOT_CONFIRMED:
-    'Server belum mengonfirmasi hak akses.',
+  RATE_LIMIT_EXCEEDED:
+    'Terlalu banyak permintaan. Coba kembali nanti.',
+
+  RATE_LIMIT_UNAVAILABLE:
+    'Pembatasan permintaan sedang bermasalah.',
 
   INTERNAL_SERVER_ERROR:
-    'Terjadi kesalahan internal pada gateway.',
-
-  ACCESS_DENIED:
-    'Login Google dibatalkan.',
-
-  POPUP_CLOSED:
-    'Jendela login Google ditutup.',
-
-  POPUP_FAILED:
-    'Popup Google tidak dapat dibuka.'
+    'Terjadi kesalahan internal pada gateway.'
 
 });
 
+
 function errorMessage(error) {
+
   const code = String(
     error && error.message || ''
   );
 
-  return ERRORS[code] ||
-    'Pengujian gagal. Periksa konfigurasi OAuth.';
+  if (
+    Object.prototype.hasOwnProperty.call(
+      ERRORS,
+      code
+    )
+  ) {
+
+    return ERRORS[code];
+
+  }
+
+  if (/^[A-Z0-9_]{1,80}$/.test(code)) {
+
+    return 'Pengujian gagal: ' + code;
+
+  }
+
+  return 'Pengujian autentikasi gagal.';
+
 }
 
 
 /* =====================================
-   05. HTTP CLIENT
+   09. HTTP CLIENT
 ===================================== */
 
 async function api(action, payload = {}) {
 
-  const controller = new AbortController();
+  const controller =
+    new AbortController();
 
   const timer = setTimeout(
     () => controller.abort(),
@@ -983,163 +1575,279 @@ async function api(action, payload = {}) {
 
     try {
 
-      response = await fetch(CONFIG.API_URL, {
-        method: 'POST',
-        mode: 'cors',
-        credentials: 'omit',
-        redirect: 'follow',
-        cache: 'no-store',
-        referrerPolicy: 'no-referrer',
-        headers: {
-          'Content-Type': 'text/plain;charset=UTF-8'
-        },
-        body: JSON.stringify({
-          ...payload,
-          action
-        }),
-        signal: controller.signal
-      });
+      response = await fetch(
+        CONFIG.API_URL,
+        {
+
+          method: 'POST',
+
+          mode: 'cors',
+
+          credentials: 'omit',
+
+          redirect: 'follow',
+
+          cache: 'no-store',
+
+          referrerPolicy: 'no-referrer',
+
+          headers: {
+            'Content-Type':
+              'text/plain;charset=UTF-8'
+          },
+
+          body: JSON.stringify({
+            ...payload,
+            action
+          }),
+
+          signal: controller.signal
+
+        }
+      );
 
     } catch (error) {
 
       throw new Error(
+
         error.name === 'AbortError'
           ? 'REQUEST_TIMEOUT'
           : 'NETWORK_ERROR'
+
       );
 
     }
 
-    if (!response.ok) {
-      throw new Error('INVALID_SERVER_RESPONSE');
-    }
+    assert(
+      response.ok,
+      'INVALID_SERVER_RESPONSE'
+    );
 
     let result;
 
     try {
+
       result = await response.json();
+
     } catch (error) {
-      throw new Error('INVALID_SERVER_RESPONSE');
+
+      throw new Error(
+        'INVALID_SERVER_RESPONSE'
+      );
+
     }
 
-    if (
-      !result ||
-      typeof result.ok !== 'boolean'
-    ) {
-      throw new Error('INVALID_SERVER_RESPONSE');
-    }
+    assert(
+      result &&
+      typeof result.ok === 'boolean',
+      'INVALID_SERVER_RESPONSE'
+    );
 
-    if (
-      result.version !== CONFIG.VERSION ||
-      result.mode !== CONFIG.MODE
-    ) {
-      throw new Error('INVALID_GATEWAY_MODE');
-    }
+    assert(
+      result.version === CONFIG.VERSION &&
+      result.mode === CONFIG.MODE,
+      'INVALID_GATEWAY_MODE'
+    );
 
-    showRequestId(result.requestId || '');
+    showRequestId(
+      result.requestId || ''
+    );
 
     if (!result.ok) {
+
       throw new Error(
         result.error?.code ||
         'INTERNAL_SERVER_ERROR'
       );
+
     }
+
+    assert(
+      result.data &&
+      typeof result.data === 'object',
+      'INVALID_SERVER_RESPONSE'
+    );
 
     return result.data;
 
   } finally {
+
     clearTimeout(timer);
-  }
-}
 
-function isToken(value) {
-  return typeof value === 'string' &&
-    /^[a-f0-9]{64}$/.test(value);
-}
-
-function assertLocked(data) {
-  if (
-    !data ||
-    data.databaseAccessEnabled !== false ||
-    data.productionAccessEnabled !== false
-  ) {
-    throw new Error('UNSAFE_RESPONSE');
-  }
-}
-
-function validateSessionResponse(data) {
-
-  assertLocked(data);
-
-  if (
-    data.authenticated !== true ||
-    !data.user ||
-    data.user.role !== 'TEST_OPERATOR' ||
-    typeof data.user.email !== 'string' ||
-    !Number.isFinite(data.expiresAt) ||
-    data.expiresAt <= nowSeconds()
-  ) {
-    throw new Error('AUTHORIZATION_NOT_CONFIRMED');
   }
 
-  return data;
 }
 
 
 /* =====================================
-   06. GATEWAY CHECK
+   10. SECURITY RESPONSE VALIDATION
 ===================================== */
 
-async function checkGateway() {
+function assertLocked(data) {
 
-  if (state.busy || state.pendingLogin) return;
+  assert(
+    data &&
+    data.databaseAccessEnabled === false &&
+    data.productionAccessEnabled === false,
+    'UNSAFE_RESPONSE'
+  );
 
-  state.busy = true;
+  return true;
+
+}
+
+
+function validateSecureSession(data) {
+
+  assertLocked(data);
+
+  assert(
+
+    data.authenticated === true &&
+
+    data.authenticationMethod ===
+      CONFIG.AUTH_METHOD &&
+
+    data.secureAuthentication === true &&
+
+    data.pkceVerified === true &&
+
+    data.nonceVerified === true,
+
+    'SECURE_SESSION_REQUIRED'
+
+  );
+
+  assert(
+
+    data.user &&
+
+    data.user.role === 'TEST_OPERATOR' &&
+
+    typeof data.user.email === 'string' &&
+
+    data.user.email.length > 0,
+
+    'AUTHORIZATION_NOT_CONFIRMED'
+
+  );
+
+  assert(
+
+    Number.isFinite(data.expiresAt) &&
+
+    data.expiresAt > nowSeconds() &&
+
+    data.expiresAt <=
+      nowSeconds() + CONFIG.SESSION_TTL + 60,
+
+    'SESSION_EXPIRED'
+
+  );
+
+  return data;
+
+}
+
+
+/* =====================================
+   11. GATEWAY CHECK
+===================================== */
+
+async function pingGateway() {
+
   state.gatewayOnline = false;
-
-  refreshControls();
 
   setConnection(
     'checking',
-    'Memeriksa OAuth dan Session Engine...'
+    'Memeriksa Secure Gateway V2.1...'
   );
 
-  setStatus('Menghubungkan ke gateway...', 'loading');
+  const data =
+    await api('PING');
+
+  assertLocked(data);
+
+  assert(
+
+    data.gatewayOnline === true &&
+
+    data.oauthCodeAvailable === true &&
+
+    data.sessionEngineAvailable === true &&
+
+    data.secureOAuthAvailable === true &&
+
+    data.authenticationFlow ===
+      'REDIRECT_PKCE' &&
+
+    data.pkceMethod === 'S256' &&
+
+    data.stateRequired === true &&
+
+    data.nonceRequired === true &&
+
+    data.secureSessionRequired === true &&
+
+    data.legacyAuthenticationEnabled === false &&
+
+    data.redirectUri === CONFIG.REDIRECT_URI,
+
+    'GATEWAY_NOT_UPDATED'
+
+  );
+
+  assert(
+    data.databaseConnected === false,
+    'UNSAFE_RESPONSE'
+  );
+
+  state.gatewayOnline = true;
+
+  setConnection(
+
+    'online',
+
+    'Secure Router V2.1 · PKCE S256'
+
+  );
+
+  return true;
+
+}
+
+
+async function checkGateway() {
+
+  if (
+    state.busy ||
+    state.redirecting
+  ) return;
+
+  state.busy = true;
+
+  refreshControls();
+
+  setStatus(
+    'Memeriksa koneksi gateway...',
+    'loading'
+  );
 
   try {
 
-    const data = await api('PING');
+    validateEnvironment();
 
-    if (!data || data.gatewayOnline !== true) {
-      throw new Error('INVALID_SERVER_RESPONSE');
-    }
+    await pingGateway();
 
-    if (
-      data.oauthCodeAvailable !== true ||
-      data.sessionEngineAvailable !== true
-    ) {
-      throw new Error('GATEWAY_NOT_UPDATED');
-    }
+    setStatus(
 
-    if (
-      data.databaseConnected !== false ||
-      data.productionAccessEnabled !== false
-    ) {
-      throw new Error('UNSAFE_RESPONSE');
-    }
+      state.session
 
-    state.gatewayOnline = true;
+        ? 'Gateway online · Periksa sesi untuk verifikasi'
 
-    setConnection(
-      'online',
-      'OAuth Code & Session Engine tersedia'
+        : 'Secure Gateway online · Siap login Google'
+
     );
-
-    if (state.session) {
-      setStatus('Gateway online · Sesi tersedia');
-    } else {
-      await prepareLogin();
-    }
 
   } catch (error) {
 
@@ -1150,474 +1858,970 @@ async function checkGateway() {
       'Koneksi atau konfigurasi gagal'
     );
 
-    setStatus(errorMessage(error), 'error');
+    setStatus(
+      errorMessage(error),
+      'error'
+    );
 
   } finally {
 
     state.busy = false;
+
     refreshControls();
 
   }
+
 }
 
 
 /* =====================================
-   07. OAUTH TRANSACTION PREPARATION
+   12. AUTHORIZATION URL VALIDATION
 ===================================== */
 
-function randomBrowserState() {
-
-  const bytes = crypto.getRandomValues(
-    new Uint8Array(32)
-  );
-
-  return Array.from(
-    bytes,
-    b => b.toString(16).padStart(2, '0')
-  ).join('');
-}
-
-async function prepareLogin() {
-
-  state.transaction = null;
-  state.codeClient = null;
-
-  if (
-    !state.gatewayOnline ||
-    !state.googleReady ||
-    state.session
-  ) {
-    refreshControls();
-    return;
-  }
-
-  setStatus(
-    'Menyiapkan transaksi login...',
-    'loading'
-  );
-
-  const tx = await api('OAUTH_BEGIN');
-
-  assertLocked(tx);
-
-  if (
-    !isToken(tx.transactionToken) ||
-    !isToken(tx.browserProof) ||
-    tx.expiresIn !== 300
-  ) {
-    throw new Error('INVALID_SERVER_RESPONSE');
-  }
-
-  const generation = ++state.generation;
-
-  const transaction = {
-    transactionToken: tx.transactionToken,
-    browserProof: tx.browserProof,
-    browserState: randomBrowserState(),
-    expiresAt: nowSeconds() + tx.expiresIn
-  };
-
-  state.transaction = transaction;
-
-  state.codeClient =
-    google.accounts.oauth2.initCodeClient({
-
-      client_id: CONFIG.CLIENT_ID,
-
-      scope: 'openid email profile',
-
-      ux_mode: 'popup',
-
-      select_account: true,
-
-      include_granted_scopes: false,
-
-      state: transaction.browserState,
-
-      callback: response => {
-        handleAuthorizationCode(
-          response,
-          generation
-        );
-      },
-
-      error_callback: error => {
-        handlePopupError(
-          error,
-          generation
-        );
-      }
-
-    });
-
-  setStatus(
-    'Gateway online · Siap login Google'
-  );
-
-  refreshControls();
-}
-
-
-/* =====================================
-   08. GOOGLE LOGIN POPUP
-===================================== */
-
-function startLogin() {
-
-  if (
-    state.busy ||
-    state.pendingLogin ||
-    !state.transaction ||
-    !state.codeClient
-  ) {
-    return;
-  }
-
-  if (
-    state.transaction.expiresAt <= nowSeconds()
-  ) {
-    resetLogin(
-      'Transaksi kedaluwarsa. Klik login kembali.',
-      'error'
-    );
-    return;
-  }
-
-  state.pendingLogin = true;
-
-  refreshControls();
-
-  setStatus(
-    'Menunggu autentikasi Google...',
-    'loading'
-  );
-
-  try {
-
-    state.codeClient.requestCode();
-
-  } catch (error) {
-
-    handlePopupError(
-      {type: 'popup_failed_to_open'},
-      state.generation
-    );
-
-  }
-}
-
-function handlePopupError(error, generation) {
-
-  if (generation !== state.generation) return;
-
-  const code =
-    error?.type === 'popup_closed'
-      ? 'POPUP_CLOSED'
-      : 'POPUP_FAILED';
-
-  resetLogin(ERRORS[code], 'error');
-}
-
-
-/* =====================================
-   09. AUTHORIZATION CODE EXCHANGE
-===================================== */
-
-async function handleAuthorizationCode(
-  response,
-  generation
+function validateAuthorizationUrl(
+  authorizationUrl,
+  transaction,
+  challenge
 ) {
 
-  if (
-    generation !== state.generation ||
-    !state.pendingLogin ||
-    state.busy ||
-    !state.transaction
-  ) {
-    return;
-  }
+  assert(
+    typeof authorizationUrl === 'string',
+    'INVALID_AUTHORIZATION_URL'
+  );
 
-  const tx = state.transaction;
-
-  state.pendingLogin = false;
-  state.busy = true;
-  state.transaction = null;
-  state.codeClient = null;
-
-  refreshControls();
+  let url;
 
   try {
 
-    if (response?.error) {
-      throw new Error('ACCESS_DENIED');
-    }
+    url = new URL(authorizationUrl);
 
-    if (
-      !response ||
-      typeof response.code !== 'string' ||
-      !response.code
-    ) {
-      throw new Error(
-        'AUTHORIZATION_CODE_REQUIRED'
-      );
-    }
+  } catch (error) {
 
-    /*
-     * Isolated development only.
-     * Production CSRF protections remain pending.
-     */
+    throw new Error(
+      'INVALID_AUTHORIZATION_URL'
+    );
 
-    if (
-      response.state !== undefined &&
-      response.state !== tx.browserState
-    ) {
-      throw new Error('OAUTH_STATE_MISMATCH');
-    }
+  }
 
-    if (tx.expiresAt <= nowSeconds()) {
-      throw new Error('LOGIN_TRANSACTION_EXPIRED');
-    }
+  assert(
+
+    url.origin + url.pathname ===
+      CONFIG.AUTHORIZATION_URL &&
+
+    !url.username &&
+
+    !url.password &&
+
+    !url.hash,
+
+    'INVALID_AUTHORIZATION_URL'
+
+  );
+
+  const params = url.searchParams;
+
+  const expected = {
+
+    client_id: CONFIG.CLIENT_ID,
+
+    redirect_uri: CONFIG.REDIRECT_URI,
+
+    response_type: 'code',
+
+    scope: 'openid email profile',
+
+    state: transaction.state,
+
+    code_challenge: challenge,
+
+    code_challenge_method: 'S256',
+
+    access_type: 'online',
+
+    prompt: 'select_account'
+
+  };
+
+  for (
+    const [key, value]
+    of Object.entries(expected)
+  ) {
+
+    assert(
+
+      params.getAll(key).length === 1 &&
+
+      params.get(key) === value,
+
+      'INVALID_AUTHORIZATION_URL'
+
+    );
+
+  }
+
+  assert(
+
+    params.getAll('nonce').length === 1 &&
+
+    isToken(params.get('nonce')),
+
+    'INVALID_OAUTH_NONCE'
+
+  );
+
+  const allowedKeys = new Set([
+    ...Object.keys(expected),
+    'nonce'
+  ]);
+
+  for (const key of params.keys()) {
+
+    assert(
+
+      allowedKeys.has(key),
+
+      'INVALID_AUTHORIZATION_URL'
+
+    );
+
+  }
+
+  return url.toString();
+
+}
+
+
+/* =====================================
+   13. START SECURE LOGIN
+===================================== */
+
+async function startLogin() {
+
+  if (
+
+    state.busy ||
+
+    state.redirecting ||
+
+    !state.environmentReady ||
+
+    !state.gatewayOnline ||
+
+    state.session
+
+  ) return;
+
+  state.busy = true;
+
+  refreshControls();
+
+  let createdTransaction = null;
+
+  try {
 
     setStatus(
-      'Menukarkan authorization code...',
+
+      'Membuat kunci keamanan PKCE...',
+
       'loading'
+
     );
 
-    const data = await api('OAUTH_COMPLETE', {
-      code: response.code,
-      transactionToken: tx.transactionToken,
-      browserProof: tx.browserProof
-    });
+    const verifier =
+      generateVerifier();
 
-    validateSessionResponse(data);
+    const challenge =
+      await createChallenge(verifier);
 
-    if (
-      data.authenticationMethod !==
-        'GOOGLE_AUTHORIZATION_CODE' ||
-      !isToken(data.sessionToken)
-    ) {
-      throw new Error(
-        'AUTHORIZATION_NOT_CONFIRMED'
+    const tx =
+      await api(
+        'OAUTH_BEGIN',
+        {
+          codeChallenge: challenge
+        }
       );
-    }
 
-    setStatus(
-      'Memverifikasi sesi server...',
-      'loading'
+    assertLocked(tx);
+
+    assert(
+
+      isToken(tx.transactionToken) &&
+
+      isToken(tx.browserProof) &&
+
+      isToken(tx.state) &&
+
+      tx.pkceMethod === 'S256' &&
+
+      tx.expiresIn === CONFIG.TRANSACTION_TTL &&
+
+      Number.isFinite(tx.expiresAt) &&
+
+      tx.expiresAt > nowSeconds(),
+
+      'INVALID_SERVER_RESPONSE'
+
     );
 
-    const verified = validateSessionResponse(
-      await api('SESSION_CHECK', {
-        sessionToken: data.sessionToken
-      })
-    );
+    createdTransaction = {
 
-    if (
-      verified.user.email !== data.user.email ||
-      verified.user.role !== data.user.role
-    ) {
-      throw new Error(
-        'AUTHORIZATION_NOT_CONFIRMED'
-      );
-    }
+      version: CONFIG.VERSION,
 
-    state.session = {
-      token: data.sessionToken,
-      expiresAt: verified.expiresAt,
-      lifetime: 3600,
-      user: verified.user
+      transactionToken:
+        tx.transactionToken,
+
+      browserProof:
+        tx.browserProof,
+
+      state:
+        tx.state,
+
+      verifier: verifier,
+
+      challenge: challenge,
+
+      expiresAt:
+        Math.min(
+          tx.expiresAt,
+          nowSeconds() +
+            CONFIG.TRANSACTION_TTL
+        ),
+
+      redirectUri:
+        CONFIG.REDIRECT_URI
+
     };
 
-    showAccount(verified.user);
+    const authorizationUrl =
+      validateAuthorizationUrl(
+
+        tx.authorizationUrl,
+
+        createdTransaction,
+
+        challenge
+
+      );
+
+    /*
+     * Persist only until the browser returns
+     * from Google.
+     */
+
+    saveTransaction(
+      createdTransaction
+    );
+
+    state.redirecting = true;
+
+    refreshControls();
 
     setStatus(
-      'Authorization Code Verified · Server Session Active'
+
+      'Mengalihkan ke halaman login Google...',
+
+      'loading'
+
+    );
+
+    location.assign(
+      authorizationUrl
     );
 
   } catch (error) {
+
+    state.redirecting = false;
+
+    if (createdTransaction) {
+
+      await cancelTransaction(
+        createdTransaction
+      );
+
+    }
+
+    try {
+
+      removeTransaction();
+
+    } catch (storageError) {}
+
+    setStatus(
+      errorMessage(error),
+      'error'
+    );
+
+  } finally {
+
+    state.busy = false;
+
+    refreshControls();
+
+  }
+
+}
+
+
+/* =====================================
+   14. TRANSACTION CANCELLATION
+===================================== */
+
+async function cancelTransaction(tx) {
+
+  if (
+
+    !tx ||
+
+    !isToken(tx.transactionToken) ||
+
+    !isToken(tx.browserProof)
+
+  ) return false;
+
+  try {
+
+    const result =
+      await api(
+        'OAUTH_CANCEL',
+        {
+
+          transactionToken:
+            tx.transactionToken,
+
+          browserProof:
+            tx.browserProof
+
+        }
+      );
+
+    assertLocked(result);
+
+    return result.cancelled === true;
+
+  } catch (error) {
+
+    return false;
+
+  }
+
+}
+
+
+/* =====================================
+   15. CALLBACK TRANSACTION VALIDATION
+===================================== */
+
+async function validateCallbackTransaction(
+  callback,
+  transaction
+) {
+
+  assert(
+
+    callback &&
+    !callback.malformed,
+
+    'INVALID_OAUTH_CALLBACK'
+
+  );
+
+  assert(
+
+    transaction &&
+
+    transaction.version === CONFIG.VERSION &&
+
+    transaction.redirectUri ===
+      CONFIG.REDIRECT_URI,
+
+    'LOGIN_TRANSACTION_NOT_FOUND'
+
+  );
+
+  assert(
+
+    isToken(transaction.transactionToken) &&
+
+    isToken(transaction.browserProof) &&
+
+    isToken(transaction.state) &&
+
+    isVerifier(transaction.verifier) &&
+
+    isChallenge(transaction.challenge),
+
+    'INVALID_OAUTH_CALLBACK'
+
+  );
+
+  assert(
+
+    Number.isFinite(transaction.expiresAt) &&
+
+    transaction.expiresAt > nowSeconds(),
+
+    'LOGIN_TRANSACTION_EXPIRED'
+
+  );
+
+  assert(
+
+    isToken(callback.state) &&
+
+    callback.state === transaction.state,
+
+    'OAUTH_STATE_MISMATCH'
+
+  );
+
+  if (callback.issuer !== null) {
+
+    assert(
+
+      callback.issuer ===
+        'https://accounts.google.com' ||
+
+      callback.issuer ===
+        'accounts.google.com',
+
+      'INVALID_ISSUER'
+
+    );
+
+  }
+
+  const challenge =
+    await createChallenge(
+      transaction.verifier
+    );
+
+  assert(
+
+    challenge === transaction.challenge,
+
+    'PKCE_CHALLENGE_MISMATCH'
+
+  );
+
+  return true;
+
+}
+
+
+/* =====================================
+   16. COMPLETE OAUTH CALLBACK
+===================================== */
+
+async function handleOAuthCallback(callback) {
+
+  const transaction =
+    readTransaction();
+
+  let issuedSessionToken = null;
+
+  try {
+
+    /*
+     * Remove before exchanging the code,
+     * preventing repeated callback handling.
+     */
+
+    removeTransaction();
+
+    setStatus(
+
+      'Memeriksa transaksi login...',
+
+      'loading'
+
+    );
+
+    await validateCallbackTransaction(
+
+      callback,
+
+      transaction
+
+    );
+
+    if (callback.error) {
+
+      await cancelTransaction(transaction);
+
+      throw new Error('ACCESS_DENIED');
+
+    }
+
+    assert(
+
+      typeof callback.code === 'string' &&
+
+      callback.code.length > 0 &&
+
+      callback.code.length <= 4096 &&
+
+      !/\s/.test(callback.code),
+
+      'AUTHORIZATION_CODE_REQUIRED'
+
+    );
+
+    setStatus(
+
+      'Memverifikasi Authorization Code dan PKCE...',
+
+      'loading'
+
+    );
+
+    const data =
+      await api(
+        'OAUTH_COMPLETE',
+        {
+
+          code:
+            callback.code,
+
+          transactionToken:
+            transaction.transactionToken,
+
+          browserProof:
+            transaction.browserProof,
+
+          state:
+            callback.state,
+
+          codeVerifier:
+            transaction.verifier
+
+        }
+      );
+
+    if (isToken(data.sessionToken)) {
+
+      issuedSessionToken =
+        data.sessionToken;
+
+    }
+
+    validateSecureSession(data);
+
+    assert(
+
+      isToken(issuedSessionToken),
+
+      'INVALID_SESSION_TOKEN'
+
+    );
+
+    setStatus(
+
+      'Memeriksa sesi aman pada server...',
+
+      'loading'
+
+    );
+
+    const verified =
+      validateSecureSession(
+        await api(
+          'SESSION_CHECK',
+          {
+
+            sessionToken:
+              issuedSessionToken
+
+          }
+        )
+      );
+
+    assert(
+
+      verified.user.email ===
+        data.user.email &&
+
+      verified.user.role ===
+        data.user.role &&
+
+      verified.expiresAt ===
+        data.expiresAt,
+
+      'AUTHORIZATION_NOT_CONFIRMED'
+
+    );
+
+    state.session = {
+
+      token:
+        issuedSessionToken,
+
+      user:
+        verified.user,
+
+      expiresAt:
+        verified.expiresAt,
+
+      lifetime:
+        CONFIG.SESSION_TTL
+
+    };
+
+    showAccount(
+      verified.user
+    );
+
+    setStatus(
+
+      'PKCE Verified · State & Nonce Valid · Secure Session Active'
+
+    );
+
+  } catch (error) {
+
+    if (issuedSessionToken) {
+
+      try {
+
+        await api(
+          'SESSION_LOGOUT',
+          {
+            sessionToken:
+              issuedSessionToken
+          }
+        );
+
+      } catch (logoutError) {}
+
+    }
+
+    if (transaction) {
+
+      await cancelTransaction(
+        transaction
+      );
+
+    }
 
     clearSession();
 
-    const message = errorMessage(error);
+    setStatus(
 
-    try {
-      await prepareLogin();
-    } catch (prepareError) {
-      state.transaction = null;
-    }
+      errorMessage(error),
 
-    setStatus(message, 'error');
+      'error'
+
+    );
 
   } finally {
 
-    state.busy = false;
-    refreshControls();
+    /*
+     * Remove references to sensitive callback
+     * values when processing finishes.
+     */
+
+    if (transaction) {
+
+      transaction.verifier = '';
+
+      transaction.browserProof = '';
+
+      transaction.transactionToken = '';
+
+    }
+
+    if (callback) {
+
+      callback.code = null;
+
+      callback.state = null;
+
+    }
 
   }
+
 }
 
 
 /* =====================================
-   10. SESSION TIMER
+   17. SESSION COUNTDOWN
 ===================================== */
 
 function updateSessionTimer() {
 
   if (!state.session) return;
 
-  const remaining = Math.max(
-    0,
-    state.session.expiresAt - nowSeconds()
-  );
+  const remaining =
+    Math.max(
 
-  const minutes = Math.floor(remaining / 60);
-  const seconds = remaining % 60;
+      0,
+
+      state.session.expiresAt -
+        nowSeconds()
+
+    );
+
+  const minutes =
+    Math.floor(remaining / 60);
+
+  const seconds =
+    remaining % 60;
 
   $('session-clock').textContent =
+
     String(minutes).padStart(2, '0') +
+
     ':' +
+
     String(seconds).padStart(2, '0');
 
   $('session-progress').style.width =
+
     Math.min(
       100,
-      remaining / state.session.lifetime * 100
+
+      remaining /
+        state.session.lifetime * 100
     ) + '%';
 
-  if (remaining <= 0 && !state.busy) {
-    resetLogin(ERRORS.SESSION_EXPIRED, 'error');
+  if (remaining <= 0) {
+
+    clearSession();
+
+    setStatus(
+
+      ERRORS.SESSION_EXPIRED,
+
+      'error'
+
+    );
+
   }
+
 }
 
 
 /* =====================================
-   11. SESSION VERIFICATION
+   18. VERIFY SESSION
 ===================================== */
 
 async function checkSession() {
 
-  if (state.busy || !state.session) return;
+  if (
+
+    state.busy ||
+
+    state.redirecting ||
+
+    !state.session
+
+  ) return;
+
+  const currentSession =
+    state.session;
 
   state.busy = true;
 
   refreshControls();
 
   setStatus(
-    'Memeriksa sesi pada server...',
+
+    'Memeriksa sesi PKCE pada server...',
+
     'loading'
+
   );
 
   try {
 
-    const data = validateSessionResponse(
-      await api('SESSION_CHECK', {
-        sessionToken: state.session.token
-      })
+    const data =
+      validateSecureSession(
+        await api(
+          'SESSION_CHECK',
+          {
+
+            sessionToken:
+              currentSession.token
+
+          }
+        )
+      );
+
+    if (
+      state.session !== currentSession
+    ) return;
+
+    assert(
+
+      data.user.email ===
+        currentSession.user.email &&
+
+      data.user.role ===
+        currentSession.user.role,
+
+      'AUTHORIZATION_NOT_CONFIRMED'
+
     );
 
-    state.session.expiresAt = data.expiresAt;
-    state.session.user = data.user;
+    currentSession.expiresAt =
+      data.expiresAt;
+
+    currentSession.user =
+      data.user;
 
     showAccount(data.user);
 
     setStatus(
-      'Session Check · PASS'
+
+      'Secure Session Check · PASS'
+
     );
 
   } catch (error) {
 
-    const message = errorMessage(error);
+    if (
+      state.session !== currentSession
+    ) return;
+
+    const invalidSessionCodes = [
+
+      'SESSION_NOT_FOUND',
+
+      'SESSION_EXPIRED',
+
+      'ACCOUNT_NOT_AUTHORIZED',
+
+      'INVALID_SESSION_TOKEN',
+
+      'SECURE_SESSION_REQUIRED',
+
+      'AUTHORIZATION_NOT_CONFIRMED',
+
+      'UNSAFE_RESPONSE'
+
+    ];
 
     if (
-      [
-        'SESSION_NOT_FOUND',
-        'SESSION_EXPIRED',
-        'ACCOUNT_NOT_AUTHORIZED',
-        'INVALID_SESSION_TOKEN'
-      ].includes(error.message)
+      invalidSessionCodes.includes(
+        error.message
+      )
     ) {
+
       clearSession();
 
-      try {
-        await prepareLogin();
-      } catch (prepareError) {}
     } else {
-      $('session-check-result').textContent =
-        'UNCONFIRMED';
+
+      markSessionVerified(false);
+
     }
 
-    setStatus(message, 'error');
+    setStatus(
+
+      errorMessage(error),
+
+      'error'
+
+    );
 
   } finally {
 
     state.busy = false;
+
     refreshControls();
 
   }
+
 }
 
 
 /* =====================================
-   12. SERVER LOGOUT
+   19. SERVER LOGOUT
 ===================================== */
 
 async function logout() {
 
-  if (state.busy || !state.session) return;
+  if (
+    state.busy ||
+    !state.session
+  ) return;
 
   state.busy = true;
 
   refreshControls();
 
-  const token = state.session.token;
+  const token =
+    state.session.token;
 
   setStatus(
+
     'Mencabut sesi pada server...',
+
     'loading'
+
   );
 
   try {
 
-    const result = await api('SESSION_LOGOUT', {
-      sessionToken: token
-    });
+    const result =
+      await api(
+        'SESSION_LOGOUT',
+        {
 
-    if (
-      !result ||
-      result.sessionRevoked !== true ||
-      result.authenticated !== false
-    ) {
-      throw new Error('INVALID_SERVER_RESPONSE');
-    }
+          sessionToken: token
+
+        }
+      );
+
+    assertLocked(result);
+
+    assert(
+
+      result.sessionRevoked === true &&
+
+      result.authenticated === false,
+
+      'INVALID_SERVER_RESPONSE'
+
+    );
+
+    /*
+     * Check that the revoked session
+     * cannot be used again.
+     */
 
     let revocationVerified = false;
 
     try {
 
-      await api('SESSION_CHECK', {
-        sessionToken: token
-      });
+      await api(
+        'SESSION_CHECK',
+        {
+          sessionToken: token
+        }
+      );
 
     } catch (error) {
 
       revocationVerified =
-        error.message === 'SESSION_NOT_FOUND';
+
+        error.message ===
+          'SESSION_NOT_FOUND';
 
     }
 
     clearSession();
 
-    try {
-      await prepareLogin();
-    } catch (error) {
-      state.transaction = null;
-    }
-
     setStatus(
+
       revocationVerified
+
         ? 'Logout PASS · Sesi lama tidak dapat digunakan'
-        : 'Logout diterima · Uji pencabutan belum terkonfirmasi',
-      revocationVerified ? 'success' : 'error'
+
+        : 'Logout diterima · Pencabutan belum terkonfirmasi',
+
+      revocationVerified
+        ? 'success'
+        : 'error'
+
     );
 
   } catch (error) {
@@ -1625,127 +2829,200 @@ async function logout() {
     clearSession();
 
     setStatus(
+
       'Logout lokal berhasil. Pencabutan sesi server belum terkonfirmasi.',
+
       'error'
+
     );
 
   } finally {
 
     state.busy = false;
+
     refreshControls();
 
   }
+
 }
 
 
 /* =====================================
-   13. RESET LOGIN
+   20. INITIALIZATION
 ===================================== */
 
-async function resetLogin(message, type) {
-
-  clearSession();
+async function initialize() {
 
   state.busy = true;
+
   refreshControls();
 
   try {
-    await prepareLogin();
-    setStatus(message, type);
-  } catch (error) {
-    setStatus(errorMessage(error), 'error');
-  } finally {
-    state.busy = false;
-    refreshControls();
-  }
-}
 
+    validateEnvironment();
 
-/* =====================================
-   14. GOOGLE LIBRARY INITIALIZATION
-===================================== */
-
-async function initializeGoogle() {
-
-  if (
-    !window.google?.accounts?.oauth2
-  ) {
     setStatus(
-      'Google OAuth library gagal dimuat.',
-      'error'
+
+      'Memeriksa Secure Gateway...',
+
+      'loading'
+
     );
-    return;
-  }
 
-  state.googleReady = true;
+    await pingGateway();
 
-  if (
-    state.gatewayOnline &&
-    !state.busy &&
-    !state.session
-  ) {
+    if (OAUTH_CALLBACK) {
 
-    state.busy = true;
+      await handleOAuthCallback(
+        OAUTH_CALLBACK
+      );
 
-    try {
-      await prepareLogin();
-    } catch (error) {
-      setStatus(errorMessage(error), 'error');
-    } finally {
-      state.busy = false;
-      refreshControls();
+    } else {
+
+      /*
+       * Clean up transactions left behind
+       * when the user returns without a callback.
+       */
+
+      const abandoned =
+        readTransaction();
+
+      removeTransaction();
+
+      if (abandoned) {
+
+        await cancelTransaction(
+          abandoned
+        );
+
+      }
+
+      setStatus(
+
+        'Secure Gateway online · Siap login Google'
+
+      );
+
     }
 
-  } else {
+  } catch (error) {
+
+    state.gatewayOnline = false;
+
+    try {
+
+      removeTransaction();
+
+    } catch (storageError) {}
+
+    clearSession();
+
+    setConnection(
+
+      'offline',
+
+      'Koneksi atau konfigurasi gagal'
+
+    );
+
+    setStatus(
+
+      errorMessage(error),
+
+      'error'
+
+    );
+
+  } finally {
+
+    state.busy = false;
+
     refreshControls();
+
   }
+
 }
 
 
 /* =====================================
-   15. EVENTS & INITIALIZATION
+   21. BROWSER EVENTS
 ===================================== */
 
 $('retry').addEventListener(
-  'click', checkGateway
+  'click',
+  checkGateway
 );
+
 
 $('google-login').addEventListener(
-  'click', startLogin
+  'click',
+  startLogin
 );
+
 
 $('check-session').addEventListener(
-  'click', checkSession
+  'click',
+  checkSession
 );
+
 
 $('logout').addEventListener(
-  'click', logout
+  'click',
+  logout
 );
 
+
+/*
+ * Prevent restoring a stale authenticated
+ * view through the browser back-forward cache.
+ */
+
+window.addEventListener(
+  'pageshow',
+  function(event) {
+
+    if (event.persisted) {
+
+      location.reload();
+
+    }
+
+  }
+);
+
+
+/*
+ * Refresh displayed time when the tab
+ * becomes visible again.
+ */
+
+document.addEventListener(
+  'visibilitychange',
+  function() {
+
+    if (
+      document.visibilityState === 'visible'
+    ) {
+
+      updateClock();
+
+    }
+
+  }
+);
+
+
 updateClock();
+
+setInterval(
+  updateClock,
+  1000
+);
+
 refreshControls();
 
-if (location.origin !== CONFIG.ORIGIN) {
+initialize();
 
-  setStatus(
-    'Origin aplikasi tidak sesuai konfigurasi.',
-    'error'
-  );
-
-} else {
-
-  checkGateway();
-
-}
-
-</script>
-
-<script
-  src="https://accounts.google.com/gsi/client"
-  async
-  defer
-  onload="initializeGoogle()"
-  onerror="setStatus('Google OAuth gagal dimuat.', 'error')">
 </script>
 
 </body>
