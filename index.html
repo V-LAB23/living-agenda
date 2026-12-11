@@ -5,20 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-
 <title>Living Agenda V2.0</title>
 
 <script>
 'use strict';
 
-/*
- * Capture OAuth callback and remove sensitive
- * query parameters before loading external assets.
- */
-
 const OAUTH_CALLBACK = (() => {
   const url = new URL(location.href);
-
   const present =
     url.searchParams.has('code') ||
     url.searchParams.has('error') ||
@@ -31,19 +24,13 @@ const OAUTH_CALLBACK = (() => {
     state: url.searchParams.get('state'),
     error: url.searchParams.get('error'),
     issuer: url.searchParams.get('iss'),
-
     malformed:
       url.searchParams.getAll('code').length > 1 ||
       url.searchParams.getAll('state').length > 1 ||
       url.searchParams.getAll('error').length > 1
   };
 
-  history.replaceState(
-    null,
-    '',
-    location.pathname
-  );
-
+  history.replaceState(null, '', location.pathname);
   return result;
 })();
 </script>
@@ -69,13 +56,8 @@ const OAUTH_CALLBACK = (() => {
   --yellow-dark: #453D23;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  color-scheme: dark;
-}
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
 
 body {
   margin: 0;
@@ -90,24 +72,14 @@ body {
   padding: 24px;
 }
 
-button {
-  font-family: inherit;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .45;
-  cursor: default;
-}
-
+button { font-family: inherit; cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
 button:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 4px;
 }
 
-[hidden] {
-  display: none !important;
-}
+[hidden] { display: none !important; }
 
 .shell {
   width: 100%;
@@ -134,10 +106,7 @@ button:focus-visible {
   place-items: center;
 }
 
-.logo svg {
-  width: 40px;
-  height: 40px;
-}
+.logo svg { width: 40px; height: 40px; }
 
 .eyebrow {
   color: var(--muted);
@@ -215,10 +184,7 @@ h1 {
   border-radius: 10px;
 }
 
-.connection-icon svg {
-  width: 20px;
-  height: 20px;
-}
+.connection-icon svg { width: 20px; height: 20px; }
 
 .connection.online .connection-icon {
   color: var(--green);
@@ -230,10 +196,7 @@ h1 {
   background: var(--red-dark);
 }
 
-.connection-info {
-  flex: 1;
-  min-width: 0;
-}
+.connection-info { flex: 1; min-width: 0; }
 
 .connection-title {
   font-size: 12px;
@@ -433,9 +396,7 @@ h1 {
   font-weight: 600;
 }
 
-.warning-text {
-  color: var(--yellow);
-}
+.warning-text { color: var(--yellow); }
 
 .action-button {
   width: 100%;
@@ -447,9 +408,7 @@ h1 {
   color: var(--text);
   font-size: 13px;
   font-weight: 600;
-  transition:
-    background .2s,
-    transform .2s;
+  transition: background .2s, transform .2s;
 }
 
 .action-button:hover:not(:disabled) {
@@ -520,40 +479,21 @@ footer {
 }
 
 @keyframes pulse {
-  0%, 100% {
-    opacity: .4;
-  }
-  50% {
-    opacity: 1;
-  }
+  0%, 100% { opacity: .4; }
+  50% { opacity: 1; }
 }
 
 @media (max-width: 420px) {
-  body {
-    padding: 16px;
-  }
-
-  .card {
-    padding: 28px 20px;
-  }
-
-  .clock {
-    font-size: 52px;
-  }
-
-  .account {
-    padding: 16px;
-  }
-
+  body { padding: 16px; }
+  .card { padding: 28px 20px; }
+  .clock { font-size: 52px; }
+  .account { padding: 16px; }
   .logo {
     width: 66px;
     height: 66px;
     margin-bottom: 24px;
   }
-
-  .test-row {
-    font-size: 10px;
-  }
+  .test-row { font-size: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -568,7 +508,6 @@ footer {
 <body>
 
 <main class="shell">
-
   <section class="card">
 
     <div class="logo">
@@ -578,8 +517,7 @@ footer {
            stroke-width="1.7"
            stroke-linecap="round"
            stroke-linejoin="round">
-        <rect x="3" y="5" width="18"
-              height="16" rx="3"/>
+        <rect x="3" y="5" width="18" height="16" rx="3"/>
         <path d="M16 3v4M8 3v4M3 10h18"/>
         <path d="m8 15 3 3 5-5"/>
       </svg>
@@ -619,29 +557,23 @@ footer {
              stroke-width="1.8"
              stroke-linecap="round"
              stroke-linejoin="round">
-          <rect x="3" y="3" width="18"
-                height="8" rx="2"/>
-          <rect x="3" y="13" width="18"
-                height="8" rx="2"/>
+          <rect x="3" y="3" width="18" height="8" rx="2"/>
+          <rect x="3" y="13" width="18" height="8" rx="2"/>
           <path d="M7 7h.01M7 17h.01"/>
         </svg>
       </div>
 
       <div class="connection-info">
-        <div class="connection-title"
-             id="connection-title">
+        <div class="connection-title" id="connection-title">
           API Gateway
         </div>
 
-        <div class="connection-detail"
-             id="connection-detail">
+        <div class="connection-detail" id="connection-detail">
           Memeriksa koneksi...
         </div>
       </div>
 
-      <button class="retry"
-              id="retry"
-              type="button">
+      <button class="retry" id="retry" type="button">
         Cek ulang
       </button>
 
@@ -660,10 +592,9 @@ footer {
               type="button"
               disabled>
 
-        <svg viewBox="0 0 48 48"
-             aria-hidden="true">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
           <path fill="#4285F4"
-            d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.43h11a9.4 9.4 0 0 1-4.08 6.18v5.14h6.62c3.87-3.57 6.07-8.83 6.07-14.83z"/>
+            d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.43h11a9.4 9.4 0 0 1-4.08 6.18v5.14h6.62c3.87-3.57 6.07-8.81 6.07-14.83z"/>
           <path fill="#34A853"
             d="M24 44c5.51 0 10.13-1.83 13.54-4.71l-6.62-5.14c-1.83 1.23-4.18 1.95-6.92 1.95-5.32 0-9.83-3.59-11.44-8.42H5.73v5.29A20 20 0 0 0 24 44z"/>
           <path fill="#FBBC05"
@@ -693,21 +624,15 @@ footer {
 
     <!-- ACCOUNT SECTION -->
 
-    <section id="account-section"
-             class="account"
-             hidden>
+    <section id="account-section" class="account" hidden>
 
-      <div class="avatar"
-           id="avatar">G</div>
+      <div class="avatar" id="avatar">G</div>
 
-      <div class="account-name"
-           id="account-name"></div>
+      <div class="account-name" id="account-name"></div>
 
-      <div class="account-email"
-           id="account-email"></div>
+      <div class="account-email" id="account-email"></div>
 
-      <div class="verified-label"
-           id="verified-label">
+      <div class="verified-label" id="verified-label">
         ✓ Secure Server Session Active
       </div>
 
@@ -717,8 +642,7 @@ footer {
           Masa berlaku sesi
         </div>
 
-        <div class="session-clock"
-             id="session-clock">
+        <div class="session-clock" id="session-clock">
           60:00
         </div>
 
@@ -763,16 +687,12 @@ footer {
 
         <div class="test-row">
           <span>Session Verification</span>
-          <span class="pass"
-                id="session-check-result">
-            PASS
-          </span>
+          <span class="pass" id="session-check-result">PASS</span>
         </div>
 
         <div class="test-row">
           <span>Role</span>
-          <span class="pass"
-                id="account-role"></span>
+          <span class="pass" id="account-role"></span>
         </div>
 
         <div class="test-row">
@@ -808,9 +728,7 @@ footer {
 
     <!-- APPLICATION STATUS -->
 
-    <div class="status loading"
-         id="status">
-
+    <div class="status loading" id="status">
       <span class="dot"></span>
 
       <span id="status-text"
@@ -818,12 +736,9 @@ footer {
             aria-live="polite">
         Memuat aplikasi...
       </span>
-
     </div>
 
-    <div class="request-id"
-         id="request-id"
-         hidden></div>
+    <div class="request-id" id="request-id" hidden></div>
 
     <div class="privacy">
       Akses data kedinasan belum diaktifkan.<br>
@@ -843,15 +758,12 @@ footer {
 <script>
 'use strict';
 
-
 /* =====================================
    01. CONFIGURATION
 ===================================== */
 
 const CONFIG = Object.freeze({
-
   VERSION: '2.1',
-
   MODE: 'SECURE_AUTH_TEST',
 
   CLIENT_ID:
@@ -876,31 +788,19 @@ const CONFIG = Object.freeze({
     'GOOGLE_AUTHORIZATION_CODE_PKCE',
 
   TIMEZONE: 'Asia/Jakarta',
-
   TRANSACTION_TTL: 300,
-
   SESSION_TTL: 3600,
-
   TIMEOUT: 45000
 });
 
-
-const $ = id =>
-  document.getElementById(id);
-
+const $ = id => document.getElementById(id);
 
 const state = {
-
   gatewayOnline: false,
-
   environmentReady: false,
-
   busy: false,
-
   redirecting: false,
-
   session: null
-
 };
 
 
@@ -909,74 +809,49 @@ const state = {
 ===================================== */
 
 function assert(condition, code) {
-
   if (!condition) {
     throw new Error(code);
   }
-
 }
-
 
 function nowSeconds() {
-
-  return Math.floor(
-    Date.now() / 1000
-  );
-
+  return Math.floor(Date.now() / 1000);
 }
-
 
 function isToken(value) {
-
   return typeof value === 'string' &&
     /^[a-f0-9]{64}$/.test(value);
-
 }
-
 
 function isVerifier(value) {
-
   return typeof value === 'string' &&
     /^[A-Za-z0-9._~-]{43,128}$/.test(value);
-
 }
-
 
 function isChallenge(value) {
-
   return typeof value === 'string' &&
     /^[A-Za-z0-9_-]{43}$/.test(value);
-
 }
 
-
 function base64Url(bytes) {
-
   let binary = '';
 
   for (const byte of bytes) {
-
     binary += String.fromCharCode(byte);
-
   }
 
   return btoa(binary)
     .replace(/\+/g, '-')
     .replace(/\//g, '_')
     .replace(/=+$/, '');
-
 }
 
-
 function generateVerifier() {
+  const bytes = crypto.getRandomValues(
+    new Uint8Array(32)
+  );
 
-  const bytes =
-    crypto.getRandomValues(
-      new Uint8Array(32)
-    );
-
-  const verifier =
-    base64Url(bytes);
+  const verifier = base64Url(bytes);
 
   assert(
     isVerifier(verifier),
@@ -984,30 +859,24 @@ function generateVerifier() {
   );
 
   return verifier;
-
 }
 
-
 async function createChallenge(verifier) {
-
   assert(
     isVerifier(verifier),
     'INVALID_PKCE_VERIFIER'
   );
 
-  const encoded =
-    new TextEncoder().encode(verifier);
+  const encoded = new TextEncoder().encode(verifier);
 
-  const digest =
-    await crypto.subtle.digest(
-      'SHA-256',
-      encoded
-    );
+  const digest = await crypto.subtle.digest(
+    'SHA-256',
+    encoded
+  );
 
-  const challenge =
-    base64Url(
-      new Uint8Array(digest)
-    );
+  const challenge = base64Url(
+    new Uint8Array(digest)
+  );
 
   assert(
     isChallenge(challenge),
@@ -1015,48 +884,32 @@ async function createChallenge(verifier) {
   );
 
   return challenge;
-
 }
 
 
 /* =====================================
    03. TEMPORARY TRANSACTION STORAGE
-
-   Only the OAuth transaction is stored
-   temporarily in sessionStorage.
-
-   Authenticated session tokens remain
-   in memory and are not persisted.
+   Session tokens remain in memory.
 ===================================== */
 
 function saveTransaction(transaction) {
-
   try {
-
     sessionStorage.setItem(
       CONFIG.TRANSACTION_KEY,
       JSON.stringify(transaction)
     );
-
   } catch (error) {
-
     throw new Error(
       'SESSION_STORAGE_UNAVAILABLE'
     );
-
   }
-
 }
 
-
 function readTransaction() {
-
   try {
-
-    const raw =
-      sessionStorage.getItem(
-        CONFIG.TRANSACTION_KEY
-      );
+    const raw = sessionStorage.getItem(
+      CONFIG.TRANSACTION_KEY
+    );
 
     if (!raw) return null;
 
@@ -1068,44 +921,27 @@ function readTransaction() {
         : null;
 
   } catch (error) {
-
     return null;
-
   }
-
 }
 
-
 function removeTransaction() {
-
   try {
-
     sessionStorage.removeItem(
       CONFIG.TRANSACTION_KEY
     );
-
   } catch (error) {
-
     throw new Error(
       'SESSION_STORAGE_UNAVAILABLE'
     );
-
   }
-
 }
 
-
 function checkStorage() {
-
-  const testKey =
-    CONFIG.TRANSACTION_KEY + '_CHECK';
+  const testKey = CONFIG.TRANSACTION_KEY + '_CHECK';
 
   try {
-
-    sessionStorage.setItem(
-      testKey,
-      'ok'
-    );
+    sessionStorage.setItem(testKey, 'ok');
 
     assert(
       sessionStorage.getItem(testKey) === 'ok',
@@ -1113,17 +949,13 @@ function checkStorage() {
     );
 
     sessionStorage.removeItem(testKey);
-
     return true;
 
   } catch (error) {
-
     throw new Error(
       'SESSION_STORAGE_UNAVAILABLE'
     );
-
   }
-
 }
 
 
@@ -1132,7 +964,6 @@ function checkStorage() {
 ===================================== */
 
 function validateEnvironment() {
-
   assert(
     location.origin === CONFIG.ORIGIN,
     'INVALID_FRONTEND_ORIGIN'
@@ -1158,7 +989,6 @@ function validateEnvironment() {
   state.environmentReady = true;
 
   return true;
-
 }
 
 
@@ -1166,40 +996,29 @@ function validateEnvironment() {
    05. CLOCK WIB
 ===================================== */
 
-const timeFormatter =
-  new Intl.DateTimeFormat('en-GB', {
-
+const timeFormatter = new Intl.DateTimeFormat(
+  'en-GB',
+  {
     timeZone: CONFIG.TIMEZONE,
-
     hour: '2-digit',
-
     minute: '2-digit',
-
     second: '2-digit',
-
     hourCycle: 'h23'
+  }
+);
 
-  });
-
-
-const dateFormatter =
-  new Intl.DateTimeFormat('id-ID', {
-
+const dateFormatter = new Intl.DateTimeFormat(
+  'id-ID',
+  {
     timeZone: CONFIG.TIMEZONE,
-
     weekday: 'long',
-
     day: 'numeric',
-
     month: 'long',
-
     year: 'numeric'
-
-  });
-
+  }
+);
 
 function updateClock() {
-
   const now = new Date();
 
   const parts =
@@ -1215,7 +1034,6 @@ function updateClock() {
     dateFormatter.format(now) + ' · WIB';
 
   updateSessionTimer();
-
 }
 
 
@@ -1223,13 +1041,8 @@ function updateClock() {
    06. STATUS AND CONTROL
 ===================================== */
 
-function setStatus(
-  message,
-  type = 'success'
-) {
-
-  $('status-text').textContent =
-    message;
+function setStatus(message, type = 'success') {
+  $('status-text').textContent = message;
 
   $('status').classList.toggle(
     'error',
@@ -1240,22 +1053,16 @@ function setStatus(
     'loading',
     type === 'loading'
   );
-
 }
 
-
 function showRequestId(id) {
-
   $('request-id').textContent =
     id ? 'Request ID: ' + id : '';
 
   $('request-id').hidden = !id;
-
 }
 
-
 function setConnection(type, detail) {
-
   $('connection').classList.toggle(
     'online',
     type === 'online'
@@ -1273,17 +1080,12 @@ function setConnection(type, detail) {
         ? 'API Gateway Offline'
         : 'Memeriksa API Gateway';
 
-  $('connection-detail').textContent =
-    detail;
-
+  $('connection-detail').textContent = detail;
 }
 
-
 function refreshControls() {
-
   const blocked =
-    state.busy ||
-    state.redirecting;
+    state.busy || state.redirecting;
 
   $('google-login').disabled =
     blocked ||
@@ -1303,7 +1105,6 @@ function refreshControls() {
     state.redirecting
       ? 'Membuka Google...'
       : 'Login dengan Google';
-
 }
 
 
@@ -1312,44 +1113,30 @@ function refreshControls() {
 ===================================== */
 
 function showAccount(user) {
-
   const name = String(
     user.name || 'Pengguna Google'
   );
 
-  $('account-name').textContent =
-    name;
-
-  $('account-email').textContent =
-    user.email;
-
-  $('account-role').textContent =
-    user.role;
+  $('account-name').textContent = name;
+  $('account-email').textContent = user.email;
+  $('account-role').textContent = user.role;
 
   $('avatar').textContent =
     name.charAt(0).toUpperCase();
 
   $('login-section').hidden = true;
-
   $('account-section').hidden = false;
 
   markSessionVerified(true);
-
   updateSessionTimer();
-
 }
 
-
 function markSessionVerified(verified) {
-
   $('session-check-result').textContent =
     verified ? 'PASS' : 'UNCONFIRMED';
 
   $('session-check-result')
-    .classList.toggle(
-      'warning-text',
-      !verified
-    );
+    .classList.toggle('warning-text', !verified);
 
   $('verified-label').textContent =
     verified
@@ -1357,32 +1144,21 @@ function markSessionVerified(verified) {
       : 'Session Verification Unconfirmed';
 
   $('verified-label')
-    .classList.toggle(
-      'unconfirmed',
-      !verified
-    );
-
+    .classList.toggle('unconfirmed', !verified);
 }
 
-
 function clearSession() {
-
   state.session = null;
 
   $('account-name').textContent = '';
-
   $('account-email').textContent = '';
-
   $('account-role').textContent = '';
-
   $('avatar').textContent = 'G';
 
   $('account-section').hidden = true;
-
   $('login-section').hidden = false;
 
   refreshControls();
-
 }
 
 
@@ -1523,12 +1299,9 @@ const ERRORS = Object.freeze({
 
   INTERNAL_SERVER_ERROR:
     'Terjadi kesalahan internal pada gateway.'
-
 });
 
-
 function errorMessage(error) {
-
   const code = String(
     error && error.message || ''
   );
@@ -1539,19 +1312,14 @@ function errorMessage(error) {
       code
     )
   ) {
-
     return ERRORS[code];
-
   }
 
   if (/^[A-Z0-9_]{1,80}$/.test(code)) {
-
     return 'Pengujian gagal: ' + code;
-
   }
 
   return 'Pengujian autentikasi gagal.';
-
 }
 
 
@@ -1560,9 +1328,7 @@ function errorMessage(error) {
 ===================================== */
 
 async function api(action, payload = {}) {
-
-  const controller =
-    new AbortController();
+  const controller = new AbortController();
 
   const timer = setTimeout(
     () => controller.abort(),
@@ -1570,25 +1336,17 @@ async function api(action, payload = {}) {
   );
 
   try {
-
     let response;
 
     try {
-
       response = await fetch(
         CONFIG.API_URL,
         {
-
           method: 'POST',
-
           mode: 'cors',
-
           credentials: 'omit',
-
           redirect: 'follow',
-
           cache: 'no-store',
-
           referrerPolicy: 'no-referrer',
 
           headers: {
@@ -1602,20 +1360,15 @@ async function api(action, payload = {}) {
           }),
 
           signal: controller.signal
-
         }
       );
 
     } catch (error) {
-
       throw new Error(
-
         error.name === 'AbortError'
           ? 'REQUEST_TIMEOUT'
           : 'NETWORK_ERROR'
-
       );
-
     }
 
     assert(
@@ -1626,15 +1379,11 @@ async function api(action, payload = {}) {
     let result;
 
     try {
-
       result = await response.json();
-
     } catch (error) {
-
       throw new Error(
         'INVALID_SERVER_RESPONSE'
       );
-
     }
 
     assert(
@@ -1649,17 +1398,13 @@ async function api(action, payload = {}) {
       'INVALID_GATEWAY_MODE'
     );
 
-    showRequestId(
-      result.requestId || ''
-    );
+    showRequestId(result.requestId || '');
 
     if (!result.ok) {
-
       throw new Error(
         result.error?.code ||
         'INTERNAL_SERVER_ERROR'
       );
-
     }
 
     assert(
@@ -1671,11 +1416,8 @@ async function api(action, payload = {}) {
     return result.data;
 
   } finally {
-
     clearTimeout(timer);
-
   }
-
 }
 
 
@@ -1684,7 +1426,6 @@ async function api(action, payload = {}) {
 ===================================== */
 
 function assertLocked(data) {
-
   assert(
     data &&
     data.databaseAccessEnabled === false &&
@@ -1693,60 +1434,37 @@ function assertLocked(data) {
   );
 
   return true;
-
 }
 
-
 function validateSecureSession(data) {
-
   assertLocked(data);
 
   assert(
-
     data.authenticated === true &&
-
-    data.authenticationMethod ===
-      CONFIG.AUTH_METHOD &&
-
+    data.authenticationMethod === CONFIG.AUTH_METHOD &&
     data.secureAuthentication === true &&
-
     data.pkceVerified === true &&
-
     data.nonceVerified === true,
-
     'SECURE_SESSION_REQUIRED'
-
   );
 
   assert(
-
     data.user &&
-
     data.user.role === 'TEST_OPERATOR' &&
-
     typeof data.user.email === 'string' &&
-
     data.user.email.length > 0,
-
     'AUTHORIZATION_NOT_CONFIRMED'
-
   );
 
   assert(
-
     Number.isFinite(data.expiresAt) &&
-
     data.expiresAt > nowSeconds() &&
-
     data.expiresAt <=
       nowSeconds() + CONFIG.SESSION_TTL + 60,
-
     'SESSION_EXPIRED'
-
   );
 
   return data;
-
 }
 
 
@@ -1755,7 +1473,6 @@ function validateSecureSession(data) {
 ===================================== */
 
 async function pingGateway() {
-
   state.gatewayOnline = false;
 
   setConnection(
@@ -1763,38 +1480,23 @@ async function pingGateway() {
     'Memeriksa Secure Gateway V2.1...'
   );
 
-  const data =
-    await api('PING');
+  const data = await api('PING');
 
   assertLocked(data);
 
   assert(
-
     data.gatewayOnline === true &&
-
     data.oauthCodeAvailable === true &&
-
     data.sessionEngineAvailable === true &&
-
     data.secureOAuthAvailable === true &&
-
-    data.authenticationFlow ===
-      'REDIRECT_PKCE' &&
-
+    data.authenticationFlow === 'REDIRECT_PKCE' &&
     data.pkceMethod === 'S256' &&
-
     data.stateRequired === true &&
-
     data.nonceRequired === true &&
-
     data.secureSessionRequired === true &&
-
     data.legacyAuthenticationEnabled === false &&
-
     data.redirectUri === CONFIG.REDIRECT_URI,
-
     'GATEWAY_NOT_UPDATED'
-
   );
 
   assert(
@@ -1805,24 +1507,15 @@ async function pingGateway() {
   state.gatewayOnline = true;
 
   setConnection(
-
     'online',
-
     'Secure Router V2.1 · PKCE S256'
-
   );
 
   return true;
-
 }
 
-
 async function checkGateway() {
-
-  if (
-    state.busy ||
-    state.redirecting
-  ) return;
+  if (state.busy || state.redirecting) return;
 
   state.busy = true;
 
@@ -1834,23 +1527,17 @@ async function checkGateway() {
   );
 
   try {
-
     validateEnvironment();
 
     await pingGateway();
 
     setStatus(
-
       state.session
-
         ? 'Gateway online · Periksa sesi untuk verifikasi'
-
         : 'Secure Gateway online · Siap login Google'
-
     );
 
   } catch (error) {
-
     state.gatewayOnline = false;
 
     setConnection(
@@ -1864,13 +1551,9 @@ async function checkGateway() {
     );
 
   } finally {
-
     state.busy = false;
-
     refreshControls();
-
   }
-
 }
 
 
@@ -1883,7 +1566,6 @@ function validateAuthorizationUrl(
   transaction,
   challenge
 ) {
-
   assert(
     typeof authorizationUrl === 'string',
     'INVALID_AUTHORIZATION_URL'
@@ -1892,81 +1574,47 @@ function validateAuthorizationUrl(
   let url;
 
   try {
-
     url = new URL(authorizationUrl);
-
   } catch (error) {
-
     throw new Error(
       'INVALID_AUTHORIZATION_URL'
     );
-
   }
 
   assert(
-
-    url.origin + url.pathname ===
-      CONFIG.AUTHORIZATION_URL &&
-
+    url.origin + url.pathname === CONFIG.AUTHORIZATION_URL &&
     !url.username &&
-
     !url.password &&
-
     !url.hash,
-
     'INVALID_AUTHORIZATION_URL'
-
   );
 
   const params = url.searchParams;
 
   const expected = {
-
     client_id: CONFIG.CLIENT_ID,
-
     redirect_uri: CONFIG.REDIRECT_URI,
-
     response_type: 'code',
-
     scope: 'openid email profile',
-
     state: transaction.state,
-
     code_challenge: challenge,
-
     code_challenge_method: 'S256',
-
     access_type: 'online',
-
     prompt: 'select_account'
-
   };
 
-  for (
-    const [key, value]
-    of Object.entries(expected)
-  ) {
-
+  for (const [key, value] of Object.entries(expected)) {
     assert(
-
       params.getAll(key).length === 1 &&
-
       params.get(key) === value,
-
       'INVALID_AUTHORIZATION_URL'
-
     );
-
   }
 
   assert(
-
     params.getAll('nonce').length === 1 &&
-
     isToken(params.get('nonce')),
-
     'INVALID_OAUTH_NONCE'
-
   );
 
   const allowedKeys = new Set([
@@ -1975,19 +1623,13 @@ function validateAuthorizationUrl(
   ]);
 
   for (const key of params.keys()) {
-
     assert(
-
       allowedKeys.has(key),
-
       'INVALID_AUTHORIZATION_URL'
-
     );
-
   }
 
   return url.toString();
-
 }
 
 
@@ -1996,19 +1638,12 @@ function validateAuthorizationUrl(
 ===================================== */
 
 async function startLogin() {
-
   if (
-
     state.busy ||
-
     state.redirecting ||
-
     !state.environmentReady ||
-
     !state.gatewayOnline ||
-
     state.session
-
   ) return;
 
   state.busy = true;
@@ -2018,132 +1653,83 @@ async function startLogin() {
   let createdTransaction = null;
 
   try {
-
     setStatus(
-
       'Membuat kunci keamanan PKCE...',
-
       'loading'
-
     );
 
-    const verifier =
-      generateVerifier();
+    const verifier = generateVerifier();
 
     const challenge =
       await createChallenge(verifier);
 
-    const tx =
-      await api(
-        'OAUTH_BEGIN',
-        {
-          codeChallenge: challenge
-        }
-      );
+    const tx = await api(
+      'OAUTH_BEGIN',
+      {
+        codeChallenge: challenge
+      }
+    );
 
     assertLocked(tx);
 
     assert(
-
       isToken(tx.transactionToken) &&
-
       isToken(tx.browserProof) &&
-
       isToken(tx.state) &&
-
       tx.pkceMethod === 'S256' &&
-
       tx.expiresIn === CONFIG.TRANSACTION_TTL &&
-
       Number.isFinite(tx.expiresAt) &&
-
       tx.expiresAt > nowSeconds(),
-
       'INVALID_SERVER_RESPONSE'
-
     );
 
     createdTransaction = {
-
       version: CONFIG.VERSION,
-
-      transactionToken:
-        tx.transactionToken,
-
-      browserProof:
-        tx.browserProof,
-
-      state:
-        tx.state,
-
+      transactionToken: tx.transactionToken,
+      browserProof: tx.browserProof,
+      state: tx.state,
       verifier: verifier,
-
       challenge: challenge,
 
-      expiresAt:
-        Math.min(
-          tx.expiresAt,
-          nowSeconds() +
-            CONFIG.TRANSACTION_TTL
-        ),
+      expiresAt: Math.min(
+        tx.expiresAt,
+        nowSeconds() + CONFIG.TRANSACTION_TTL
+      ),
 
-      redirectUri:
-        CONFIG.REDIRECT_URI
-
+      redirectUri: CONFIG.REDIRECT_URI
     };
 
     const authorizationUrl =
       validateAuthorizationUrl(
-
         tx.authorizationUrl,
-
         createdTransaction,
-
         challenge
-
       );
 
-    /*
-     * Persist only until the browser returns
-     * from Google.
-     */
-
-    saveTransaction(
-      createdTransaction
-    );
+    saveTransaction(createdTransaction);
 
     state.redirecting = true;
 
     refreshControls();
 
     setStatus(
-
       'Mengalihkan ke halaman login Google...',
-
       'loading'
-
     );
 
-    location.assign(
-      authorizationUrl
-    );
+    location.assign(authorizationUrl);
 
   } catch (error) {
-
     state.redirecting = false;
 
     if (createdTransaction) {
-
       await cancelTransaction(
         createdTransaction
       );
-
     }
 
     try {
-
       removeTransaction();
-
     } catch (storageError) {}
 
     setStatus(
@@ -2152,13 +1738,9 @@ async function startLogin() {
     );
 
   } finally {
-
     state.busy = false;
-
     refreshControls();
-
   }
-
 }
 
 
@@ -2167,43 +1749,28 @@ async function startLogin() {
 ===================================== */
 
 async function cancelTransaction(tx) {
-
   if (
-
     !tx ||
-
     !isToken(tx.transactionToken) ||
-
     !isToken(tx.browserProof)
-
   ) return false;
 
   try {
-
-    const result =
-      await api(
-        'OAUTH_CANCEL',
-        {
-
-          transactionToken:
-            tx.transactionToken,
-
-          browserProof:
-            tx.browserProof
-
-        }
-      );
+    const result = await api(
+      'OAUTH_CANCEL',
+      {
+        transactionToken: tx.transactionToken,
+        browserProof: tx.browserProof
+      }
+    );
 
     assertLocked(result);
 
     return result.cancelled === true;
 
   } catch (error) {
-
     return false;
-
   }
-
 }
 
 
@@ -2215,96 +1782,57 @@ async function validateCallbackTransaction(
   callback,
   transaction
 ) {
-
   assert(
-
-    callback &&
-    !callback.malformed,
-
+    callback && !callback.malformed,
     'INVALID_OAUTH_CALLBACK'
-
   );
 
   assert(
-
     transaction &&
-
     transaction.version === CONFIG.VERSION &&
-
-    transaction.redirectUri ===
-      CONFIG.REDIRECT_URI,
-
+    transaction.redirectUri === CONFIG.REDIRECT_URI,
     'LOGIN_TRANSACTION_NOT_FOUND'
-
   );
 
   assert(
-
     isToken(transaction.transactionToken) &&
-
     isToken(transaction.browserProof) &&
-
     isToken(transaction.state) &&
-
     isVerifier(transaction.verifier) &&
-
     isChallenge(transaction.challenge),
-
     'INVALID_OAUTH_CALLBACK'
-
   );
 
   assert(
-
     Number.isFinite(transaction.expiresAt) &&
-
     transaction.expiresAt > nowSeconds(),
-
     'LOGIN_TRANSACTION_EXPIRED'
-
   );
 
   assert(
-
     isToken(callback.state) &&
-
     callback.state === transaction.state,
-
     'OAUTH_STATE_MISMATCH'
-
   );
 
   if (callback.issuer !== null) {
-
     assert(
-
-      callback.issuer ===
-        'https://accounts.google.com' ||
-
-      callback.issuer ===
-        'accounts.google.com',
-
+      callback.issuer === 'https://accounts.google.com' ||
+      callback.issuer === 'accounts.google.com',
       'INVALID_ISSUER'
-
     );
-
   }
 
-  const challenge =
-    await createChallenge(
-      transaction.verifier
-    );
+  const challenge = await createChallenge(
+    transaction.verifier
+  );
 
   assert(
-
     challenge === transaction.challenge,
-
     'PKCE_CHALLENGE_MISMATCH'
-
   );
 
   return true;
-
 }
 
 
@@ -2313,232 +1841,132 @@ async function validateCallbackTransaction(
 ===================================== */
 
 async function handleOAuthCallback(callback) {
-
-  const transaction =
-    readTransaction();
+  const transaction = readTransaction();
 
   let issuedSessionToken = null;
 
   try {
-
-    /*
-     * Remove before exchanging the code,
-     * preventing repeated callback handling.
-     */
-
     removeTransaction();
 
     setStatus(
-
       'Memeriksa transaksi login...',
-
       'loading'
-
     );
 
     await validateCallbackTransaction(
-
       callback,
-
       transaction
-
     );
 
     if (callback.error) {
-
       await cancelTransaction(transaction);
-
       throw new Error('ACCESS_DENIED');
-
     }
 
     assert(
-
       typeof callback.code === 'string' &&
-
       callback.code.length > 0 &&
-
       callback.code.length <= 4096 &&
-
       !/\s/.test(callback.code),
-
       'AUTHORIZATION_CODE_REQUIRED'
-
     );
 
     setStatus(
-
       'Memverifikasi Authorization Code dan PKCE...',
-
       'loading'
-
     );
 
-    const data =
-      await api(
-        'OAUTH_COMPLETE',
-        {
-
-          code:
-            callback.code,
-
-          transactionToken:
-            transaction.transactionToken,
-
-          browserProof:
-            transaction.browserProof,
-
-          state:
-            callback.state,
-
-          codeVerifier:
-            transaction.verifier
-
-        }
-      );
+    const data = await api(
+      'OAUTH_COMPLETE',
+      {
+        code: callback.code,
+        transactionToken: transaction.transactionToken,
+        browserProof: transaction.browserProof,
+        state: callback.state,
+        codeVerifier: transaction.verifier
+      }
+    );
 
     if (isToken(data.sessionToken)) {
-
-      issuedSessionToken =
-        data.sessionToken;
-
+      issuedSessionToken = data.sessionToken;
     }
 
     validateSecureSession(data);
 
     assert(
-
       isToken(issuedSessionToken),
-
       'INVALID_SESSION_TOKEN'
-
     );
 
     setStatus(
-
       'Memeriksa sesi aman pada server...',
-
       'loading'
-
     );
 
-    const verified =
-      validateSecureSession(
-        await api(
-          'SESSION_CHECK',
-          {
-
-            sessionToken:
-              issuedSessionToken
-
-          }
-        )
-      );
+    const verified = validateSecureSession(
+      await api(
+        'SESSION_CHECK',
+        {
+          sessionToken: issuedSessionToken
+        }
+      )
+    );
 
     assert(
-
-      verified.user.email ===
-        data.user.email &&
-
-      verified.user.role ===
-        data.user.role &&
-
-      verified.expiresAt ===
-        data.expiresAt,
-
+      verified.user.email === data.user.email &&
+      verified.user.role === data.user.role &&
+      verified.expiresAt === data.expiresAt,
       'AUTHORIZATION_NOT_CONFIRMED'
-
     );
 
     state.session = {
-
-      token:
-        issuedSessionToken,
-
-      user:
-        verified.user,
-
-      expiresAt:
-        verified.expiresAt,
-
-      lifetime:
-        CONFIG.SESSION_TTL
-
+      token: issuedSessionToken,
+      user: verified.user,
+      expiresAt: verified.expiresAt,
+      lifetime: CONFIG.SESSION_TTL
     };
 
-    showAccount(
-      verified.user
-    );
+    showAccount(verified.user);
 
     setStatus(
-
       'PKCE Verified · State & Nonce Valid · Secure Session Active'
-
     );
 
   } catch (error) {
-
     if (issuedSessionToken) {
-
       try {
-
         await api(
           'SESSION_LOGOUT',
           {
-            sessionToken:
-              issuedSessionToken
+            sessionToken: issuedSessionToken
           }
         );
-
       } catch (logoutError) {}
-
     }
 
     if (transaction) {
-
-      await cancelTransaction(
-        transaction
-      );
-
+      await cancelTransaction(transaction);
     }
 
     clearSession();
 
     setStatus(
-
       errorMessage(error),
-
       'error'
-
     );
 
   } finally {
-
-    /*
-     * Remove references to sensitive callback
-     * values when processing finishes.
-     */
-
     if (transaction) {
-
       transaction.verifier = '';
-
       transaction.browserProof = '';
-
       transaction.transactionToken = '';
-
     }
 
     if (callback) {
-
       callback.code = null;
-
       callback.state = null;
-
     }
-
   }
-
 }
 
 
@@ -2547,56 +1975,38 @@ async function handleOAuthCallback(callback) {
 ===================================== */
 
 function updateSessionTimer() {
-
   if (!state.session) return;
 
-  const remaining =
-    Math.max(
+  const remaining = Math.max(
+    0,
+    state.session.expiresAt - nowSeconds()
+  );
 
-      0,
+  const minutes = Math.floor(
+    remaining / 60
+  );
 
-      state.session.expiresAt -
-        nowSeconds()
-
-    );
-
-  const minutes =
-    Math.floor(remaining / 60);
-
-  const seconds =
-    remaining % 60;
+  const seconds = remaining % 60;
 
   $('session-clock').textContent =
-
     String(minutes).padStart(2, '0') +
-
     ':' +
-
     String(seconds).padStart(2, '0');
 
   $('session-progress').style.width =
-
     Math.min(
       100,
-
-      remaining /
-        state.session.lifetime * 100
+      remaining / state.session.lifetime * 100
     ) + '%';
 
   if (remaining <= 0) {
-
     clearSession();
 
     setStatus(
-
       ERRORS.SESSION_EXPIRED,
-
       'error'
-
     );
-
   }
-
 }
 
 
@@ -2605,99 +2015,61 @@ function updateSessionTimer() {
 ===================================== */
 
 async function checkSession() {
-
   if (
-
     state.busy ||
-
     state.redirecting ||
-
     !state.session
-
   ) return;
 
-  const currentSession =
-    state.session;
+  const currentSession = state.session;
 
   state.busy = true;
 
   refreshControls();
 
   setStatus(
-
     'Memeriksa sesi PKCE pada server...',
-
     'loading'
-
   );
 
   try {
-
-    const data =
-      validateSecureSession(
-        await api(
-          'SESSION_CHECK',
-          {
-
-            sessionToken:
-              currentSession.token
-
-          }
-        )
-      );
-
-    if (
-      state.session !== currentSession
-    ) return;
-
-    assert(
-
-      data.user.email ===
-        currentSession.user.email &&
-
-      data.user.role ===
-        currentSession.user.role,
-
-      'AUTHORIZATION_NOT_CONFIRMED'
-
+    const data = validateSecureSession(
+      await api(
+        'SESSION_CHECK',
+        {
+          sessionToken: currentSession.token
+        }
+      )
     );
 
-    currentSession.expiresAt =
-      data.expiresAt;
+    if (state.session !== currentSession) return;
 
-    currentSession.user =
-      data.user;
+    assert(
+      data.user.email === currentSession.user.email &&
+      data.user.role === currentSession.user.role,
+      'AUTHORIZATION_NOT_CONFIRMED'
+    );
+
+    currentSession.expiresAt = data.expiresAt;
+    currentSession.user = data.user;
 
     showAccount(data.user);
 
     setStatus(
-
       'Secure Session Check · PASS'
-
     );
 
   } catch (error) {
-
-    if (
-      state.session !== currentSession
-    ) return;
+    if (state.session !== currentSession) return;
 
     const invalidSessionCodes = [
-
       'SESSION_NOT_FOUND',
-
       'SESSION_EXPIRED',
-
       'ACCOUNT_NOT_AUTHORIZED',
-
       'INVALID_SESSION_TOKEN',
-
       'SECURE_SESSION_REQUIRED',
-
       'AUTHORIZATION_NOT_CONFIRMED',
-
       'UNSAFE_RESPONSE'
-
     ];
 
     if (
@@ -2705,31 +2077,20 @@ async function checkSession() {
         error.message
       )
     ) {
-
       clearSession();
-
     } else {
-
       markSessionVerified(false);
-
     }
 
     setStatus(
-
       errorMessage(error),
-
       'error'
-
     );
 
   } finally {
-
     state.busy = false;
-
     refreshControls();
-
   }
-
 }
 
 
@@ -2738,60 +2099,38 @@ async function checkSession() {
 ===================================== */
 
 async function logout() {
-
-  if (
-    state.busy ||
-    !state.session
-  ) return;
+  if (state.busy || !state.session) return;
 
   state.busy = true;
 
   refreshControls();
 
-  const token =
-    state.session.token;
+  const token = state.session.token;
 
   setStatus(
-
     'Mencabut sesi pada server...',
-
     'loading'
-
   );
 
   try {
-
-    const result =
-      await api(
-        'SESSION_LOGOUT',
-        {
-
-          sessionToken: token
-
-        }
-      );
+    const result = await api(
+      'SESSION_LOGOUT',
+      {
+        sessionToken: token
+      }
+    );
 
     assertLocked(result);
 
     assert(
-
       result.sessionRevoked === true &&
-
       result.authenticated === false,
-
       'INVALID_SERVER_RESPONSE'
-
     );
-
-    /*
-     * Check that the revoked session
-     * cannot be used again.
-     */
 
     let revocationVerified = false;
 
     try {
-
       await api(
         'SESSION_CHECK',
         {
@@ -2800,50 +2139,34 @@ async function logout() {
       );
 
     } catch (error) {
-
       revocationVerified =
-
-        error.message ===
-          'SESSION_NOT_FOUND';
-
+        error.message === 'SESSION_NOT_FOUND';
     }
 
     clearSession();
 
     setStatus(
-
       revocationVerified
-
         ? 'Logout PASS · Sesi lama tidak dapat digunakan'
-
         : 'Logout diterima · Pencabutan belum terkonfirmasi',
 
       revocationVerified
         ? 'success'
         : 'error'
-
     );
 
   } catch (error) {
-
     clearSession();
 
     setStatus(
-
       'Logout lokal berhasil. Pencabutan sesi server belum terkonfirmasi.',
-
       'error'
-
     );
 
   } finally {
-
     state.busy = false;
-
     refreshControls();
-
   }
-
 }
 
 
@@ -2852,95 +2175,62 @@ async function logout() {
 ===================================== */
 
 async function initialize() {
-
   state.busy = true;
 
   refreshControls();
 
   try {
-
     validateEnvironment();
 
     setStatus(
-
       'Memeriksa Secure Gateway...',
-
       'loading'
-
     );
 
     await pingGateway();
 
     if (OAUTH_CALLBACK) {
-
       await handleOAuthCallback(
         OAUTH_CALLBACK
       );
 
     } else {
-
-      /*
-       * Clean up transactions left behind
-       * when the user returns without a callback.
-       */
-
-      const abandoned =
-        readTransaction();
+      const abandoned = readTransaction();
 
       removeTransaction();
 
       if (abandoned) {
-
-        await cancelTransaction(
-          abandoned
-        );
-
+        await cancelTransaction(abandoned);
       }
 
       setStatus(
-
         'Secure Gateway online · Siap login Google'
-
       );
-
     }
 
   } catch (error) {
-
     state.gatewayOnline = false;
 
     try {
-
       removeTransaction();
-
     } catch (storageError) {}
 
     clearSession();
 
     setConnection(
-
       'offline',
-
       'Koneksi atau konfigurasi gagal'
-
     );
 
     setStatus(
-
       errorMessage(error),
-
       'error'
-
     );
 
   } finally {
-
     state.busy = false;
-
     refreshControls();
-
   }
-
 }
 
 
@@ -2953,64 +2243,38 @@ $('retry').addEventListener(
   checkGateway
 );
 
-
 $('google-login').addEventListener(
   'click',
   startLogin
 );
-
 
 $('check-session').addEventListener(
   'click',
   checkSession
 );
 
-
 $('logout').addEventListener(
   'click',
   logout
 );
 
-
-/*
- * Prevent restoring a stale authenticated
- * view through the browser back-forward cache.
- */
-
 window.addEventListener(
   'pageshow',
   function(event) {
-
     if (event.persisted) {
-
       location.reload();
-
     }
-
   }
 );
-
-
-/*
- * Refresh displayed time when the tab
- * becomes visible again.
- */
 
 document.addEventListener(
   'visibilitychange',
   function() {
-
-    if (
-      document.visibilityState === 'visible'
-    ) {
-
+    if (document.visibilityState === 'visible') {
       updateClock();
-
     }
-
   }
 );
-
 
 updateClock();
 
@@ -3025,158 +2289,8 @@ initialize();
 
 </script>
 
-<script>
-(() => {
-  const button = document.createElement('button');
-
-  button.className = 'action-button';
-  button.type = 'button';
-  button.textContent = 'Uji Koneksi Database';
-
-  const output = document.createElement('pre');
-
-  output.style.whiteSpace = 'pre-wrap';
-  output.style.textAlign = 'left';
-  output.style.fontSize = '12px';
-  output.style.lineHeight = '1.8';
-
-  const logoutButton = document.getElementById('logout');
-
-  logoutButton.before(button);
-  button.after(output);
-
-  button.addEventListener('click', async () => {
-
-    if (!state.session || state.busy) return;
-
-    const currentSession = state.session;
-    const results = [];
-    let target = null;
-
-    state.busy = true;
-    button.disabled = true;
-    refreshControls();
-
-    output.textContent = 'Memeriksa database...';
-
-    async function read(action, payload) {
-      if (
-        state.session !== currentSession ||
-        currentSession.expiresAt <= nowSeconds()
-      ) {
-        throw new Error('SESSION_EXPIRED');
-      }
-
-      const result = await api(action, {
-        sessionToken: currentSession.token,
-        payload
-      });
-
-      if (result.action !== action || !result.data) {
-        throw new Error('INVALID_READ_RESPONSE');
-      }
-
-      return result.data;
-    }
-
-    async function test(name, callback) {
-      try {
-        const result = await callback();
-
-        results.push({
-          name,
-          passed: true,
-          result
-        });
-
-      } catch (error) {
-
-        const code = String(error.message || '');
-
-        results.push({
-          name,
-          passed: false,
-          result: /^[A-Z0-9_]{1,80}$/.test(code)
-            ? code
-            : 'READ_TEST_FAILED'
-        });
-
-      }
-
-      output.textContent = results.map(r =>
-        (r.passed ? 'PASS' : 'FAIL') +
-        ' | ' + r.name +
-        '\n' + r.result
-      ).join('\n\n');
-    }
-
-    try {
-
-      await test('READ_DASHBOARD', async () => {
-
-        const data = await read(
-          'READ_DASHBOARD',
-          { date: '2026-12-11' }
-        );
-
-        if (!Number.isInteger(data.health?.totalAgenda)) {
-          throw new Error('INVALID_DASHBOARD');
-        }
-
-        return 'Total agenda: ' + data.health.totalAgenda;
-      });
-
-      await test('READ_AGENDA', async () => {
-
-        const data = await read('READ_AGENDA', {
-          startDate: '2026-12-11',
-          endDate: '2026-12-11',
-          offset: 0,
-          limit: 100
-        });
-
-        target = data.agenda.find(
-          a => a.identityReady && a.agendaId
-        );
-
-        return 'Agenda terbaca: ' + data.returned;
-      });
-
-      await test('READ_AGENDA_DETAIL', async () => {
-
-        if (!target) {
-          throw new Error('NO_ELIGIBLE_AGENDA');
-        }
-
-        const data = await read(
-          'READ_AGENDA_DETAIL',
-          { agendaId: target.agendaId }
-        );
-
-        if (data.agenda.agendaId !== target.agendaId) {
-          throw new Error('IDENTITY_MISMATCH');
-        }
-
-        return 'Detail agenda terverifikasi';
-      });
-
-      const passed = results.filter(r => r.passed).length;
-
-      output.textContent +=
-        '\n\nLIVE AUTHENTICATED READ: ' +
-        passed + '/3 PASS';
-
-      output.style.color =
-        passed === 3 ? '#A4E8BE' : '#ED6B70';
-
-    } finally {
-      state.busy = false;
-      button.disabled = false;
-      refreshControls();
-    }
-  });
-})();
-</script>
+<!-- LIVE AGENDA DATA ENGINE -->
 <script src="./agenda-read.js"></script>
+
 </body>
 </html>
