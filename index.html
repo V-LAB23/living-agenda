@@ -5,7 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#202320">
+
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <title>Living Agenda V2.0</title>
 
@@ -16,58 +17,117 @@
         href="https://fonts.gstatic.com"
         crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
   <style>
 
+    /* =====================================
+       1. DESIGN SYSTEM
+    ===================================== */
+
     :root {
+
       --bg: #202320;
       --surface: #30352E;
+      --surface-dark: #242923;
+
       --text: #F5F6F2;
       --muted: #AEB6AB;
-      --green: #59C785;
+
       --border: #454C43;
-      --error: #ED6B70;
+
+      --green: #59C785;
+      --green-light: #A4E8BE;
+      --green-dark: #223D2C;
+
+      --red: #ED6B70;
+      --red-dark: #45292B;
+
+      --yellow: #FFCB36;
+      --yellow-dark: #453D23;
+
     }
 
     * {
       box-sizing: border-box;
     }
 
-    body {
-      margin: 0;
-      min-height: 100dvh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Outfit', sans-serif;
-      display: grid;
-      place-items: center;
-      padding: 24px;
+    html {
+      color-scheme: dark;
     }
 
+    body {
+
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+
+      background: var(--bg);
+      color: var(--text);
+
+      font-family: 'DM Sans', sans-serif;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      padding: 24px;
+
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+
+    /* =====================================
+       2. MAIN SHELL
+    ===================================== */
+
     .shell {
-      width: min(100%, 460px);
-      animation: enter .65s ease-out both;
+
+      width: 100%;
+      max-width: 460px;
+
+      animation: enter .55s
+        cubic-bezier(.19, 1, .22, 1);
+
     }
 
     .card {
-      padding: 40px 30px;
-      background: var(--surface);
+
       border: 1px solid var(--border);
+
+      background: var(--surface);
+
       border-radius: 28px;
+
+      padding: 40px 30px;
+
       text-align: center;
+
     }
 
     .logo {
+
       width: 76px;
       height: 76px;
+
+      border-radius: 24px;
+
+      background: var(--green);
+      color: #153A24;
+
+      margin: 0 auto 30px;
+
       display: grid;
       place-items: center;
-      margin: 0 auto 30px;
-      border-radius: 24px;
-      background: var(--green);
-      color: #173321;
+
     }
 
     .logo svg {
@@ -76,148 +136,441 @@
     }
 
     .eyebrow {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 2px;
+
       color: var(--muted);
+
+      font-size: 11px;
+      font-weight: 700;
+
+      letter-spacing: 2px;
+
+      margin-bottom: 12px;
+
     }
 
     h1 {
+
+      font-family: 'Outfit', sans-serif;
+
       font-size: clamp(36px, 8vw, 52px);
-      font-weight: 700;
+
+      line-height: 1.05;
+
       letter-spacing: -2px;
-      line-height: 1;
-      margin: 14px 0;
+
+      font-weight: 800;
+
+      margin: 0;
+
     }
 
     .description {
-      font-family: 'Manrope', sans-serif;
+
       color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
+
+      font-size: 14px;
+      line-height: 1.65;
+
+      margin-top: 14px;
+
     }
 
+
+    /* =====================================
+       3. CLOCK
+    ===================================== */
+
     .clock {
-      margin-top: 30px;
-      font-weight: 700;
-      font-size: 60px;
-      line-height: 1;
+
+      font-family: 'Outfit', sans-serif;
+
+      font-size: 64px;
+      font-weight: 800;
+
       letter-spacing: -3px;
+
+      line-height: 1;
+
+      margin-top: 34px;
+
       font-variant-numeric: tabular-nums;
+
     }
 
     .seconds {
+
+      font-size: 28px;
+
+      font-weight: 500;
+
       color: var(--muted);
-      font-size: 26px;
-      font-weight: 400;
+
       letter-spacing: -1px;
+
     }
 
     .date {
-      color: var(--muted);
+
       font-size: 12px;
+
+      color: var(--muted);
+
       margin-top: 12px;
+
     }
 
     .separator {
+
       height: 1px;
+
       background: var(--border);
-      margin: 26px 0;
+
+      margin: 28px 0;
+
     }
 
+
+    /* =====================================
+       4. GATEWAY CONNECTION
+    ===================================== */
+
+    .connection {
+
+      display: flex;
+      align-items: center;
+
+      gap: 12px;
+
+      padding: 13px 15px;
+
+      margin-bottom: 22px;
+
+      background: var(--surface-dark);
+
+      border: 1px solid var(--border);
+
+      border-radius: 12px;
+
+      text-align: left;
+
+    }
+
+    .connection-icon {
+
+      width: 34px;
+      height: 34px;
+
+      flex-shrink: 0;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 10px;
+
+      background: #3B433A;
+
+      color: var(--muted);
+
+    }
+
+    .connection-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .connection.online .connection-icon {
+
+      background: var(--green-dark);
+
+      color: var(--green);
+
+    }
+
+    .connection.offline .connection-icon {
+
+      background: var(--red-dark);
+
+      color: var(--red);
+
+    }
+
+    .connection-info {
+
+      flex: 1;
+
+      min-width: 0;
+
+    }
+
+    .connection-title {
+
+      font-size: 12px;
+
+      font-weight: 700;
+
+    }
+
+    .connection-detail {
+
+      color: var(--muted);
+
+      font-size: 11px;
+
+      margin-top: 4px;
+
+    }
+
+    .retry {
+
+      background: transparent;
+
+      border: 1px solid var(--border);
+
+      border-radius: 8px;
+
+      color: var(--text);
+
+      font-size: 11px;
+
+      padding: 7px 10px;
+
+      cursor: pointer;
+
+    }
+
+    .retry:hover {
+      background: #40463D;
+    }
+
+    .retry:disabled {
+
+      opacity: .5;
+
+      cursor: default;
+
+    }
+
+
+    /* =====================================
+       5. LOGIN
+    ===================================== */
+
     .login-title {
-      font-size: 15px;
+
+      font-family: 'Outfit', sans-serif;
+
+      font-size: 16px;
+
       font-weight: 600;
-      margin-bottom: 15px;
+
+      margin-bottom: 16px;
+
     }
 
     #google-button {
-      display: flex;
-      justify-content: center;
+
+      width: 100%;
+
       min-height: 44px;
-    }
 
-    .status {
       display: flex;
-      align-items: center;
       justify-content: center;
-      gap: 9px;
-      padding: 14px;
-      border-radius: 12px;
-      background: #243E2E;
-      color: #A6EDBD;
-      font-size: 12px;
-      line-height: 1.6;
-      margin-top: 20px;
+      align-items: center;
+
     }
 
-    .status.error {
-      background: #482B30;
-      color: #FFD3D5;
+    #google-button.busy {
+
+      pointer-events: none;
+
+      opacity: .55;
+
     }
 
-    .dot {
-      flex-shrink: 0;
-      width: 7px;
-      height: 7px;
-      background: currentColor;
-      border-radius: 50%;
-    }
+
+    /* =====================================
+       6. VERIFIED ACCOUNT
+    ===================================== */
 
     .account {
-      background: #252A24;
+
+      background: var(--surface-dark);
+
       border: 1px solid var(--border);
-      padding: 20px;
-      border-radius: 16px;
-      margin-top: 15px;
-      overflow-wrap: anywhere;
+
+      border-radius: 20px;
+
+      padding: 22px;
+
     }
 
     .avatar {
-      width: 54px;
-      height: 54px;
+
+      width: 60px;
+      height: 60px;
+
+      margin: 0 auto 14px;
+
       border-radius: 50%;
-      margin-bottom: 12px;
-      background: var(--green);
-      display: inline-grid;
+
+      display: grid;
       place-items: center;
-      color: #173321;
-      font-size: 24px;
+
+      background: var(--green);
+
+      color: #153A24;
+
+      font-family: 'Outfit', sans-serif;
+
+      font-size: 28px;
+
       font-weight: 700;
+
     }
 
     .account-name {
-      color: var(--text);
-      font-size: 18px;
-      font-weight: 600;
+
+      font-family: 'Outfit', sans-serif;
+
+      font-size: 19px;
+
+      font-weight: 700;
+
+      overflow-wrap: anywhere;
+
     }
 
     .account-email {
-      color: var(--muted);
+
       font-size: 12px;
+
+      color: var(--muted);
+
       margin-top: 5px;
+
+      overflow-wrap: anywhere;
+
+    }
+
+    .verified-label {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 6px;
+
+      padding: 6px 10px;
+
+      border-radius: 8px;
+
+      background: var(--green-dark);
+
+      color: var(--green-light);
+
+      font-size: 11px;
+
+      font-weight: 700;
+
+      margin-top: 14px;
+
+    }
+
+    .verified-label svg {
+
+      width: 15px;
+      height: 15px;
+
     }
 
     .account-note {
+
       color: var(--muted);
+
       font-size: 12px;
+
       line-height: 1.6;
+
       margin-top: 15px;
+
+    }
+
+    .test-results {
+
+      text-align: left;
+
+      margin-top: 18px;
+
+      padding-top: 14px;
+
+      border-top: 1px solid var(--border);
+
+    }
+
+    .test-row {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 12px;
+
+      font-size: 11px;
+
+      margin: 11px 0;
+
+    }
+
+    .test-row span:first-child {
+      color: var(--muted);
+    }
+
+    .pass {
+
+      color: var(--green-light);
+
+      font-weight: 700;
+
+    }
+
+    .locked {
+
+      color: var(--muted);
+
+      font-weight: 600;
+
     }
 
     .logout {
+
       width: 100%;
+
       border: 1px solid var(--border);
+
       background: #40463D;
+
       color: var(--text);
-      font-family: inherit;
+
       font-size: 13px;
-      font-weight: 500;
+
+      font-weight: 600;
+
       padding: 12px;
+
       border-radius: 10px;
+
       margin-top: 16px;
+
       cursor: pointer;
-      transition: background .2s, transform .2s;
+
+      transition:
+
+        background .2s,
+
+        transform .2s;
+
     }
 
     .logout:hover {
@@ -228,32 +581,145 @@
       transform: scale(.97);
     }
 
-    .privacy {
+
+    /* =====================================
+       7. STATUS
+    ===================================== */
+
+    .status {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 9px;
+
+      background: var(--green-dark);
+
+      color: var(--green-light);
+
+      padding: 14px;
+
+      border-radius: 13px;
+
+      font-size: 12px;
+
+      font-weight: 600;
+
+      line-height: 1.5;
+
+      margin-top: 24px;
+
+    }
+
+    .status.error {
+
+      background: var(--red-dark);
+
+      color: #FFB5B8;
+
+    }
+
+    .status.loading {
+
+      background: var(--yellow-dark);
+
+      color: var(--yellow);
+
+    }
+
+    .dot {
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+
+      background: currentColor;
+
+      flex-shrink: 0;
+
+    }
+
+    .status.loading .dot {
+
+      animation: pulse 1s ease-in-out infinite;
+
+    }
+
+    .request-id {
+
+      margin-top: 10px;
+
       color: var(--muted);
-      font-size: 11px;
+
+      font-size: 10px;
+
+      overflow-wrap: anywhere;
+
+    }
+
+    .privacy {
+
       margin-top: 20px;
+
+      color: var(--muted);
+
+      font-size: 11px;
+
+      line-height: 1.5;
+
     }
 
     footer {
+
       text-align: center;
-      font-size: 11px;
+
       color: var(--muted);
+
+      font-size: 11px;
+
       margin-top: 20px;
+
     }
 
-    [hidden] {
-      display: none !important;
-    }
+
+    /* =====================================
+       8. MOTION & RESPONSIVE
+    ===================================== */
 
     @keyframes enter {
+
       from {
+
         opacity: 0;
+
         transform: translateY(12px);
+
       }
+
       to {
+
         opacity: 1;
+
         transform: translateY(0);
+
       }
+
+    }
+
+    @keyframes pulse {
+
+      0%, 100% {
+        opacity: .5;
+      }
+
+      50% {
+        opacity: 1;
+      }
+
     }
 
     @media (max-width: 420px) {
@@ -270,16 +736,29 @@
         font-size: 52px;
       }
 
+      .account {
+        padding: 17px;
+      }
+
+      .logo {
+
+        width: 66px;
+        height: 66px;
+
+        margin-bottom: 24px;
+
+      }
+
     }
 
     @media (prefers-reduced-motion: reduce) {
 
-      .shell {
-        animation: none;
-      }
-
       * {
+
+        animation: none !important;
+
         transition: none !important;
+
       }
 
     }
@@ -292,6 +771,8 @@
   <main class="shell">
 
     <section class="card">
+
+      <!-- APPLICATION IDENTITY -->
 
       <div class="logo">
 
@@ -321,14 +802,22 @@
       <h1>Living Agenda</h1>
 
       <div class="description">
+
         Agenda Pimpinan<br>
+
         Version 2.0
+
       </div>
 
+
+      <!-- CLOCK -->
+
       <div class="clock">
+
         <span id="clock">00:00</span><span
           class="seconds"
           id="seconds">:00</span>
+
       </div>
 
       <div class="date" id="date">
@@ -336,6 +825,60 @@
       </div>
 
       <div class="separator"></div>
+
+
+      <!-- GATEWAY STATUS -->
+
+      <div class="connection"
+           id="connection">
+
+        <div class="connection-icon">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8"
+               stroke-linecap="round"
+               stroke-linejoin="round">
+
+            <rect x="3" y="3"
+                  width="18" height="8"
+                  rx="2"/>
+
+            <rect x="3" y="13"
+                  width="18" height="8"
+                  rx="2"/>
+
+            <path d="M7 7h.01M7 17h.01"/>
+
+          </svg>
+
+        </div>
+
+        <div class="connection-info">
+
+          <div class="connection-title"
+               id="connection-title">
+            API Gateway
+          </div>
+
+          <div class="connection-detail"
+               id="connection-detail">
+            Memeriksa koneksi...
+          </div>
+
+        </div>
+
+        <button class="retry"
+                id="retry"
+                type="button">
+          Cek ulang
+        </button>
+
+      </div>
+
+
+      <!-- GOOGLE LOGIN -->
 
       <section id="login-section">
 
@@ -347,13 +890,15 @@
 
       </section>
 
+
+      <!-- SERVER VERIFIED ACCOUNT -->
+
       <section class="account"
                id="account-section"
                hidden>
 
-        <div class="avatar" id="avatar">
-          G
-        </div>
+        <div class="avatar"
+             id="avatar">G</div>
 
         <div class="account-name"
              id="account-name"></div>
@@ -361,39 +906,131 @@
         <div class="account-email"
              id="account-email"></div>
 
+        <div class="verified-label">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2"
+               stroke-linecap="round"
+               stroke-linejoin="round">
+
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/>
+
+            <path d="m9 12 2 2 4-4"/>
+
+          </svg>
+
+          Backend Verified
+
+        </div>
+
         <div class="account-note">
-          Kredensial Google diterima.
-          Verifikasi identitas dan hak akses
-          oleh backend belum diaktifkan.
+
+          Identitas Google berhasil diperiksa
+          oleh API Gateway pengujian.
+
+        </div>
+
+        <div class="test-results">
+
+          <div class="test-row">
+
+            <span>HTTP POST Connection</span>
+
+            <span class="pass">PASS</span>
+
+          </div>
+
+          <div class="test-row">
+
+            <span>Google Token Verification</span>
+
+            <span class="pass">PASS</span>
+
+          </div>
+
+          <div class="test-row">
+
+            <span>Account Authorization</span>
+
+            <span class="pass">PASS</span>
+
+          </div>
+
+          <div class="test-row">
+
+            <span>Role</span>
+
+            <span class="pass"
+                  id="account-role">
+              TEST_OPERATOR
+            </span>
+
+          </div>
+
+          <div class="test-row">
+
+            <span>Database Access</span>
+
+            <span class="locked">LOCKED</span>
+
+          </div>
+
+          <div class="test-row">
+
+            <span>Production Access</span>
+
+            <span class="locked">LOCKED</span>
+
+          </div>
+
         </div>
 
         <button class="logout"
-                id="logout">
+                id="logout"
+                type="button">
+
           Keluar dari aplikasi
+
         </button>
 
       </section>
 
-      <div class="status" id="status">
+
+      <!-- APPLICATION STATUS -->
+
+      <div class="status loading"
+           id="status">
 
         <span class="dot"></span>
 
         <span id="status-text"
               role="status"
               aria-live="polite">
-          Memuat Google Sign-In...
+
+          Memuat aplikasi...
+
         </span>
 
       </div>
 
+      <div class="request-id"
+           id="request-id"
+           hidden></div>
+
       <div class="privacy">
-        Akses data kedinasan belum diaktifkan
+
+        Akses data kedinasan belum diaktifkan.
+
       </div>
 
     </section>
 
     <footer>
-      Development Build · Authentication Test
+
+      Development Build · Live Authentication Test
+
     </footer>
 
   </main>
@@ -401,25 +1038,61 @@
 
   <script>
 
-    /* ===================================
+    'use strict';
+
+
+    /* =====================================
        1. CONFIGURATION
-    =================================== */
+    ===================================== */
 
     const CONFIG = Object.freeze({
+
+      VERSION: '2.0',
+
+      MODE: 'ISOLATED_AUTH_TEST',
+
+      TIMEZONE: 'Asia/Jakarta',
 
       CLIENT_ID:
         '609173932515-j5p4715973eo6j28e80svhjmi8v4d2me.apps.googleusercontent.com',
 
-      TIMEZONE: 'Asia/Jakarta',
+      API_URL:
+        'https://script.google.com/macros/s/AKfycbztIW7O_R5vwmXDTrH1X3fV0Mzvo63bzRBGFbIYQIC2C63Kvn_aOfoADQYF3KDJfQ3T/exec',
 
-      MODE: 'AUTH_TEST'
+      REQUEST_TIMEOUT: 30000
 
     });
 
 
-    /* ===================================
-       2. CLOCK WIB
-    =================================== */
+    /* =====================================
+       2. APPLICATION STATE
+
+       No token persistence.
+       No localStorage.
+       No sessionStorage.
+    ===================================== */
+
+    const state = {
+
+      gatewayOnline: false,
+
+      pingBusy: false,
+
+      authBusy: false,
+
+      googleReady: false,
+
+      verified: false
+
+    };
+
+    const $ = id =>
+      document.getElementById(id);
+
+
+    /* =====================================
+       3. CLOCK WIB
+    ===================================== */
 
     const timeFormatter =
       new Intl.DateTimeFormat('en-GB', {
@@ -427,7 +1100,9 @@
         timeZone: CONFIG.TIMEZONE,
 
         hour: '2-digit',
+
         minute: '2-digit',
+
         second: '2-digit',
 
         hourCycle: 'h23'
@@ -440,8 +1115,11 @@
         timeZone: CONFIG.TIMEZONE,
 
         weekday: 'long',
+
         day: 'numeric',
+
         month: 'long',
+
         year: 'numeric'
 
       });
@@ -453,15 +1131,14 @@
       const parts =
         timeFormatter.format(now).split(':');
 
-      document.getElementById('clock')
-        .textContent = parts[0] + ':' + parts[1];
+      $('clock').textContent =
+        parts[0] + ':' + parts[1];
 
-      document.getElementById('seconds')
-        .textContent = ':' + parts[2];
+      $('seconds').textContent =
+        ':' + parts[2];
 
-      document.getElementById('date')
-        .textContent =
-          dateFormatter.format(now) + ' · WIB';
+      $('date').textContent =
+        dateFormatter.format(now) + ' · WIB';
 
     }
 
@@ -470,139 +1147,669 @@
     setInterval(updateClock, 1000);
 
 
-    /* ===================================
-       3. STATUS DISPLAY
-    =================================== */
+    /* =====================================
+       4. UI STATUS
+    ===================================== */
 
-    function setStatus(message, error = false) {
+    function setStatus(message, type = 'success') {
 
-      document.getElementById('status-text')
-        .textContent = message;
+      $('status-text').textContent = message;
 
-      document.getElementById('status')
-        .classList.toggle('error', error);
-
-    }
-
-
-    /* ===================================
-       4. DECODE GOOGLE TOKEN
-
-       DISPLAY ONLY.
-       Bukan validasi keamanan.
-       Tidak memberikan akses database.
-    =================================== */
-
-    function decodeCredential(token) {
-
-      const parts = token.split('.');
-
-      if (parts.length !== 3) {
-
-        throw new Error('INVALID_TOKEN_FORMAT');
-
-      }
-
-      let base64 = parts[1]
-        .replace(/-/g, '+')
-        .replace(/_/g, '/');
-
-      base64 = base64.padEnd(
-        Math.ceil(base64.length / 4) * 4,
-        '='
+      $('status').classList.toggle(
+        'error',
+        type === 'error'
       );
 
-      const binary = atob(base64);
-
-      const bytes = Uint8Array.from(
-        binary,
-        char => char.charCodeAt(0)
-      );
-
-      return JSON.parse(
-        new TextDecoder().decode(bytes)
+      $('status').classList.toggle(
+        'loading',
+        type === 'loading'
       );
 
     }
 
+    function showRequestId(id) {
 
-    /* ===================================
-       5. GOOGLE CALLBACK
-    =================================== */
+      $('request-id').textContent =
+        id ? 'Request ID: ' + id : '';
 
-    function handleCredentialResponse(response) {
+      $('request-id').hidden = !id;
+
+    }
+
+    function setConnection(status, detail) {
+
+      const connection = $('connection');
+
+      connection.classList.toggle(
+        'online',
+        status === 'online'
+      );
+
+      connection.classList.toggle(
+        'offline',
+        status === 'offline'
+      );
+
+      $('connection-title').textContent =
+
+        status === 'online'
+
+          ? 'API Gateway Online'
+
+          : status === 'offline'
+
+            ? 'API Gateway Offline'
+
+            : 'Memeriksa API Gateway';
+
+      $('connection-detail').textContent =
+        detail;
+
+    }
+
+    function updateLoginAvailability() {
+
+      const unavailable =
+
+        !state.googleReady ||
+
+        !state.gatewayOnline ||
+
+        state.authBusy ||
+
+        state.pingBusy;
+
+      $('google-button').classList.toggle(
+        'busy',
+        unavailable
+      );
+
+      $('google-button').inert =
+        unavailable;
+
+    }
+
+
+    /* =====================================
+       5. ERROR MESSAGES
+    ===================================== */
+
+    const ERROR_MESSAGES = Object.freeze({
+
+      ACCOUNT_NOT_AUTHORIZED:
+        'Akun Google ini belum diizinkan.',
+
+      EMAIL_AUTHORITY_NOT_SUPPORTED:
+        'Jenis akun Google belum didukung.',
+
+      EMAIL_NOT_VERIFIED:
+        'Email Google belum terverifikasi.',
+
+      TOKEN_REQUIRED:
+        'Kredensial Google tidak diterima.',
+
+      INVALID_TOKEN_STRUCTURE:
+        'Kredensial Google tidak valid.',
+
+      GOOGLE_TOKEN_REJECTED:
+        'Token ditolak oleh layanan Google.',
+
+      INVALID_AUDIENCE:
+        'Konfigurasi OAuth Client ID tidak cocok.',
+
+      INVALID_ISSUER:
+        'Penerbit token tidak valid.',
+
+      TOKEN_EXPIRED:
+        'Token kedaluwarsa. Silakan masuk kembali.',
+
+      GOOGLE_VERIFICATION_UNAVAILABLE:
+        'Layanan verifikasi Google tidak tersedia.',
+
+      NETWORK_ERROR:
+        'Koneksi HTTP gagal. Periksa jaringan atau CORS.',
+
+      REQUEST_TIMEOUT:
+        'Server tidak merespons. Silakan coba kembali.',
+
+      INVALID_SERVER_RESPONSE:
+        'Respons server tidak sesuai format.',
+
+      INVALID_GATEWAY_MODE:
+        'Gateway bukan endpoint pengujian yang sesuai.',
+
+      UNSAFE_GATEWAY_RESPONSE:
+        'Pengujian dihentikan karena akses database tidak terkunci.',
+
+      AUTHORIZATION_NOT_CONFIRMED:
+        'Server belum mengonfirmasi hak akses akun.'
+
+    });
+
+    function errorMessage(error) {
+
+      return ERROR_MESSAGES[error.message] ||
+
+        'Verifikasi gagal. Silakan coba kembali.';
+
+    }
+
+
+    /* =====================================
+       6. HTTP CLIENT
+
+       text/plain avoids a JSON
+       CORS preflight request.
+
+       A valid readable CORS response
+       is still required.
+    ===================================== */
+
+    async function apiRequest(action, payload = {}) {
+
+      const controller = new AbortController();
+
+      const timeout = setTimeout(
+
+        () => controller.abort(),
+
+        CONFIG.REQUEST_TIMEOUT
+
+      );
 
       try {
 
-        if (!response.credential) {
+        let response;
+
+        try {
+
+          response = await fetch(
+
+            CONFIG.API_URL,
+
+            {
+
+              method: 'POST',
+
+              mode: 'cors',
+
+              credentials: 'omit',
+
+              redirect: 'follow',
+
+              cache: 'no-store',
+
+              referrerPolicy: 'no-referrer',
+
+              headers: {
+
+                'Content-Type':
+                  'text/plain;charset=UTF-8'
+
+              },
+
+              body: JSON.stringify({
+
+                ...payload,
+
+                action: action
+
+              }),
+
+              signal: controller.signal
+
+            }
+
+          );
+
+        } catch (error) {
+
+          if (error.name === 'AbortError') {
+
+            throw new Error(
+              'REQUEST_TIMEOUT'
+            );
+
+          }
+
+          throw new Error('NETWORK_ERROR');
+
+        }
+
+        if (!response.ok) {
 
           throw new Error(
-            'CREDENTIAL_NOT_RECEIVED'
+            'INVALID_SERVER_RESPONSE'
           );
 
         }
 
-        const profile =
-          decodeCredential(response.credential);
+        let result;
 
-        const name =
-          profile.name || 'Pengguna Google';
+        try {
 
-        const email =
-          profile.email || '';
+          result = await response.json();
 
-        document.getElementById('avatar')
-          .textContent =
-            name.charAt(0).toUpperCase();
+        } catch (error) {
 
-        document.getElementById('account-name')
-          .textContent = name;
+          throw new Error(
 
-        document.getElementById('account-email')
-          .textContent = email;
+            error.name === 'AbortError'
 
-        document.getElementById('login-section')
-          .hidden = true;
+              ? 'REQUEST_TIMEOUT'
 
-        document.getElementById('account-section')
-          .hidden = false;
+              : 'INVALID_SERVER_RESPONSE'
 
-        setStatus(
-          'Google credential diterima · ' +
-          'Backend belum terverifikasi'
-        );
+          );
 
-        // Token tidak disimpan pada localStorage,
-        // sessionStorage atau console.
-        // Belum dikirim ke backend.
+        }
 
-      } catch (error) {
+        if (
 
-        setStatus(
-          'Kredensial Google tidak dapat dibaca.',
-          true
-        );
+          !result ||
+
+          typeof result !== 'object' ||
+
+          typeof result.ok !== 'boolean'
+
+        ) {
+
+          throw new Error(
+            'INVALID_SERVER_RESPONSE'
+          );
+
+        }
+
+        if (
+
+          result.mode !== CONFIG.MODE ||
+
+          result.version !== CONFIG.VERSION
+
+        ) {
+
+          throw new Error(
+            'INVALID_GATEWAY_MODE'
+          );
+
+        }
+
+        showRequestId(result.requestId || '');
+
+        if (!result.ok) {
+
+          throw new Error(
+
+            result.error?.code ||
+
+            'SERVER_REQUEST_REJECTED'
+
+          );
+
+        }
+
+        return result.data;
+
+      } finally {
+
+        clearTimeout(timeout);
 
       }
 
     }
 
 
-    /* ===================================
-       6. INITIALIZE GOOGLE SIGN-IN
-    =================================== */
+    /* =====================================
+       7. LIVE HTTP POST PING
+    ===================================== */
+
+    async function checkGateway() {
+
+      if (
+
+        state.pingBusy ||
+
+        state.authBusy
+
+      ) {
+
+        return;
+
+      }
+
+      state.pingBusy = true;
+
+      state.gatewayOnline = false;
+
+      $('retry').disabled = true;
+
+      updateLoginAvailability();
+
+      setConnection(
+
+        'checking',
+
+        'Menguji HTTP POST dari GitHub...'
+
+      );
+
+      setStatus(
+
+        'Memeriksa koneksi backend...',
+
+        'loading'
+
+      );
+
+      showRequestId('');
+
+      try {
+
+        const data = await apiRequest('PING');
+
+        if (
+
+          !data ||
+
+          data.gatewayOnline !== true
+
+        ) {
+
+          throw new Error(
+            'INVALID_SERVER_RESPONSE'
+          );
+
+        }
+
+        if (
+
+          data.databaseConnected !== false ||
+
+          data.productionAccessEnabled !== false
+
+        ) {
+
+          throw new Error(
+            'UNSAFE_GATEWAY_RESPONSE'
+          );
+
+        }
+
+        state.gatewayOnline = true;
+
+        setConnection(
+
+          'online',
+
+          'HTTP POST berhasil · Isolated Test'
+
+        );
+
+        setStatus(
+
+          state.verified
+
+            ? 'Gateway online · Login terverifikasi sebelumnya'
+
+            : state.googleReady
+
+              ? 'Gateway online · Siap login Google'
+
+              : 'Gateway online · Memuat Google Sign-In'
+
+        );
+
+      } catch (error) {
+
+        state.gatewayOnline = false;
+
+        setConnection(
+
+          'offline',
+
+          'HTTP POST belum berhasil'
+
+        );
+
+        setStatus(
+
+          errorMessage(error),
+
+          'error'
+
+        );
+
+      } finally {
+
+        state.pingBusy = false;
+
+        $('retry').disabled = false;
+
+        updateLoginAvailability();
+
+      }
+
+    }
+
+
+    /* =====================================
+       8. SERVER VERIFIED GOOGLE LOGIN
+    ===================================== */
+
+    async function handleCredentialResponse(response) {
+
+      if (
+
+        state.authBusy ||
+
+        state.pingBusy ||
+
+        state.verified
+
+      ) {
+
+        return;
+
+      }
+
+      if (!state.gatewayOnline) {
+
+        setStatus(
+
+          'Backend belum terhubung. Cek koneksi dahulu.',
+
+          'error'
+
+        );
+
+        return;
+
+      }
+
+      if (
+
+        !response ||
+
+        typeof response.credential !== 'string' ||
+
+        !response.credential
+
+      ) {
+
+        setStatus(
+
+          ERROR_MESSAGES.TOKEN_REQUIRED,
+
+          'error'
+
+        );
+
+        return;
+
+      }
+
+      state.authBusy = true;
+
+      state.verified = false;
+
+      $('retry').disabled = true;
+
+      updateLoginAvailability();
+
+      setStatus(
+
+        'Memverifikasi token Google melalui server...',
+
+        'loading'
+
+      );
+
+      showRequestId('');
+
+      try {
+
+        // Send credential directly to the isolated
+        // development gateway.
+        //
+        // Never decode it for authorization.
+        // Never store or log it.
+
+        const data = await apiRequest(
+
+          'AUTH_TEST',
+
+          {
+
+            token: response.credential
+
+          }
+
+        );
+
+        if (
+
+          !data ||
+
+          data.verified !== true ||
+
+          data.authorized !== true ||
+
+          data.role !== 'TEST_OPERATOR' ||
+
+          typeof data.email !== 'string' ||
+
+          !data.email
+
+        ) {
+
+          throw new Error(
+            'AUTHORIZATION_NOT_CONFIRMED'
+          );
+
+        }
+
+        if (
+
+          data.databaseAccessEnabled !== false ||
+
+          data.productionAccessEnabled !== false
+
+        ) {
+
+          throw new Error(
+            'UNSAFE_GATEWAY_RESPONSE'
+          );
+
+        }
+
+        // Only show identity returned by the server.
+
+        const name =
+          String(data.name || 'Pengguna Google');
+
+        $('account-name').textContent =
+          name;
+
+        $('account-email').textContent =
+          data.email;
+
+        $('account-role').textContent =
+          data.role;
+
+        $('avatar').textContent =
+          name.charAt(0).toUpperCase();
+
+        state.verified = true;
+
+        $('login-section').hidden = true;
+
+        $('account-section').hidden = false;
+
+        setStatus(
+
+          'Google Token Verified · Account Authorized'
+
+        );
+
+      } catch (error) {
+
+        state.verified = false;
+
+        $('account-section').hidden = true;
+
+        $('login-section').hidden = false;
+
+        $('account-name').textContent = '';
+
+        $('account-email').textContent = '';
+
+        setStatus(
+
+          errorMessage(error),
+
+          'error'
+
+        );
+
+      } finally {
+
+        state.authBusy = false;
+
+        $('retry').disabled = false;
+
+        updateLoginAvailability();
+
+      }
+
+    }
+
+
+    /* =====================================
+       9. GOOGLE SIGN-IN
+    ===================================== */
 
     function initializeGoogleSignIn() {
 
       if (
+
         !window.google ||
+
         !google.accounts ||
+
         !google.accounts.id
+
       ) {
 
+        state.googleReady = false;
+
+        updateLoginAvailability();
+
         setStatus(
+
           'Google Sign-In gagal dimuat.',
-          true
+
+          'error'
+
         );
 
         return;
@@ -623,8 +1830,7 @@
 
         });
 
-        const target =
-          document.getElementById('google-button');
+        const target = $('google-button');
 
         google.accounts.id.renderButton(
 
@@ -647,23 +1853,49 @@
             locale: 'id',
 
             width: Math.min(
+
               320,
+
               target.clientWidth
+
             )
 
           }
 
         );
 
-        setStatus(
-          'Google Sign-In siap diuji'
-        );
+        state.googleReady = true;
+
+        updateLoginAvailability();
+
+        if (
+
+          state.gatewayOnline &&
+
+          !state.authBusy
+
+        ) {
+
+          setStatus(
+
+            'Gateway online · Siap login Google'
+
+          );
+
+        }
 
       } catch (error) {
 
+        state.googleReady = false;
+
+        updateLoginAvailability();
+
         setStatus(
+
           'Inisialisasi Google Sign-In gagal.',
-          true
+
+          'error'
+
         );
 
       }
@@ -671,48 +1903,111 @@
     }
 
 
-    /* ===================================
-       7. LOCAL SIGN-OUT
-    =================================== */
+    /* =====================================
+       10. LOCAL SIGN OUT
 
-    document.getElementById('logout')
-      .addEventListener('click', function() {
+       This test does not create
+       a production session.
+    ===================================== */
 
-        if (window.google?.accounts?.id) {
+    function signOut() {
 
-          google.accounts.id.disableAutoSelect();
+      if (state.authBusy) {
 
-        }
+        return;
 
-        document.getElementById('account-name')
-          .textContent = '';
+      }
 
-        document.getElementById('account-email')
-          .textContent = '';
+      if (window.google?.accounts?.id) {
 
-        document.getElementById('avatar')
-          .textContent = 'G';
+        google.accounts.id.disableAutoSelect();
 
-        document.getElementById('account-section')
-          .hidden = true;
+      }
 
-        document.getElementById('login-section')
-          .hidden = false;
+      state.verified = false;
+
+      $('account-name').textContent = '';
+
+      $('account-email').textContent = '';
+
+      $('account-role').textContent = '';
+
+      $('avatar').textContent = 'G';
+
+      $('account-section').hidden = true;
+
+      $('login-section').hidden = false;
+
+      showRequestId('');
+
+      updateLoginAvailability();
+
+      if (state.gatewayOnline) {
 
         setStatus(
-          'Google Sign-In siap diuji'
+
+          'Keluar dari aplikasi · Siap login kembali'
+
         );
 
-      });
+      } else {
+
+        setStatus(
+
+          'Keluar dari aplikasi · Backend belum terhubung',
+
+          'error'
+
+        );
+
+      }
+
+    }
+
+
+    /* =====================================
+       11. EVENT LISTENERS
+    ===================================== */
+
+    $('retry').addEventListener(
+
+      'click',
+
+      checkGateway
+
+    );
+
+    $('logout').addEventListener(
+
+      'click',
+
+      signOut
+
+    );
+
+
+    /* =====================================
+       12. INITIALIZATION
+    ===================================== */
+
+    updateLoginAvailability();
+
+    checkGateway();
 
   </script>
 
   <script
+
     src="https://accounts.google.com/gsi/client"
+
     async
+
     defer
+
     onload="initializeGoogleSignIn()"
-    onerror="setStatus('Library Google gagal dimuat.', true)">
+
+    onerror="setStatus('Library Google gagal dimuat.', 'error')">
+
   </script>
 
 </body>
