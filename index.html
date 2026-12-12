@@ -40,720 +40,54 @@ const OAUTH_CALLBACK = (() => {
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg: #202320;
-  --surface: #30352E;
-  --surface-dark: #242923;
-  --text: #F5F6F2;
-  --muted: #AEB6AB;
-  --border: #454C43;
-  --green: #59C785;
-  --green-light: #A4E8BE;
-  --green-dark: #223D2C;
-  --red: #ED6B70;
-  --red-dark: #45292B;
-  --yellow: #FFCB36;
-  --yellow-dark: #453D23;
-}
+:root{color-scheme:dark;--bg:#202320;--surface:#30352e;--surface-dark:#282d27;--text:#f5f6f2;--muted:#aeb6ab;--border:#454c43;--green:#59c785;--green-light:#a4e8be;--green-dark:#223d2c;--yellow:#ffcb36;--red:#ed6b70;--pink:#c76b96;--radius:26px;--font:'DM Sans',system-ui,sans-serif;--display:'Outfit',system-ui,sans-serif}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;color:var(--text);font:15px/1.5 var(--font);background:radial-gradient(ellipse at 50% -20%,#3c463b 0,transparent 55%),var(--bg);min-height:100dvh}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--green-light);outline-offset:3px}[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1,h2,h3,.display{font-family:var(--display)}.wrap{width:min(100% - 48px,1100px);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;color:#182b20;background:#a4e8be}.brand-mark svg{width:25px;height:25px}.brand-name{font:600 22px/1.1 var(--display);letter-spacing:-.7px}.kicker{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--muted)}.top-actions{display:flex;align-items:center;gap:8px}.button,.icon-button,.pill{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-weight:600}.button:hover,.icon-button:hover,.pill:hover{border-color:#778573;background:#3b4439}.icon-button{width:44px;padding:0}.icon-button svg,.button svg,.nav-item svg{width:21px;height:21px;flex:none;stroke-width:1.7}.button.primary{background:var(--green-light);color:#162a1c;border-color:transparent}.button.primary:hover{background:#c2f3d2}.button.text{background:transparent;border-color:transparent}.connection{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}.connection::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--yellow)}.connection.online::before{background:var(--green)}.connection.offline::before{background:var(--red)}.connection-detail{font-size:10px}.retry{border:0;background:transparent;color:var(--green-light);padding:8px}.clock-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:12px auto 4px}.clock{font:600 clamp(44px,7vw,76px)/1 var(--display);letter-spacing:-3px;font-variant-numeric:tabular-nums}.seconds{font-size:.42em;color:var(--muted);letter-spacing:-1px}.date{font-size:13px;color:var(--muted);margin-top:6px}.tag{border:1px solid var(--border);border-radius:99px;padding:6px 10px;font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}.tag.green{background:#223d2c;color:#a4e8be;border-color:#476a50}.status{font-size:12px;color:var(--muted);margin:10px 0;overflow-wrap:anywhere}.status.error,.error{color:#ffaaa9}.status.loading{color:#f2d584}.request-id{font-size:10px;color:var(--muted);overflow-wrap:anywhere}.login-card{max-width:510px;margin:48px auto 80px;padding:38px;border-radius:32px;background:var(--surface);border:1px solid var(--border);box-shadow:0 20px 80px #0002}.login-card h1{font-size:clamp(36px,6vw,53px);line-height:1.05;letter-spacing:-1.8px;margin:12px 0}.login-card p{color:var(--muted);margin:16px 0 24px}.google-login{width:100%;min-height:54px;background:#f7f8f4;color:#202320;border:0;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700}.google-login svg{width:22px;height:22px}.login-note{font-size:12px;color:var(--muted);margin-top:14px}.account-pop{position:relative}.account-pop summary{list-style:none;cursor:pointer}.account-pop summary::-webkit-details-marker{display:none}.account-box{position:absolute;right:0;top:52px;z-index:15;width:min(320px,85vw);background:#30372f;border:1px solid #626e60;border-radius:22px;padding:18px;box-shadow:0 16px 50px #0006}.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#a4e8be;color:#162a1c;font:600 19px var(--display)}.account-name{font-weight:700;margin:10px 0 2px}.account-email{font-size:12px;overflow-wrap:anywhere;color:var(--muted)}.verified-label{color:var(--green-light);font-size:11px;margin:10px 0}.verified-label.unconfirmed{color:var(--yellow)}.session-progress{height:4px;border-radius:9px;background:#1c231e;overflow:hidden;margin:7px 0 14px}.session-progress-fill{height:100%;background:var(--green)}.account-box .button{width:100%;margin:4px 0}.app-shell{padding-bottom:116px}.view-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}.view-head h1{font-size:clamp(26px,4vw,40px);letter-spacing:-1px;line-height:1.1}.view-head p{color:var(--muted);font-size:12px;margin-top:5px}.date-actions{display:flex;align-items:center;gap:7px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.stat{background:#2b302a;border:1px solid var(--border);border-radius:18px;padding:12px 17px;min-width:0}.stat strong{display:block;font:600 30px/1.15 var(--display);margin:3px 0;color:var(--green-light)}.stat span{color:var(--muted);font-size:11px;display:block}.section-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0}.section-bar .kicker{letter-spacing:1.4px}.filter{display:flex;align-items:center;gap:5px;padding:4px;border:1px solid var(--border);border-radius:14px;background:#252a25}.filter button{border:0;background:transparent;color:var(--muted);border-radius:10px;padding:7px 10px;font-size:12px;min-height:34px}.filter button[aria-pressed=true]{color:var(--text);background:#464f44}.message{font-size:13px;color:var(--muted);min-height:20px;overflow-wrap:anywhere}.message.error{color:#ffaaa9}.focus-zone{max-width:780px;margin:0 auto;position:relative}.focus-stage{height:clamp(340px,49vh,500px);overflow:hidden;position:relative;touch-action:pan-x;outline:none}.focus-stage:focus-visible{outline-offset:-3px;border-radius:24px}.agenda-card{position:absolute;top:0;left:50%;width:min(100% - 10px,670px);height:204px;transform-origin:center center;background:#333a32;border:1px solid #53604f;border-radius:28px;padding:20px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;overflow:hidden;text-align:left;color:var(--text);cursor:pointer;will-change:transform;box-shadow:0 7px 20px #0001}.agenda-card.focused{background:#3b493c;border-color:#78937a}.agenda-card.active{background:#264432;border-color:#6dbe84}.agenda-card.conflict{border-color:#cb777b}.agenda-card-top,.agenda-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.time-pill{font:600 22px/1 var(--display);font-variant-numeric:tabular-nums}.agenda-card h2{font:600 25px/1.15 var(--display);letter-spacing:-.45px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.place{font-size:13px;color:#c9d4c8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.card-detail{font-size:12px;border:1px solid #697b68;background:#263326;border-radius:12px;padding:7px 11px;white-space:nowrap;min-height:36px}.card-detail:disabled{opacity:.5}.card-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.small-tag{font-size:10px;line-height:1.2;font-weight:700;letter-spacing:.5px;color:#c9d4c8;text-transform:uppercase}.small-tag.warn{color:#ffadad}.now{position:relative;display:inline-flex;align-items:center;gap:6px;color:#c7f9d7;font-size:10px;font-weight:800;letter-spacing:1.1px}.now-dot{height:10px;width:10px;background:#88efa6;border-radius:45% 55% 60% 40%;animation:liquid 2s ease-in-out infinite}@keyframes liquid{0%,100%{border-radius:45% 55% 60% 40%;transform:scale(1)}50%{border-radius:62% 38% 45% 55%;transform:scale(1.2)}}.focus-footer{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 0}.focus-footer .icon-button{border-radius:50%}.focus-counter{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:70px;text-align:center}.empty{height:100%;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted)}.empty h2{color:var(--text);font-size:23px;margin-bottom:5px}.nav-wrap{position:fixed;z-index:10;bottom:0;left:0;right:0;display:flex;justify-content:center;padding:10px 14px max(15px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#202320 26%)}.nav{position:relative;display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,520px);border:1px solid #555f51;background:#292f29;border-radius:24px;padding:5px;box-shadow:0 12px 40px #0005}.nav-indicator{position:absolute;left:5px;top:5px;bottom:5px;width:calc((100% - 10px)/4);border-radius:19px;background:#4b5349;transition:transform .38s cubic-bezier(.22,.8,.22,1);pointer-events:none}.nav-item{z-index:1;position:relative;background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;min-height:61px;border-radius:18px;white-space:nowrap}.nav-item[aria-selected=true]{color:#f5f6f2;font-weight:700}.nav-item svg{transition:transform .2s ease}.nav-item:hover svg{transform:translateY(-2px) scale(1.12)}.nav-item[aria-selected=true] svg{transform:translateY(-1px) scale(1.13);color:var(--green-light)}.calendar-box,.report-box,.panel{background:var(--surface-dark);border:1px solid var(--border);border-radius:24px;padding:20px}.calendar-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.calendar-top h2{font-size:24px}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.week-label{font-size:11px;text-align:center;color:var(--muted);padding:6px}.cal-day{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid transparent;background:#30372f;border-radius:13px;min-height:56px;padding:5px;color:var(--text);isolation:isolate}.cal-day.other{background:transparent;color:#798579}.cal-day.today{border-color:#83bb8e}.cal-day.selected{border-color:#a4e8be;background:#414d40}.cal-day .day-num{position:relative;z-index:1;font-weight:600}.cal-day .dl-band{position:absolute;z-index:0;top:9px;height:27px;left:0;right:0;background:#8c3d67;border-radius:14px}.cal-day.dl-left .dl-band{left:-5px;border-radius:0 14px 14px 0}.cal-day.dl-right .dl-band{right:-5px;border-radius:14px 0 0 14px}.cal-day.dl-left.dl-right .dl-band{border-radius:0}.cal-day.selected .dl-band{background:#b64e83}.cal-day .dots{position:relative;z-index:1;display:flex;align-items:center;gap:3px;min-height:9px;color:var(--green-light);font-size:9px}.dot-small{width:5px;height:5px;border-radius:50%;background:var(--green)}.dot-small.leader{background:var(--yellow)}.cal-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:12px}.cal-legend span{display:flex;align-items:center;gap:6px}.daily-list{display:grid;gap:8px;margin-top:12px}.list-item{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:var(--surface);border:1px solid var(--border);padding:12px;border-radius:14px}.list-item .list-time{min-width:68px;font-weight:700;font-size:13px;color:var(--green-light)}.list-item .list-title{font-weight:600;overflow-wrap:anywhere}.list-item small{display:block;color:var(--muted);margin-top:3px}.report-bars{display:grid;gap:12px;margin-top:20px}.bar-row{display:grid;grid-template-columns:90px 1fr 35px;align-items:center;gap:10px;font-size:12px}.bar-track{height:11px;border-radius:20px;background:#424b40;overflow:hidden}.bar-fill{background:var(--green);height:100%;border-radius:20px}.report-box h2{font-size:22px}.report-box p{font-size:12px;color:var(--muted);margin:5px 0 15px}.report-box+.report-box{margin-top:12px}.form-grid{display:grid;gap:13px}.form-grid label{font-size:12px;font-weight:600;display:grid;gap:5px}.form-grid input,.form-grid textarea{background:#232b24;border:1px solid #586557;border-radius:12px;min-height:43px;padding:10px;width:100%;min-width:0}.form-grid textarea{resize:vertical;min-height:76px}.form-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-grid label.check{display:flex;flex-direction:row;align-items:center;gap:8px}.form-grid input[type=checkbox]{width:18px;min-height:18px;accent-color:var(--green)}.form-note{color:var(--muted);font-size:12px;margin:12px 0}.dialog{color:var(--text);background:#30372f;border:1px solid #5c695a;border-radius:26px;max-width:560px;width:calc(100% - 28px);max-height:calc(100dvh - 40px);overflow:auto;padding:22px;box-shadow:0 20px 80px #0005}.dialog::backdrop{background:#101610b5;backdrop-filter:blur(5px)}.dialog-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:18px}.dialog-header h2{font-size:26px;line-height:1.2}.detail-body{display:grid;gap:11px}.detail-field{border-bottom:1px solid var(--border);padding-bottom:9px}.detail-field span{display:block;font-size:11px;color:var(--muted)}.detail-field strong{font-size:14px;font-weight:500;white-space:pre-wrap;overflow-wrap:anywhere}.dialog-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.notice{border:1px solid #75673c;background:#3c3927;color:#f5d991;border-radius:14px;padding:10px;font-size:12px;margin:10px 0}.month-controls{display:flex;gap:8px;align-items:center}.page-footer{font-size:11px;color:var(--muted);text-align:center;margin:16px 0}.loading-dots{font-size:14px;color:var(--muted)}
+@media(max-width:650px){.wrap{width:calc(100% - 26px)}.top{padding:12px 0}.brand-mark{width:37px;height:37px;border-radius:12px}.brand-mark svg{width:22px}.brand-name{font-size:19px}.brand .kicker{font-size:8px;letter-spacing:1px}.top .connection-detail,.top .connection-title{display:none}.top .retry{font-size:11px}.top-actions{gap:5px}.clock-row{margin-top:10px}.clock{font-size:52px;letter-spacing:-2px}.date{font-size:11px}.login-card{margin:30px auto;padding:24px}.view-head{margin:17px 0 9px;align-items:center}.view-head h1{font-size:28px}.view-head p{font-size:11px}.date-actions .button{padding:8px 10px;font-size:12px}.date-actions .button svg{width:17px}.stats{gap:6px;margin:10px 0}.stat{padding:10px;border-radius:14px}.stat strong{font-size:24px}.stat span{font-size:10px}.focus-stage{height:clamp(302px,44vh,420px)}.agenda-card{height:183px;width:calc(100% - 8px);border-radius:22px;padding:15px 16px;gap:6px}.agenda-card h2{font-size:21px}.time-pill{font-size:19px}.place{font-size:11px}.card-detail{font-size:11px;padding:5px 8px;min-height:32px}.small-tag{font-size:9px}.section-bar{margin:10px 0}.filter button{padding:6px 8px;font-size:11px}.calendar-box,.report-box,.panel{padding:13px;border-radius:19px}.cal-day{min-height:47px;border-radius:10px}.calendar-grid{gap:3px}.calendar-top h2{font-size:20px}.cal-day.dl-left .dl-band{left:-3px}.cal-day.dl-right .dl-band{right:-3px}.form-pair{gap:8px}.dialog{padding:16px}.nav-item{min-height:54px}.nav-wrap{padding-bottom:max(10px,env(safe-area-inset-bottom))}.app-shell{padding-bottom:95px}.report-bars .bar-row{grid-template-columns:70px 1fr 30px}.connection{font-size:10px}.tag{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Keep navigation in its own viewport row, never over agenda cards. */
+body:has(#app:not([hidden])){display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+body:has(#app:not([hidden]))>.wrap{flex:1 1 0;min-height:0;width:min(100% - 48px,1100px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;margin:0 auto}
+body:has(#app:not([hidden])) .nav-wrap{position:relative;flex:none;background:var(--bg);padding:7px 14px max(10px,env(safe-area-inset-bottom));z-index:10}
+body:has(#app:not([hidden])) .app-shell{padding-bottom:10px}
+body:has(#app:not([hidden])) .top{padding:12px 0}
+body:has(#app:not([hidden])) .clock-row{margin:4px 0 0}
+body:has(#app:not([hidden])) .clock{font-size:clamp(42px,5vw,60px)}
+body:has(#app:not([hidden])) .status:not(.error):not(.loading){display:none}
+body:has(#app:not([hidden])) .request-id{display:none}
+body:has(#app:not([hidden])) .view-head{margin:13px 0 8px}
+body:has(#app:not([hidden])) .stats{margin:8px 0}
+body:has(#app:not([hidden])) .stat{padding:9px 14px}
+body:has(#app:not([hidden])) .focus-stage{height:clamp(300px,calc(100dvh - 435px),510px)}
+body:has(#app:not([hidden])) .section-bar{margin:8px 0}
+body:has(#app:not([hidden])) .page-footer{margin:8px 0}
+@media(max-width:650px){body:has(#app:not([hidden]))>.wrap{width:calc(100% - 26px)}body:has(#app:not([hidden])) .clock{font-size:44px}body:has(#app:not([hidden])) .stat{padding:8px}body:has(#app:not([hidden])) .focus-stage{height:clamp(280px,calc(100dvh - 420px),410px)}body:has(#app:not([hidden])) .nav-wrap{padding-top:5px}}
 
-* { box-sizing: border-box; }
-html { color-scheme: dark; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  min-height: 100dvh;
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 24px;
-}
-
-button { font-family: inherit; cursor: pointer; }
-button:disabled { opacity: .45; cursor: default; }
-button:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 4px;
-}
-
-[hidden] { display: none !important; }
-
-.shell {
-  width: 100%;
-  max-width: 460px;
-  margin: auto;
-}
-
-.card {
-  padding: 38px 30px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 28px;
-  text-align: center;
-}
-
-.logo {
-  width: 76px;
-  height: 76px;
-  margin: 0 auto 28px;
-  border-radius: 24px;
-  background: var(--green);
-  color: #153A24;
-  display: grid;
-  place-items: center;
-}
-
-.logo svg { width: 40px; height: 40px; }
-
-.eyebrow {
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
-}
-
-h1 {
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(36px, 8vw, 52px);
-  line-height: 1.05;
-  font-weight: 800;
-  letter-spacing: -2px;
-  margin: 0;
-}
-
-.description {
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.7;
-  margin-top: 14px;
-}
-
-.clock {
-  font-family: 'Outfit', sans-serif;
-  font-size: 64px;
-  font-weight: 800;
-  letter-spacing: -3px;
-  line-height: 1;
-  margin-top: 34px;
-  font-variant-numeric: tabular-nums;
-}
-
-.seconds {
-  color: var(--muted);
-  font-size: 28px;
-  font-weight: 500;
-  letter-spacing: -1px;
-}
-
-.date {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 12px;
-}
-
-.separator {
-  height: 1px;
-  background: var(--border);
-  margin: 28px 0;
-}
-
-.connection {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 15px;
-  margin-bottom: 22px;
-  background: var(--surface-dark);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  text-align: left;
-}
-
-.connection-icon {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  background: #3B433A;
-  color: var(--muted);
-  border-radius: 10px;
-}
-
-.connection-icon svg { width: 20px; height: 20px; }
-
-.connection.online .connection-icon {
-  color: var(--green);
-  background: var(--green-dark);
-}
-
-.connection.offline .connection-icon {
-  color: var(--red);
-  background: var(--red-dark);
-}
-
-.connection-info { flex: 1; min-width: 0; }
-
-.connection-title {
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.connection-detail {
-  font-size: 11px;
-  margin-top: 4px;
-  color: var(--muted);
-}
-
-.retry {
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--text);
-  font-size: 11px;
-}
-
-.login-title {
-  font-family: 'Outfit', sans-serif;
-  font-size: 17px;
-  font-weight: 600;
-  margin-bottom: 16px;
-}
-
-.google-login {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 13px 18px;
-  background: #FFFFFF;
-  color: #303030;
-  border: 1px solid #DADCE0;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  transition: transform .18s ease;
-}
-
-.google-login:active:not(:disabled) {
-  transform: scale(.97);
-}
-
-.google-login svg {
-  width: 19px;
-  height: 19px;
-  flex-shrink: 0;
-}
-
-.login-note {
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.6;
-  margin-top: 13px;
-}
-
-.security-panel {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 17px;
-}
-
-.security-tag {
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 5px 8px;
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 600;
-}
-
-.account {
-  background: var(--surface-dark);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 22px;
-}
-
-.avatar {
-  width: 60px;
-  height: 60px;
-  margin: 0 auto 14px;
-  border-radius: 50%;
-  background: var(--green);
-  color: #153A24;
-  display: grid;
-  place-items: center;
-  font-family: 'Outfit', sans-serif;
-  font-size: 28px;
-  font-weight: 700;
-}
-
-.account-name {
-  font-family: 'Outfit', sans-serif;
-  font-size: 20px;
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-
-.account-email {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 5px;
-  overflow-wrap: anywhere;
-}
-
-.verified-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border-radius: 8px;
-  margin-top: 15px;
-  background: var(--green-dark);
-  color: var(--green-light);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.verified-label.unconfirmed {
-  color: var(--yellow);
-  background: var(--yellow-dark);
-}
-
-.session-panel {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 15px;
-  margin-top: 20px;
-}
-
-.session-caption {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.session-clock {
-  font-family: 'Outfit', sans-serif;
-  font-size: 31px;
-  font-weight: 700;
-  color: var(--green-light);
-  font-variant-numeric: tabular-nums;
-  margin-top: 6px;
-}
-
-.session-progress {
-  height: 6px;
-  background: #40463D;
-  border-radius: 10px;
-  overflow: hidden;
-  margin-top: 12px;
-}
-
-.session-progress-fill {
-  height: 100%;
-  width: 100%;
-  background: var(--green);
-  border-radius: 10px;
-  transition: width .5s linear;
-}
-
-.test-results {
-  text-align: left;
-  margin-top: 18px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-}
-
-.test-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 11px;
-  margin: 13px 0;
-}
-
-.test-row span:first-child {
-  color: var(--muted);
-}
-
-.pass {
-  color: var(--green-light);
-  font-weight: 700;
-  text-align: right;
-}
-
-.locked {
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.warning-text { color: var(--yellow); }
-
-.action-button {
-  width: 100%;
-  padding: 12px;
-  margin-top: 10px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: #40463D;
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 600;
-  transition: background .2s, transform .2s;
-}
-
-.action-button:hover:not(:disabled) {
-  background: #50584D;
-}
-
-.action-button:active:not(:disabled) {
-  transform: scale(.97);
-}
-
-.status {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  border-radius: 13px;
-  padding: 14px;
-  background: var(--green-dark);
-  color: var(--green-light);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.5;
-  margin-top: 24px;
-}
-
-.status.error {
-  color: #FFB5B8;
-  background: var(--red-dark);
-}
-
-.status.loading {
-  color: var(--yellow);
-  background: var(--yellow-dark);
-}
-
-.dot {
-  width: 7px;
-  height: 7px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.status.loading .dot {
-  animation: pulse 1s infinite ease-in-out;
-}
-
-.request-id {
-  color: var(--muted);
-  font-size: 10px;
-  margin-top: 10px;
-  overflow-wrap: anywhere;
-}
-
-.privacy {
-  margin-top: 20px;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.6;
-}
-
-footer {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 20px;
-  text-align: center;
-  line-height: 1.7;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: .4; }
-  50% { opacity: 1; }
-}
-
-@media (max-width: 420px) {
-  body { padding: 16px; }
-  .card { padding: 28px 20px; }
-  .clock { font-size: 52px; }
-  .account { padding: 16px; }
-  .logo {
-    width: 66px;
-    height: 66px;
-    margin-bottom: 24px;
-  }
-  .test-row { font-size: 10px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-  }
-}
 </style>
 </head>
-
 <body>
-
-<main class="shell">
-  <section class="card">
-
-    <div class="logo">
-      <svg viewBox="0 0 24 24"
-           fill="none"
-           stroke="currentColor"
-           stroke-width="1.7"
-           stroke-linecap="round"
-           stroke-linejoin="round">
-        <rect x="3" y="5" width="18" height="16" rx="3"/>
-        <path d="M16 3v4M8 3v4M3 10h18"/>
-        <path d="m8 15 3 3 5-5"/>
-      </svg>
-    </div>
-
-    <div class="eyebrow">
-      LIVING AGENDA EXPERIENCE
-    </div>
-
-    <h1>Living Agenda</h1>
-
-    <div class="description">
-      Agenda Pimpinan<br>
-      Version 2.0
-    </div>
-
-    <div class="clock">
-      <span id="clock">00:00</span><span
-        class="seconds"
-        id="seconds">:00</span>
-    </div>
-
-    <div class="date" id="date">
-      Asia/Jakarta
-    </div>
-
-    <div class="separator"></div>
-
-    <!-- API CONNECTION -->
-
-    <div class="connection" id="connection">
-
-      <div class="connection-icon">
-        <svg viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.8"
-             stroke-linecap="round"
-             stroke-linejoin="round">
-          <rect x="3" y="3" width="18" height="8" rx="2"/>
-          <rect x="3" y="13" width="18" height="8" rx="2"/>
-          <path d="M7 7h.01M7 17h.01"/>
-        </svg>
-      </div>
-
-      <div class="connection-info">
-        <div class="connection-title" id="connection-title">
-          API Gateway
-        </div>
-
-        <div class="connection-detail" id="connection-detail">
-          Memeriksa koneksi...
-        </div>
-      </div>
-
-      <button class="retry" id="retry" type="button">
-        Cek ulang
-      </button>
-
-    </div>
-
-    <!-- LOGIN SECTION -->
-
-    <section id="login-section">
-
-      <div class="login-title">
-        Masuk untuk melanjutkan
-      </div>
-
-      <button id="google-login"
-              class="google-login"
-              type="button"
-              disabled>
-
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <path fill="#4285F4"
-            d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.43h11a9.4 9.4 0 0 1-4.08 6.18v5.14h6.62c3.87-3.57 6.07-8.81 6.07-14.83z"/>
-          <path fill="#34A853"
-            d="M24 44c5.51 0 10.13-1.83 13.54-4.71l-6.62-5.14c-1.83 1.23-4.18 1.95-6.92 1.95-5.32 0-9.83-3.59-11.44-8.42H5.73v5.29A20 20 0 0 0 24 44z"/>
-          <path fill="#FBBC05"
-            d="M12.56 27.68a12 12 0 0 1 0-7.36v-5.29H5.73v5.29a20 20 0 0 0 0 17.94z"/>
-          <path fill="#EA4335"
-            d="M24 11.9c3 0 5.69 1.03 7.82 3.05l5.87-5.87A19.19 19.19 0 0 0 24 4 20 20 0 0 0 5.73 15.03l6.83 5.29C14.17 15.49 18.68 11.9 24 11.9z"/>
-        </svg>
-
-        <span id="login-button-text">
-          Login dengan Google
-        </span>
-
-      </button>
-
-      <div class="login-note">
-        Google Authorization Code Flow<br>
-        Secure Redirect Authentication
-      </div>
-
-      <div class="security-panel">
-        <span class="security-tag">PKCE S256</span>
-        <span class="security-tag">STATE</span>
-        <span class="security-tag">NONCE</span>
-      </div>
-
-    </section>
-
-    <!-- ACCOUNT SECTION -->
-
-    <section id="account-section" class="account" hidden>
-
-      <div class="avatar" id="avatar">G</div>
-
-      <div class="account-name" id="account-name"></div>
-
-      <div class="account-email" id="account-email"></div>
-
-      <div class="verified-label" id="verified-label">
-        ✓ Secure Server Session Active
-      </div>
-
-      <div class="session-panel">
-
-        <div class="session-caption">
-          Masa berlaku sesi
-        </div>
-
-        <div class="session-clock" id="session-clock">
-          60:00
-        </div>
-
-        <div class="session-progress">
-          <div class="session-progress-fill"
-               id="session-progress"></div>
-        </div>
-
-      </div>
-
-      <div class="test-results">
-
-        <div class="test-row">
-          <span>Authorization Code Exchange</span>
-          <span class="pass">PASS</span>
-        </div>
-
-        <div class="test-row">
-          <span>Google Identity</span>
-          <span class="pass">PASS</span>
-        </div>
-
-        <div class="test-row">
-          <span>PKCE S256 Verification</span>
-          <span class="pass">PASS</span>
-        </div>
-
-        <div class="test-row">
-          <span>OAuth State Verification</span>
-          <span class="pass">PASS</span>
-        </div>
-
-        <div class="test-row">
-          <span>OIDC Nonce Verification</span>
-          <span class="pass">PASS</span>
-        </div>
-
-        <div class="test-row">
-          <span>Secure Session Created</span>
-          <span class="pass">PASS</span>
-        </div>
-
-        <div class="test-row">
-          <span>Session Verification</span>
-          <span class="pass" id="session-check-result">PASS</span>
-        </div>
-
-        <div class="test-row">
-          <span>Role</span>
-          <span class="pass" id="account-role"></span>
-        </div>
-
-        <div class="test-row">
-          <span>Legacy Authentication</span>
-          <span class="locked">DISABLED</span>
-        </div>
-
-        <div class="test-row">
-          <span>Database Access</span>
-          <span class="locked">LOCKED</span>
-        </div>
-
-        <div class="test-row">
-          <span>Production Access</span>
-          <span class="locked">LOCKED</span>
-        </div>
-
-      </div>
-
-      <button class="action-button"
-              id="check-session"
-              type="button">
-        Periksa Sesi
-      </button>
-
-      <button class="action-button"
-              id="logout"
-              type="button">
-        Keluar dari aplikasi
-      </button>
-
-    </section>
-
-    <!-- APPLICATION STATUS -->
-
-    <div class="status loading" id="status">
-      <span class="dot"></span>
-
-      <span id="status-text"
-            role="status"
-            aria-live="polite">
-        Memuat aplikasi...
-      </span>
-    </div>
-
-    <div class="request-id" id="request-id" hidden></div>
-
-    <div class="privacy">
-      Akses data kedinasan belum diaktifkan.<br>
-      Seluruh autentikasi masih dalam
-      lingkungan pengujian.
-    </div>
-
-  </section>
-
-  <footer>
-    Development Build · Secure OAuth V2.1<br>
-    Phase 3.4D
-  </footer>
-
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4m8-4v4M3 10h18m-13 5 3 3 5-5"/></svg></div><div><div class="brand-name">Living Agenda<span style="color:var(--green-light)">.</span></div><div class="kicker">Biro Perekonomian · V2.0</div></div></div>
+ <div class="top-actions"><div class="connection" id="connection"><div><div class="connection-title" id="connection-title">API Gateway</div><div class="connection-detail" id="connection-detail">Memeriksa koneksi</div></div><button class="retry" id="retry" type="button">Cek ulang</button></div>
+ <details id="account-section" class="account-pop" hidden><summary class="avatar" id="avatar" aria-label="Akun">G</summary><div class="account-box"><div class="account-name" id="account-name"></div><div class="account-email" id="account-email"></div><div class="verified-label" id="verified-label"></div><div class="kicker">Sesi <span id="session-clock">60:00</span></div><div class="session-progress"><div class="session-progress-fill" id="session-progress"></div></div><div hidden id="session-check-result">PASS</div><div class="kicker" id="account-role"></div><button class="button" id="check-session">Periksa sesi</button><button class="button" id="logout">Keluar</button></div></details></div>
+</header>
+<div class="clock-row"><div><div class="kicker">Waktu Jawa Tengah</div><div class="clock"><span id="clock">00:00</span><span class="seconds" id="seconds">:00</span></div><div class="date" id="date">Asia/Jakarta</div></div><span class="tag" id="access-label">Akses terbatas</span></div>
+<div class="status loading" id="status"><span id="status-text" role="status" aria-live="polite">Memuat aplikasi…</span></div><div class="request-id" id="request-id" hidden></div>
+<section class="login-card" id="login-section"><div class="kicker">Workspace pimpinan</div><h1>Hari yang<br>lebih terarah.</h1><p>Agenda, kalender, dan informasi kedinasan dalam satu ruang kerja.</p><button id="google-login" class="google-login" type="button" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.43h11a9.4 9.4 0 0 1-4.08 6.18v5.14h6.62c3.87-3.57 6.07-8.82 6.07-14.83z"/><path fill="#34A853" d="M24 44c5.51 0 10.13-1.83 13.54-4.71l-6.62-5.14c-1.83 1.23-4.18 1.95-6.92 1.95-5.32 0-9.83-3.59-11.44-8.42H5.73v5.29A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.56 27.68a12 12 0 0 1 0-7.36v-5.29H5.73v5.29a20 20 0 0 0 0 17.94z"/><path fill="#EA4335" d="M24 11.9c3 0 5.69 1.03 7.82 3.05l5.87-5.87A19.19 19.19 0 0 0 24 4 20 20 0 0 0 5.73 15.03l6.83 5.29C14.17 15.49 18.68 11.9 24 11.9z"/></svg><span id="login-button-text">Login dengan Google</span></button><div class="login-note">Akun yang telah diotorisasi · Google OAuth 2.0</div></section>
+<main class="app-shell" id="app" hidden>
+ <section id="day-view" aria-labelledby="day-title"><div class="view-head"><div><h1 id="day-title">Hari Ini</h1><p id="day-subtitle"></p></div><div class="date-actions"><button class="icon-button" id="refresh-day" aria-label="Muat ulang agenda" title="Muat ulang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button><button class="button primary" id="add-day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Agenda</button></div></div>
+ <div class="stats"><div class="stat"><span>Seluruh agenda</span><strong id="stat-total">–</strong></div><div class="stat"><span>Kabiro dijadwalkan</span><strong id="stat-leader">–</strong></div><div class="stat"><span>Bentrok terdeteksi</span><strong id="stat-conflict">–</strong></div></div>
+ <div id="dl-today" class="notice" hidden></div><div class="section-bar"><div class="kicker">Living Agenda · Fokus</div><div class="filter"><button id="filter-all" aria-pressed="true">Semua</button><button id="filter-leader" aria-pressed="false">Kabiro</button></div></div><div class="message" id="day-message" role="status"></div>
+ <div class="focus-zone"><div class="focus-stage" id="focus-stage" tabindex="0" aria-label="Geser atau gunakan panah atas dan bawah untuk memilih agenda"></div><div class="focus-footer"><button id="focus-prev" class="icon-button" aria-label="Agenda sebelumnya">↑</button><span class="focus-counter" id="focus-counter">0 / 0</span><button id="focus-next" class="icon-button" aria-label="Agenda berikutnya">↓</button><button id="focus-now" class="button text">Ke agenda kini</button></div></div>
+ </section>
+ <section id="calendar-view" hidden aria-labelledby="calendar-title"><div class="view-head"><div><h1 id="calendar-title">Kalender</h1><p>Jelajahi agenda berdasarkan tanggal</p></div><button class="button primary" id="add-calendar">+ Agenda</button></div><div class="calendar-box"><div class="calendar-top"><button id="month-prev" class="icon-button" aria-label="Bulan sebelumnya">‹</button><h2 id="calendar-month"></h2><button id="month-next" class="icon-button" aria-label="Bulan berikutnya">›</button></div><div class="calendar-grid" id="calendar-grid"></div><div class="cal-legend"><span><i class="dot-small"></i> Agenda</span><span><i class="dot-small leader"></i> Kabiro</span><span><i class="dot-small" style="background:#c76b96"></i> Dinas luar terverifikasi</span></div><p class="form-note" id="calendar-message" role="status"></p><p class="form-note">Sorotan dinas luar berasal dari dashboard tanggal yang telah dimuat.</p></div><div class="section-bar"><h2 id="calendar-day-title" style="font-size:21px"></h2><button class="button" id="calendar-today">Hari ini</button></div><div id="calendar-day-message" class="message" role="status"></div><div id="calendar-day-list" class="daily-list"></div></section>
+ <section id="report-view" hidden aria-labelledby="report-title"><div class="view-head"><div><h1 id="report-title">Rekap</h1><p>Ringkasan agenda bulanan</p></div><div class="month-controls"><button id="report-prev" class="icon-button" aria-label="Bulan sebelumnya">‹</button><button id="report-next" class="icon-button" aria-label="Bulan berikutnya">›</button></div></div><div class="report-box"><h2 id="report-month"></h2><p id="report-message" role="status"></p><div class="stats"><div class="stat"><span>Agenda</span><strong id="report-total">–</strong></div><div class="stat"><span>Kabiro dijadwalkan</span><strong id="report-leader">–</strong></div><div class="stat"><span>Hari beragenda</span><strong id="report-days">–</strong></div></div><div class="report-bars" id="report-bars"></div></div><div class="report-box"><h2>Ringkasan</h2><p>Salin rekap berdasarkan hasil baca server, bukan data simulasi.</p><button class="button" id="copy-report" disabled>Salin rekap bulan</button><div class="message" id="copy-message" role="status"></div></div></section>
+ <div class="page-footer">Living Agenda V2 · WIB · Akses tulis produksi belum dibuka</div>
 </main>
+</div>
+<div class="nav-wrap" id="nav-wrap" hidden><nav class="nav" role="tablist" aria-label="Navigasi utama"><div class="nav-indicator" id="nav-indicator"></div><button class="nav-item" role="tab" aria-selected="true" data-nav="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4m8-4v4M3 10h18m-13 5 3 3 5-5"/></svg>Hari Ini</button><button class="nav-item" role="tab" aria-selected="false" data-nav="tomorrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h12M3 21h18M12 3v2M4 10l2 2m14-2-2 2M7 18a5 5 0 0 1 10 0M12 13V8m-3 3 3-3 3 3"/></svg>Besok</button><button class="nav-item" role="tab" aria-selected="false" data-nav="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18M8 14h.1m4 0h.1m4 0h.1M8 18h.1m4 0h.1m4 0h.1"/></svg>Kalender</button><button class="nav-item" role="tab" aria-selected="false" data-nav="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 16v-4m4 4V7m4 9v-6"/></svg>Rekap</button></nav></div>
+<dialog class="dialog" id="detail-dialog"><div class="dialog-header"><div><div class="kicker">Detail agenda</div><h2 id="detail-title"></h2></div><button class="icon-button" id="detail-close" aria-label="Tutup detail">×</button></div><div class="detail-body" id="detail-body"></div><div class="dialog-actions"><button class="button" id="copy-detail">Salin agenda</button></div><div class="message" id="detail-message" role="status"></div></dialog>
+<dialog class="dialog" id="add-dialog"><div class="dialog-header"><div><div class="kicker">Pengelolaan agenda</div><h2>Tambah agenda</h2></div><button class="icon-button" id="add-close" aria-label="Tutup formulir">×</button></div><div class="notice">Mode validasi. Penyimpanan produksi belum diaktifkan. Tidak ada agenda yang akan ditulis dari formulir ini.</div><form id="add-form" class="form-grid"><label>Judul kegiatan<textarea name="title" required maxlength="500"></textarea></label><label>Instansi<input name="instansi" maxlength="200"></label><label>Lokasi<input name="location" maxlength="300"></label><label>Tanggal<input type="date" name="startDate" required></label><div class="form-pair"><label>Mulai<input type="time" name="startTime" required></label><label>Selesai<input type="time" name="endTime" required></label></div><label class="check"><input name="urgent" type="checkbox"> Prioritas mendesak</label><div class="dialog-actions"><button type="submit" class="button primary" id="validate-agenda">Validasi agenda</button><button type="button" class="button" disabled>Simpan · terkunci</button></div><div class="message" id="add-message" role="status"></div></form></dialog>
 
 <script>
 'use strict';
@@ -2288,10 +1622,65 @@ refreshControls();
 initialize();
 
 </script>
+<script>
+(() => {
+'use strict';
+const ui = {
+ token:null, view:'today', date:'', month:'', reportMonth:'', filter:'all', rows:[], cards:[], focus:0, pos:0, vel:0, raf:0, last:0, navSeq:0, detailSeq:0,
+ dayCache:new Map(), monthCache:new Map(), dl:new Map(), reportText:'', detailText:'', day:null, drag:null, wheelAt:0, loading:new Set()
+};
+const fmt=new Intl.NumberFormat('id-ID');
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const key=d=>d.toISOString().slice(0,10);
+const shift=(s,n)=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return key(d);};
+const monthShift=(s,n)=>{const d=new Date(s+'-01T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+n);return key(d).slice(0,7);};
+const dateText=s=>new Intl.DateTimeFormat('id-ID',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(s+'T12:00:00Z'));
+const monthText=s=>new Intl.DateTimeFormat('id-ID',{timeZone:'UTC',month:'long',year:'numeric'}).format(new Date(s+'-01T12:00:00Z'));
+const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=String(text);return node;};
+const str=(x,f='Belum tersedia')=>typeof x==='string'&&x.trim()?x:f;
+const leader=a=>a.plannedAttendance===true;
+const valid=()=>Boolean(state.session&&state.session.expiresAt>nowSeconds()&&!$('account-section').hidden&&$('session-check-result').textContent.trim()==='PASS');
+const same=t=>valid()&&state.session.token===t;
+const report=(id,msg,err=false)=>{$(id).textContent=msg;$(id).classList.toggle('error',err);};
+const safeError=e=>{const c=String(e?.message||'');return /^[A-Z0-9_]{1,80}$/.test(c)?errorMessage(e)+' ('+c+')':'Permintaan gagal. Silakan muat ulang.';};
+function timeLabel(a){if(a.timeUnknown)return 'Waktu belum ditentukan';if(a.multipleTimes&&a.sessions?.length)return a.sessions.map(s=>s.startTime).filter(Boolean).join(' / ')||'Waktu belum ditentukan';if(a.timeLabel)return a.timeLabel;return str(a.startTime,'Belum ditentukan')+(a.openEnded?' – selesai':a.endTime?' – '+a.endTime+(a.estimatedEnd?' (estimasi)':''):'');}
+function nowMinute(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).split(':');return Number(p[0])*60+Number(p[1]);}
+function isActive(a){if(ui.date!==today()||a.timeUnknown||a.status==='CANCELLED'||a.status==='DELETED'||a.actualEnd)return false;const n=nowMinute();const sessions=a.sessions?.length?a.sessions:[a];return sessions.some(s=>Number.isFinite(s.startMinutes)&&Number.isFinite(s.endMinutes)&&n>=s.startMinutes&&n<s.endMinutes);}
+function conflict(a){return Boolean(a.conflict===true||ui.day?.conflicts?.some(c=>c.agendaA===a.agendaId||c.agendaB===a.agendaId));}
+function order(a,b){return String(a.startDate||'').localeCompare(String(b.startDate||''))||((a.startMinutes??9999)-(b.startMinutes??9999))||String(a.agendaId||'').localeCompare(String(b.agendaId||''));}
+async function read(action,payload,t){if(!same(t))throw Error('SESSION_EXPIRED');const r=await api(action,{sessionToken:t,payload});if(!same(t))throw Error('SESSION_EXPIRED');if(!r||r.action!==action||!r.data||typeof r.data!=='object')throw Error('INVALID_READ_RESPONSE');return r.data;}
+async function rangeRows(start,end,t){let offset=0,total=null,rows=[];for(let i=0;i<100;i++){const r=await read('READ_AGENDA',{startDate:start,endDate:end,offset,limit:100},t);if(!Array.isArray(r.agenda)||!Number.isInteger(r.total)||r.total<0||r.returned!==r.agenda.length)throw Error('INVALID_AGENDA_RESPONSE');if(total===null)total=r.total;else if(total!==r.total)throw Error('AGENDA_CHANGED_DURING_READ');rows.push(...r.agenda);offset+=r.agenda.length;if(!r.hasMore){if(rows.length!==total)throw Error('INCOMPLETE_AGENDA_RESPONSE');return rows.sort(order);}if(!r.agenda.length)throw Error('INCOMPLETE_AGENDA_RESPONSE');}throw Error('AGENDA_RANGE_TOO_LARGE');}
+async function getDay(date,t,force=false){const cached=ui.dayCache.get(date);if(cached&&!force&&Date.now()-cached.at<60000)return cached.data;const d=await read('READ_DASHBOARD',{date},t);if(!Number.isInteger(d.health?.totalAgenda))throw Error('INVALID_DASHBOARD');const rows=Array.isArray(d.allAgenda)?d.allAgenda.slice().sort(order):await rangeRows(date,date,t);const result={...d,rows};for(const x of [...(Array.isArray(d.dinasLuar)?d.dinasLuar:[]),...(Array.isArray(d.activeDL)?d.activeDL:[])]){if(x.id&&x.startDate&&x.endDate&&x.status!=='DELETED'&&x.status!=='CANCELLED')ui.dl.set(x.id,x);}ui.dayCache.set(date,{at:Date.now(),data:result});return result;}
+async function getMonth(month,t){const c=ui.monthCache.get(month);if(c&&Date.now()-c.at<60000)return c.rows;const end=shift(monthShift(month,1)+'-01',-1);const rows=await rangeRows(month+'-01',end,t);ui.monthCache.set(month,{at:Date.now(),rows});return rows;}
+function stopMotion(){cancelAnimationFrame(ui.raf);ui.raf=0;ui.vel=0;ui.last=0;}
+function scaleAt(d){d=Math.abs(d);return d<=1?1-.23*d:d<=2?.77-.23*(d-1):.54;}
+function layout(){const stage=$('focus-stage');if(!ui.cards.length||stage.clientHeight===0)return;const h=ui.cards[0].offsetHeight||204;const gap=12;const s=ui.cards.map((_,i)=>scaleAt(i-ui.pos));const p=[0];for(let i=1;i<s.length;i++)p[i]=p[i-1]+h*(s[i-1]+s[i])/2+gap;const low=Math.floor(ui.pos),high=Math.min(p.length-1,low+1),origin=p[low]+(p[high]-p[low])*(ui.pos-low);for(let i=0;i<ui.cards.length;i++){const y=stage.clientHeight/2+p[i]-origin-h/2;const c=ui.cards[i];c.style.transform=`translate3d(-50%,${y.toFixed(3)}px,0) scale(${s[i].toFixed(4)})`;c.classList.toggle('focused',i===ui.focus);c.tabIndex=i===ui.focus?0:-1;c.setAttribute('aria-current',i===ui.focus?'true':'false');c.querySelector('button').tabIndex=i===ui.focus?0:-1;} $('focus-counter').textContent=`${ui.focus+1} / ${ui.rows.length}`;$('focus-prev').disabled=ui.focus===0;$('focus-next').disabled=ui.focus===ui.rows.length-1;}
+function animate(ts){if(!ui.raf)return;const dt=Math.min(.05,Math.max(.001,(ts-(ui.last||ts-16))/1000));ui.last=ts;const k=18;const x=ui.pos-ui.focus;const a=ui.vel+k*x;const decay=Math.exp(-k*dt);ui.pos=ui.focus+(x+a*dt)*decay;ui.vel=(ui.vel-k*a*dt)*decay;ui.pos=Math.max(0,Math.min(ui.rows.length-1,ui.pos));if(Math.abs(ui.pos-ui.focus)<.0005&&Math.abs(ui.vel)<.01){ui.pos=ui.focus;stopMotion();layout();return;}layout();ui.raf=requestAnimationFrame(animate);}
+function focus(i,instant=false){if(!ui.rows.length)return;ui.focus=Math.max(0,Math.min(ui.rows.length-1,Math.round(i)));if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){stopMotion();ui.pos=ui.focus;layout();return;}if(!ui.raf){ui.last=0;ui.raf=requestAnimationFrame(animate);}layout();}
+function currentIndex(){if(!ui.rows.length)return 0;const active=ui.rows.findIndex(isActive);if(active>=0)return active;if(ui.date===today()){const n=nowMinute();const next=ui.rows.findIndex(a=>Number.isFinite(a.startMinutes)&&a.startMinutes>=n);if(next>=0)return next;}return 0;}
+function makeCard(a,i){const card=el('article','agenda-card');card.setAttribute('aria-label',str(a.title));card.dataset.i=i;const top=el('div','agenda-card-top');top.append(el('div','time-pill',timeLabel(a)));const flag=el('div','now');flag.append(el('i','now-dot'),el('span','','ON NOW'));flag.hidden=!isActive(a);top.append(flag);card.classList.toggle('active',isActive(a));card.classList.toggle('conflict',conflict(a));const title=el('h2','',str(a.title,'Agenda tanpa judul'));const meta=el('div','card-meta');if(leader(a))meta.append(el('span','small-tag','Kabiro dijadwalkan hadir'));if(conflict(a))meta.append(el('span','small-tag warn','Bentrok'));if(a.requiresReview)meta.append(el('span','small-tag warn','Perlu review'));if(!meta.childNodes.length)meta.append(el('span','small-tag','Agenda kegiatan'));const bottom=el('div','agenda-card-bottom');bottom.append(el('div','place',str(a.location,'Lokasi belum ditentukan')));const b=el('button','card-detail','Detail ↗');b.type='button';b.addEventListener('click',e=>{e.stopPropagation();openDetail(a);});bottom.append(b);card.append(top,title,meta,bottom);card.addEventListener('click',()=>{if(ui.suppressClick)return;if(ui.focus===i)openDetail(a);else focus(i);});card.addEventListener('keydown',e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(ui.focus===i)openDetail(a);else focus(i);}});return card;}
+function clearStage(message,title='Tidak ada agenda'){stopMotion();ui.rows=[];ui.cards=[];ui.focus=ui.pos=0;const empty=el('div','empty');const inner=el('div');inner.append(el('h2','',title),el('p','',message));empty.append(inner);$('focus-stage').replaceChildren(empty);$('focus-counter').textContent='0 / 0';$('focus-prev').disabled=$('focus-next').disabled=$('focus-now').disabled=true;}
+function renderDay(){if(!ui.day)return;const a=ui.day.rows;$('stat-total').textContent=fmt.format(a.length);$('stat-leader').textContent=fmt.format(a.filter(leader).length);const conflicts=Array.isArray(ui.day.conflicts)?ui.day.conflicts.length+Number(ui.day.unresolvedConflictCount||0):null;$('stat-conflict').textContent=conflicts===null?'–':fmt.format(conflicts);const dl=(ui.day.dinasLuar||[]).filter(x=>x.startDate<=ui.date&&x.endDate>=ui.date&&x.status!=='CANCELLED'&&x.status!=='DELETED');$('dl-today').hidden=!dl.length;$('dl-today').textContent=dl.length?'Dinas luar · '+dl.map(x=>str(x.title,'Kegiatan dinas luar')).join(' / '):'';const filtered=ui.filter==='leader'?a.filter(leader):a;report('day-message',filtered.length?`${fmt.format(filtered.length)} agenda · geser untuk memilih`:'Tidak ada agenda sesuai filter.');if(!filtered.length){clearStage('Pilih tanggal lain atau ubah filter.');return;}stopMotion();ui.rows=filtered;ui.cards=filtered.map(makeCard);$('focus-stage').replaceChildren(...ui.cards);$('focus-now').disabled=false;focus(currentIndex(),true);}
+async function loadDay(date,force=false){const seq=++ui.navSeq,t=ui.token;ui.date=date;ui.day=null;$('day-title').textContent=ui.view==='today'?'Hari Ini':'Besok';$('day-subtitle').textContent=dateText(date);['stat-total','stat-leader','stat-conflict'].forEach(id=>$(id).textContent='–');$('dl-today').hidden=true;report('day-message','Memuat agenda aktual…');clearStage('Mengambil data dari server.','Memuat agenda');try{const d=await getDay(date,t,force);if(!same(t)||seq!==ui.navSeq)return;ui.day=d;renderDay();}catch(e){if(same(t)&&seq===ui.navSeq){report('day-message',safeError(e),true);clearStage('Gunakan tombol muat ulang.','Agenda belum dapat dimuat');}}}
+function dayCellAgenda(rows,date){return rows.filter(a=>a.startDate<=date&&(a.endDate||a.startDate)>=date);}
+function dlAt(date){return [...ui.dl.values()].filter(a=>a.startDate<=date&&a.endDate>=date).map(a=>a.id);}
+function renderCalendar(month,rows){const grid=$('calendar-grid');const start=month+'-01';const end=shift(monthShift(month,1)+'-01',-1);const weekday=(new Date(start+'T12:00:00Z').getUTCDay()+6)%7;const first=shift(start,-weekday);const days=Math.ceil((weekday+Number(end.slice(8)))/7)*7;grid.replaceChildren();for(const label of ['Sen','Sel','Rab','Kam','Jum','Sab','Min'])grid.append(el('div','week-label',label));for(let i=0;i<days;i++){const d=shift(first,i),a=dayCellAgenda(rows,d),ids=dlAt(d);const b=el('button','cal-day');b.type='button';b.classList.toggle('other',d.slice(0,7)!==month);b.classList.toggle('selected',d===ui.date);b.classList.toggle('today',d===today());b.setAttribute('aria-label',dateText(d)+', '+a.length+' agenda');b.setAttribute('aria-pressed',String(d===ui.date));if(ids.length){b.append(el('span','dl-band'));b.classList.toggle('dl-left',i%7!==0&&ids.some(id=>dlAt(shift(d,-1)).includes(id)));b.classList.toggle('dl-right',i%7!==6&&ids.some(id=>dlAt(shift(d,1)).includes(id)));}b.append(el('span','day-num',Number(d.slice(8))));const dots=el('span','dots');if(a.length){dots.append(el('i','dot-small'+(a.some(leader)?' leader':'')),el('span','',a.length));}b.append(dots);b.addEventListener('click',()=>{ui.date=d;if(d.slice(0,7)!==ui.month)ui.month=d.slice(0,7);loadCalendar();});grid.append(b);}}
+function makeListItem(a){const b=el('button','list-item');b.type='button';b.append(el('span','list-time',str(a.startTime,'–')));const text=el('div','list-title',str(a.title));text.append(el('small','',str(a.location,'Lokasi belum ditentukan')+(leader(a)?' · Kabiro':'')));b.append(text);b.addEventListener('click',()=>openDetail(a));return b;}
+async function loadCalendar(){const t=ui.token,seq=++ui.navSeq,month=ui.month,date=ui.date;$('calendar-month').textContent=monthText(month);$('calendar-day-title').textContent=dateText(date);$('calendar-day-list').replaceChildren();report('calendar-message','Memuat agenda bulan…');report('calendar-day-message','Memuat agenda tanggal terpilih…');renderCalendar(month,[]);try{const rows=await getMonth(month,t);if(!same(t)||seq!==ui.navSeq)return;renderCalendar(month,rows);report('calendar-message',`${fmt.format(rows.length)} agenda pada bulan ini.`);const daily=await getDay(date,t);if(!same(t)||seq!==ui.navSeq)return;renderCalendar(month,rows);$('calendar-day-list').replaceChildren(...daily.rows.map(makeListItem));report('calendar-day-message',daily.rows.length?`${daily.rows.length} agenda terjadwal`:'Tidak ada agenda.');if(daily.dinasLuar?.length)report('calendar-day-message',`${daily.rows.length} agenda · ${daily.dinasLuar.length} penugasan dinas luar`);}catch(e){if(same(t)&&seq===ui.navSeq){report('calendar-message',safeError(e),true);report('calendar-day-message','Data belum lengkap.',true);}}}
+async function loadReport(){const t=ui.token,seq=++ui.navSeq,month=ui.reportMonth;$('report-month').textContent=monthText(month);$('report-total').textContent=$('report-leader').textContent=$('report-days').textContent='–';$('report-bars').replaceChildren();$('copy-report').disabled=true;ui.reportText='';report('report-message','Memuat data bulanan…');report('copy-message','');try{const rows=await getMonth(month,t);if(!same(t)||seq!==ui.navSeq)return;const days=Number(shift(monthShift(month,1)+'-01',-1).slice(8));let active=0;const buckets=[0,0,0,0,0];for(let i=1;i<=days;i++){const d=month+'-'+String(i).padStart(2,'0');if(dayCellAgenda(rows,d).length)active++;}for(const a of rows){const day=Math.max(1,a.startDate<month+'-01'?1:Number(a.startDate.slice(8)));buckets[Math.min(4,Math.floor((day-1)/7))]++;}const total=rows.length,leaders=rows.filter(leader).length;$('report-total').textContent=fmt.format(total);$('report-leader').textContent=fmt.format(leaders);$('report-days').textContent=fmt.format(active);const max=Math.max(1,...buckets);buckets.forEach((v,i)=>{if(i*7>=days)return;const row=el('div','bar-row');const track=el('div','bar-track'),fill=el('div','bar-fill');fill.style.width=(v/max*100)+'%';track.append(fill);row.append(el('span','',`${i*7+1}–${Math.min((i+1)*7,days)}`),track,el('strong','',fmt.format(v)));$('report-bars').append(row);});report('report-message','Jumlah agenda berdasarkan periode yang beririsan dengan bulan ini. Grafik mengelompokkan agenda berdasarkan tanggal mulai dalam periode.');ui.reportText=`REKAP AGENDA PIMPINAN\n${monthText(month)}\nTotal agenda: ${total}\nKabiro dijadwalkan hadir: ${leaders}\nHari beragenda: ${active}`;$('copy-report').disabled=false;}catch(e){if(same(t)&&seq===ui.navSeq)report('report-message',safeError(e),true);}}
+function dialogClose(id){if($(id).open)$(id).close();}
+function details(a){const fields=[['Waktu',timeLabel(a)],['Tanggal',a.startDate?dateText(a.startDate)+(a.endDate&&a.endDate!==a.startDate?' s.d. '+dateText(a.endDate):''):'Belum tersedia'],['Lokasi',str(a.location)],['Instansi',str(a.instansi)],['Status',str(a.status,'Belum tersedia')],['Kehadiran Kabiro',leader(a)?'Dijadwalkan hadir':'Tidak ditandai sebagai hadir']];if(a.estimatedEnd)fields.push(['Waktu selesai','Estimasi']);if(a.conflict===true)fields.push(['Bentrok','Terdeteksi']);for(const [label,key] of [['Disposisi','disposisi'],['Pendamping','pendamping'],['Catatan','officialNote']])if(a[key])fields.push([label,a[key]]);$('detail-body').replaceChildren(...fields.map(([label,value])=>{const f=el('div','detail-field');f.append(el('span','',label),el('strong','',value));return f;}));ui.detailText=[str(a.title),...fields.map(x=>x.join(': '))].join('\n');}
+async function openDetail(a){if(!valid())return;const t=ui.token,seq=++ui.detailSeq;$('detail-title').textContent=str(a.title);details(a);report('detail-message',a.identityReady&&a.agendaId?'Memeriksa detail terbaru…':'Detail terbatas: identitas agenda belum siap.');if(!$('detail-dialog').open)$('detail-dialog').showModal();if(!a.identityReady||!a.agendaId)return;try{const r=await read('READ_AGENDA_DETAIL',{agendaId:a.agendaId},t);if(!same(t)||seq!==ui.detailSeq||!$('detail-dialog').open)return;if(r.agenda?.agendaId!==a.agendaId)throw Error('IDENTITY_MISMATCH');$('detail-title').textContent=str(r.agenda.title);details(r.agenda);report('detail-message','Detail dari server.');}catch(e){if(same(t)&&seq===ui.detailSeq)report('detail-message',safeError(e),true);}}
+function openAdd(){if(!valid()||state.busy)return;const f=$('add-form');f.reset();f.elements.startDate.value=ui.view==='calendar'?ui.date:ui.view==='tomorrow'?shift(today(),1):today();f.elements.startTime.value='08:00';f.elements.endTime.value='09:00';report('add-message','');if(!$('add-dialog').open)$('add-dialog').showModal();}
+async function validateAdd(e){e.preventDefault();if(!valid()||state.busy||$('validate-agenda').disabled)return;const t=ui.token,f=e.currentTarget,d=new FormData(f);const payload={title:String(d.get('title')||'').trim(),location:String(d.get('location')||'').trim(),instansi:String(d.get('instansi')||'').trim(),startDate:String(d.get('startDate')||''),startTime:String(d.get('startTime')||''),endTime:String(d.get('endTime')||''),urgent:d.get('urgent')==='on'};if(!payload.title||payload.endTime<=payload.startTime){report('add-message','Isi judul dan pastikan waktu selesai setelah waktu mulai.',true);return;}const requestId=crypto.randomUUID();$('validate-agenda').disabled=true;report('add-message','Memvalidasi ke server…');try{const r=await api('MUTATION_PREFLIGHT',{sessionToken:t,requestId,payload});if(!same(t))return;if(r.validated!==true||r.requestId!==requestId||r.action!=='ADD_AGENDA'||r.agendaChanges!==1||r.auditOperations!==1||r.receiptOperations!==1||r.productionWriteEnabled!==false||r.commitExecuted!==false)throw Error('INVALID_PREFLIGHT_RESPONSE');report('add-message','Validasi berhasil. Agenda belum disimpan.');}catch(err){if(same(t))report('add-message',safeError(err),true);}finally{$('validate-agenda').disabled=false;}}
+async function copyText(text,id){if(!valid()||!text)return;try{await navigator.clipboard.writeText(text);report(id,'Tersalin.');}catch{report(id,'Tidak dapat menyalin. Izin clipboard belum tersedia.',true);}}
+function nav(view){if(!valid())return;ui.view=view;const names=['today','tomorrow','calendar','report'];const i=names.indexOf(view);$('nav-indicator').style.transform=`translateX(${i*100}%)`;document.querySelectorAll('[data-nav]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.nav===view)));$('day-view').hidden=i>1;$('calendar-view').hidden=view!=='calendar';$('report-view').hidden=view!=='report';if(i<=1)loadDay(shift(today(),i));else if(view==='calendar'){ui.date=ui.month+'-01';if(ui.month===today().slice(0,7))ui.date=today();loadCalendar();}else loadReport();document.querySelector('.wrap').scrollTop=0;window.scrollTo(0,0);}
+function sync(){const v=valid();$('app').hidden=!v;$('nav-wrap').hidden=!v;$('access-label').textContent=v?'Akses operator · baca':'Akses terbatas';$('access-label').classList.toggle('green',v);if(!v){if(ui.token){ui.token=null;ui.navSeq++;ui.detailSeq++;ui.dayCache.clear();ui.monthCache.clear();ui.dl.clear();ui.day=null;ui.detailText=ui.reportText='';clearStage('Masuk untuk membuka agenda.');$('calendar-day-list').replaceChildren();$('calendar-grid').replaceChildren();$('report-bars').replaceChildren();$('detail-body').replaceChildren();$('detail-title').textContent='';$('add-form').reset();dialogClose('detail-dialog');dialogClose('add-dialog');$('account-section').open=false;}return;}if(ui.token!==state.session.token){ui.token=state.session.token;ui.month=ui.reportMonth=today().slice(0,7);ui.date=today();ui.filter='all';$('filter-all').setAttribute('aria-pressed','true');$('filter-leader').setAttribute('aria-pressed','false');nav('today');}}
+const stage=$('focus-stage');stage.addEventListener('wheel',e=>{if(!ui.rows.length)return;e.preventDefault();const now=performance.now();if(now-ui.wheelAt<160||Math.abs(e.deltaY)<3)return;ui.wheelAt=now;focus(ui.focus+Math.sign(e.deltaY));},{passive:false});stage.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','Home','End'].includes(e.key)){e.preventDefault();focus(e.key==='Home'?0:e.key==='End'?ui.rows.length-1:ui.focus+(e.key==='ArrowUp'?-1:1));}});
+stage.addEventListener('pointerdown',e=>{if(!ui.rows.length||e.button!==0||e.target.closest('button'))return;ui.drag={id:e.pointerId,y:e.clientY,pos:ui.pos,moved:false};ui.suppressClick=false;});stage.addEventListener('pointermove',e=>{if(!ui.drag||e.pointerId!==ui.drag.id)return;const dy=e.clientY-ui.drag.y;if(Math.abs(dy)>8&&!ui.drag.moved){ui.drag.moved=true;stopMotion();stage.setPointerCapture(e.pointerId);}if(ui.drag.moved){ui.pos=Math.max(0,Math.min(ui.rows.length-1,ui.drag.pos-dy/180));ui.focus=Math.round(ui.pos);layout();}});function endDrag(e){if(!ui.drag||e.pointerId!==ui.drag.id)return;if(ui.drag.moved){ui.suppressClick=true;const dy=e.clientY-ui.drag.y;focus(Math.abs(dy)>35&&Math.round(ui.drag.pos)===Math.round(ui.pos)?Math.round(ui.drag.pos)+(dy<0?1:-1):Math.round(ui.pos));setTimeout(()=>ui.suppressClick=false,0);}ui.drag=null;}stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);stage.addEventListener('lostpointercapture',endDrag);
+$('focus-prev').onclick=()=>focus(ui.focus-1);$('focus-next').onclick=()=>focus(ui.focus+1);$('focus-now').onclick=()=>focus(currentIndex());$('refresh-day').onclick=()=>loadDay(ui.date,true);for(const f of ['all','leader'])$('filter-'+f).onclick=()=>{ui.filter=f;for(const g of ['all','leader'])$('filter-'+g).setAttribute('aria-pressed',String(f===g));renderDay();};document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>nav(b.dataset.nav));for(const n of [-1,1]){$('month-'+(n===-1?'prev':'next')).onclick=()=>{ui.month=monthShift(ui.month,n);ui.date=ui.month+'-01';loadCalendar();};$('report-'+(n===-1?'prev':'next')).onclick=()=>{ui.reportMonth=monthShift(ui.reportMonth,n);loadReport();};}$('calendar-today').onclick=()=>{ui.date=today();ui.month=ui.date.slice(0,7);loadCalendar();};$('add-day').onclick=$('add-calendar').onclick=openAdd;$('add-close').onclick=()=>dialogClose('add-dialog');$('detail-close').onclick=()=>dialogClose('detail-dialog');$('add-form').addEventListener('submit',validateAdd);$('copy-detail').onclick=()=>copyText(ui.detailText,'detail-message');$('copy-report').onclick=()=>copyText(ui.reportText,'copy-message');$('detail-dialog').addEventListener('close',()=>ui.detailSeq++);if(typeof ResizeObserver==='function')new ResizeObserver(layout).observe(stage);else window.addEventListener('resize',layout);const obs=new MutationObserver(sync);obs.observe($('account-section'),{attributes:true,attributeFilter:['hidden']});obs.observe($('session-check-result'),{childList:true,characterData:true,subtree:true});setInterval(()=>{sync();if(valid()&&ui.view==='today'&&ui.day){for(let i=0;i<ui.cards.length;i++){const a=isActive(ui.rows[i]);ui.cards[i].classList.toggle('active',a);ui.cards[i].querySelector('.now').hidden=!a;}}},1000);window.addEventListener('pagehide',()=>{ui.dayCache.clear();ui.monthCache.clear();ui.dl.clear();ui.navSeq++;ui.detailSeq++;});sync();
+})();
 
-<!-- LIVE AGENDA DATA ENGINE -->
-<script src="./agenda-read.js"></script>
-<script src="./mutation-test.js"></script>
-<script src="./agenda-editor.js"></script>
+</script>
 </body>
 </html>
