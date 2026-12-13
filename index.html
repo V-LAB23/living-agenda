@@ -443,13 +443,29 @@ body:has(dialog[open]) #adaptive-display .idle-cup,body[data-paused] #adaptive-d
 @media(max-width:380px){.brand .brand-mark{width:29px!important;height:29px!important}.brand{gap:6px}.brand .brand-name{font-size:16px}.brand .kicker{font-size:7px}.chart-panel{padding:12px}.report-bars .chart-week span{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.brand-symbol,.nav-wrap .nav,.nav-wrap .nav-indicator{transition:none!important}#adaptive-display .idle-cup,#adaptive-display .idle-coffee-svg .steam{animation:none!important}}
 
+
+/* REVISION 13–14 | proportional brand, original PNG shell, independent living eyes */
+.top .brand{--brand-size:clamp(38px,16cqw,88px);display:flex;align-items:center;gap:0;min-width:0;container-type:inline-size;flex:1 1 240px;overflow:visible}
+.top .brand .brand-mark{position:relative;display:grid;place-items:center;width:var(--brand-size)!important;height:var(--brand-size)!important;padding:0;flex:0 0 auto;cursor:pointer;overflow:visible;touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:var(--brand-ink);transition:color .65s ease}
+.top .brand .brand-visual{position:relative;width:100%;height:100%;display:block;transform:scale(1);transform-origin:center;transition:transform 280ms cubic-bezier(.2,.75,.25,1);pointer-events:none}
+.top .brand .brand-symbol{position:absolute;inset:0;background-color:currentColor;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,28% 44%,28% 68%,72% 68%,72% 44%,28% 44%,0 0);transition:none}
+.top .brand .brand-eyes{position:absolute;inset:0;width:100%;height:100%;display:block;fill:currentColor;overflow:hidden}
+.top .brand .brand-copy{min-width:0;margin-inline-start:calc(var(--brand-size)*.273)}
+.top .brand .brand-name{font-family:var(--display);font-size:calc(var(--brand-size)*.5);font-weight:600;line-height:1.1;letter-spacing:-.031818em;white-space:nowrap}
+.top .brand .kicker{font-family:var(--font);font-size:calc(var(--brand-size)*.227273);font-weight:700;letter-spacing:.2em;white-space:nowrap}
+@media(hover:hover) and (pointer:fine){.top .brand .brand-mark:hover .brand-visual{transform:scale(1.25)}}
+.top .brand .brand-mark:focus-visible .brand-visual,.top .brand .brand-mark.is-tapped .brand-visual{transform:scale(1.25)}
+.top .brand .brand-mark:focus-visible{outline-offset:4px;border-radius:10px}
+@media(max-width:900px){body:has(#app:not([hidden])) .top{grid-template-columns:minmax(0,1fr) auto}.top .brand{--brand-size:clamp(30px,17cqw,65px)}}
+@media(max-width:650px){.top .brand{--brand-size:clamp(27px,18.5cqw,52px)}.top .brand .kicker{letter-spacing:.08em}.top .brand .brand-copy{margin-inline-start:calc(var(--brand-size)*.23)}}
+@media(prefers-reduced-motion:reduce){.top .brand .brand-mark,.top .brand .brand-visual{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="scene" aria-hidden="true"><div class="scene-glow"></div><div class="scene-grid"></div><div class="scene-orbit"></div></div>
 <div class="wrap">
 <header class="top">
- <div class="brand"><div class="brand-mark" aria-hidden="true"><span class="brand-symbol"></span></div><div><div class="brand-name">Living Agenda</div><div class="kicker">Biro Perekonomian · V2.0</div></div></div>
+ <div class="brand"><button class="brand-mark" id="living-logo" type="button" aria-label="Living Agenda: ubah ekspresi mata" title="Klik untuk ekspresi baru"><span class="brand-visual" aria-hidden="true"><span class="brand-symbol"></span><svg class="brand-eyes" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><defs><clipPath id="living-eye-window"><rect x="89" y="186" width="334" height="198" rx="44"/></clipPath></defs><g clip-path="url(#living-eye-window)"><path id="living-eye-left" d="M167 267.5 A21.5 21.5 0 0 1 210 267.5 V305.5 A21.5 21.5 0 0 1 167 305.5Z"/><path id="living-eye-right" d="M301 267.5 A21.5 21.5 0 0 1 344 267.5 V305.5 A21.5 21.5 0 0 1 301 305.5Z"/></g></svg></span></button><div class="brand-copy"><div class="brand-name">Living Agenda</div><div class="kicker">Biro Perekonomian · V2.0</div></div></div>
  <div class="top-actions"><button id="google-login" class="button operator-login" type="button" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.43h11a9.4 9.4 0 0 1-4.08 6.18v5.14h6.62c3.87-3.57 6.07-8.82 6.07-14.83z"/><path fill="#34A853" d="M24 44c5.51 0 10.13-1.83 13.54-4.71l-6.62-5.14c-1.83 1.23-4.18 1.95-6.92 1.95-5.32 0-9.83-3.59-11.44-8.42H5.73v5.29A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.56 27.68a12 12 0 0 1 0-7.36v-5.29H5.73v5.29a20 20 0 0 0 0 17.94z"/><path fill="#EA4335" d="M24 11.9c3 0 5.69 1.03 7.82 3.05l5.87-5.87A19.19 19.19 0 0 0 24 4 20 20 0 0 0 5.73 15.03l6.83 5.29C14.17 15.49 18.68 11.9 24 11.9z"/></svg><span id="login-button-text">Login Operator</span></button><button id="operator-open" class="icon-button" aria-label="Panel operator" title="Panel operator" hidden>☷</button><button id="fullscreen" class="icon-button fullscreen-button" aria-label="Layar penuh" title="Layar penuh" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><div class="connection" id="connection"><div><div class="connection-title" id="connection-title">API Gateway</div><div class="connection-detail" id="connection-detail">Memeriksa koneksi</div></div><button class="retry" id="retry" type="button">Cek ulang</button></div>
  <details id="account-section" class="account-pop" hidden><summary class="avatar" id="avatar" aria-label="Akun">G</summary><div class="account-box"><div class="account-name" id="account-name"></div><div class="account-email" id="account-email"></div><div class="verified-label" id="verified-label"></div><div class="kicker">Sesi <span id="session-clock">60:00</span></div><div class="session-progress"><div class="session-progress-fill" id="session-progress"></div></div><div hidden id="session-check-result">PASS</div><div class="kicker" id="account-role"></div><button class="button" id="check-session">Periksa sesi</button><button class="button" id="logout">Keluar</button></div></details></div>
 <div class="clock-row"><div><div class="kicker">Waktu Jawa Tengah</div><div class="clock"><span id="clock">00:00</span><span class="seconds" id="seconds">:00</span></div><div class="date" id="date">Asia/Jakarta</div></div><span class="tag" id="access-label">Akses terbatas</span></div></header>
@@ -2282,6 +2298,113 @@ setupExtras();
 sync();
 })();
 
+</script>
+
+<script id="living-logo-engine">
+/* REVISION 14: isolated UI only. No application state, requests or credentials. */
+(()=>{
+'use strict';
+const button=document.getElementById('living-logo');
+const paths=[document.getElementById('living-eye-left'),document.getElementById('living-eye-right')];
+if(!button||paths.some(p=>!p))return;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const touchDevice=matchMedia('(hover: none), (pointer: coarse)');
+const random=(min,max)=>min+Math.random()*(max-min);
+const pick=xs=>xs[Math.floor(Math.random()*xs.length)];
+// [center x, center y, width, height, bend, angle, star amount].
+const eye=(x,w=43,h=81,b=0,a=0,star=0,y=286.5)=>[x,y,w,h,b,a,star];
+const pair=(w=43,h=81,b=0,a=0,star=0,y=286.5)=>[eye(188.5,w,h,b,a,star,y),eye(322.5,w,h,b,-a,star,y)];
+const poses=[
+ ['normal',pair()],['santai',pair(49,62)],['menyipit',pair(65,14)],['fokus',pair(55,38,0,.18)],
+ ['penasaran',[eye(188.5,45,83),eye(322.5,49,35)]],['bengong',pair(32,44)],['bahagia',pair(64,15,24)],['sangat-bahagia',pair(72,12,34)],
+ ['terkejut',pair(64,71)],['bingung',[eye(188.5,48,36,0,-.15),eye(322.5,44,70,0,-.1)]],['sedih',pair(48,60,0,-.34)],
+ ['kesal',pair(57,26,0,.22)],['marah',pair(63,36,0,.42)],['sangat-marah',pair(66,43,0,.58)],
+ ['mulai-mengantuk',pair(56,36,0,0,0,293)],['setengah-sadar',pair(57,22,0,0,0,294)],['sangat-mengantuk',pair(60,9,0,0,0,296)],
+ ['tidur',pair(65,8,-21,0,0,295)],['off',pair(0,0)],
+ ['wink-kiri',[eye(188.5,58,10,15),eye(322.5)]],['wink-kanan',[eye(188.5),eye(322.5,58,10,15)]],
+ ['baru-bangun',[eye(188.5,45,56),eye(322.5,51,13)]],['berbinar',pair(58,58,0,0,.72)],['fokus-penuh',pair(40,91)],
+ ['skeptis',[eye(188.5,54,19,0,-.1),eye(322.5,46,63,0,.12)]],['bosan',pair(63,24,-5)],['mata-kecil',pair(23,30)],
+ ['mata-bulat',pair(56,56)],['malu',pair(40,17,17)],['khawatir',pair(48,52,0,-.17)],['antusias',pair(52,95,0,0,.14)],['lelah',pair(56,12,-7)]
+];
+const dirs=[[0,0],[-37,0],[37,0],[0,-32],[0,32],[-28,-25],[28,25],[28,-25],[-28,25]];
+const speeds=[[60,110],[140,250],[300,500],[650,1000],[1400,2400]];
+const ordinary=[0,0,0,0,0,1,2,3,4,5,6,8,14,15,16,17,18,19,20,21,23,24,25,26,27,29,31];
+const rare=[7,9,10,11,12,13,22,28,30];
+const fastPool=[0,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,19,20,21,22,23,24,25,26,27,28,29,30,31];
+const N=64;
+// Precompute sampling directions. A true capsule at normal; consistent point topology for morphs.
+const samples=Array.from({length:N},(_,i)=>{const t=2*Math.PI*(i+.5)/N;return [Math.cos(t),Math.sin(t),Math.abs(Math.sin(2*t))**.7]});
+function shape([cx,cy,w,h,b,a,star]){
+ if(w===0&&h===0)return Array.from({length:N},()=>[cx,cy]);
+ const r=Math.min(w,h)/2,ca=Math.cos(a),sa=Math.sin(a);
+ return samples.map(([c,s,sp])=>{
+  const u=(r*c+Math.sign(c)*(w/2-r)),v=(r*s+Math.sign(s)*(h/2-r));
+  const f=1-star*sp*.65;
+  const x=u*f,y=v*f+b*(w?u/(w/2):0)**2;
+  return [cx+x*ca-y*sa,cy+x*sa+y*ca];
+ });
+}
+function target(p,d){return poses[p][1].map(e=>shape([e[0]+dirs[d][0],e[1]+dirs[d][1],...e.slice(2)]));}
+let current=target(0,0),frame=0,timer=0,touchTimer=0,serial=0,last='0:0',lastPose=0,lastDir=0;
+function draw(){for(let j=0;j<2;j++){const points=current[j];paths[j].setAttribute('d',points.map((q,i)=>(i?'L':'M')+q[0].toFixed(2)+' '+q[1].toFixed(2)).join(' ')+'Z');}}
+function stop(){clearTimeout(timer);cancelAnimationFrame(frame);timer=frame=0;++serial;}
+function visible(){return !document.hidden&&button.isConnected&&button.getClientRects().length>0;}
+function morph(p,d,ms){
+ cancelAnimationFrame(frame);frame=0;
+ const end=target(p,d),start=current.map(a=>a.map(q=>[...q]));
+ if(reduced.matches){current=end;draw();return;}
+ const t0=performance.now();
+ function tick(t){const q=Math.min(1,Math.max(0,(t-t0)/ms)),v=q*q*(3-2*q);
+  current=start.map((a,j)=>a.map((xy,k)=>xy.map((n,l)=>n+(end[j][k][l]-n)*v)));draw();
+  if(q<1)frame=requestAnimationFrame(tick);else frame=0;
+ }
+ frame=requestAnimationFrame(tick);
+}
+function nextPose(fast,prev,forceDirection){
+ let p,d,key;
+ do{
+  if(forceDirection){p=lastPose===18?0:lastPose;d=pick([0,1,2,3,4,5,6,7,8].filter(x=>x!==lastDir));}
+  else{p=fast?pick(fastPool):pick(Math.random()<.10?rare:ordinary);d=p===18?0:pick([0,0,0,1,2,3,4,5,6,7,8]);}
+  key=p+':'+d;
+ }while(key===prev);
+ return [p,d];
+}
+function schedule(ms){clearTimeout(timer);if(!reduced.matches&&visible())timer=setTimeout(()=>play(false),ms);}
+function play(fast){
+ stop();if(!visible())return;
+ const token=serial;
+ const n=fast?Math.floor(random(2,5)):Math.floor(random(2,7));
+ // Some sequences scan around with the same facial expression; others morph independently.
+ const scan=!fast&&Math.random()<.4;
+ function step(i){
+  if(token!==serial||!visible())return;
+  const [p,d]=nextPose(fast,last,scan&&i>0),end=i===n-1;
+  const sp=pick(fast?speeds.slice(0,2):speeds),ms=random(sp[0],sp[1]);
+  let stay;
+  if(fast)stay=random(150,500);
+  else if(p===18)stay=random(3000,30000);
+  else if(p===17)stay=random(5000,60000);
+  else if(end)stay=Math.random()<.5?random(15000,45000):random(2000,15000);
+  else stay=Math.random()<.12?random(2000,15000):random(200,2000);
+  last=p+':'+d;lastPose=p;lastDir=d;
+  button.dataset.eyePose=poses[p][0];button.dataset.eyeDirection=String(d);button.dataset.eyeDuration=String(Math.round(ms));button.dataset.eyeHold=String(Math.round(stay));button.dataset.eyeMode=fast?'click':'idle';
+  morph(p,d,ms);
+  timer=setTimeout(()=>{if(token!==serial)return;if(!end)step(i+1);else schedule(fast?random(1000,3500):0);},ms+stay);
+ }
+ step(0);
+}
+button.addEventListener('click',()=>{
+ if(touchDevice.matches){clearTimeout(touchTimer);button.classList.add('is-tapped');touchTimer=setTimeout(()=>button.classList.remove('is-tapped'),400);}
+ if(reduced.matches){stop();const [p,d]=nextPose(true,last,false);last=p+':'+d;lastPose=p;lastDir=d;morph(p,d,0);return;}
+ play(true);
+});
+function pause(){stop();clearTimeout(touchTimer);button.classList.remove('is-tapped');}
+function resume(){pause();if(reduced.matches){current=target(0,0);last='0:0';lastPose=lastDir=0;draw();}else schedule(random(1000,3500));}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else resume();});
+window.addEventListener('pagehide',pause);window.addEventListener('pageshow',resume);
+if(reduced.addEventListener)reduced.addEventListener('change',resume);else if(reduced.addListener)reduced.addListener(resume);
+draw();schedule(random(2000,6000));
+})();
 </script>
 </body>
 </html>
