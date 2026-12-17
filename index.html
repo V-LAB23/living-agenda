@@ -498,6 +498,11 @@ html[data-access=operator] #nav-add{background-color:var(--brand-ink);color:var(
 @media(max-width:900px){.outgoing-view[data-transition-mode]>.focus-zone{margin-top:0!important}}
 /* #22: identical typography on the static hero and shared visual block. */
 .travel-title.shared-block{padding-bottom:.07em;box-sizing:border-box}
+/* Recovery 76198df: constrain only the carousel title to its existing grid row. */
+.agenda-card>.agenda-card-top{grid-row:1;grid-column:1}
+.agenda-card>h2{grid-row:2;grid-column:1;min-width:0;max-height:100%;min-height:0;align-self:center;overflow:hidden}
+.agenda-card>.card-meta{grid-row:3;grid-column:1}
+.agenda-card>.agenda-card-bottom{grid-row:4;grid-column:1}
 </style>
 </head>
 <body>
@@ -2128,11 +2133,40 @@ async function batchDays(dates,t){const missing=dates.filter(date=>{const c=ui.d
 async function getMonth(month,t){if(!same(t))throw Error('SESSION_EXPIRED');const c=ui.monthCache.get(month);if(c&&Date.now()-c.at<FRESH_MS)return c.rows;const existing=monthPending.get(month);if(existing?.token===t)return existing.promise;const end=shift(monthShift(month,1)+'-01',-1);const promise=rangeRows(month+'-01',end,t).then(rows=>{if(same(t)){ui.monthCache.set(month,{at:Date.now(),rows});while(ui.monthCache.size>4)ui.monthCache.delete(ui.monthCache.keys().next().value);}return rows;}).finally(()=>{if(monthPending.get(month)?.promise===promise)monthPending.delete(month);});monthPending.set(month,{token:t,promise});return promise;}
 function stopMotion(){cancelAnimationFrame(ui.raf);ui.raf=0;ui.vel=0;ui.last=0;}
 function scaleAt(d){d=Math.abs(d);return d<=1?1-.23*d:d<=2?.77-.23*(d-1):.54;}
+// Fit the existing H2 without wrapping it or changing the shared-title animation source.
+const cardTitleFits=new WeakMap();
+function fitCardTitle(card){
+ const title=card.querySelector(':scope > h2');
+ if(!title||!card.clientWidth||!card.clientHeight)return;
+ const cs=getComputedStyle(card),rows=cs.gridTemplateRows.split(/\s+/).map(parseFloat);
+ const budget=rows[1],width=title.clientWidth;
+ if(!Number.isFinite(budget)||budget<=0||!width)return;
+ const key=[width,budget,innerWidth,innerHeight,title.textContent,document.fonts?.status].join('|');
+ if(cardTitleFits.get(card)===key)return;
+ title.style.removeProperty('font-size');title.style.removeProperty('-webkit-line-clamp');
+ const preferred=parseFloat(getComputedStyle(title).fontSize);
+ const minimum=Math.min(preferred,12);
+ const fits=(size,lines)=>{
+  title.style.fontSize=size+'px';title.style.webkitLineClamp='unset';
+  const s=getComputedStyle(title),line=parseFloat(s.lineHeight),pad=parseFloat(s.paddingTop)+parseFloat(s.paddingBottom);
+  return title.scrollHeight<=Math.min(budget,lines*line+pad)+0.5;
+ };
+ let low=minimum,high=preferred,lines=2;
+ if(fits(preferred,2))low=preferred;
+ else if(fits(minimum,2)){for(let i=0;i<9;i++){const mid=(low+high)/2;if(fits(mid,2))low=mid;else high=mid;}}
+ else { // Keep a readable minimum and use ellipsis for exceptionally long titles.
+  lines=budget>=2*minimum*1.23+minimum*.12?2:1;
+ }
+ title.style.fontSize=low+'px';title.style.webkitLineClamp=String(lines);
+ cardTitleFits.set(card,key);
+}
+if(document.fonts?.ready)document.fonts.ready.then(()=>{for(const card of document.querySelectorAll('.agenda-card')){cardTitleFits.delete(card);fitCardTitle(card);}});
 function layout(){
  const stage=$('focus-stage'); if(detailBusy||$('detail-dialog').open||!ui.cards.length||!stage.clientHeight)return;
  const H=stage.clientHeight, mobile=innerWidth<=650, gap=mobile?10:15;
  const h=ui.cards.length===1?Math.max(75,Math.min(mobile?245:300,H-4,H*.82)):Math.max(75,Math.min(mobile?218:255,H-4,Math.max(mobile?174:175,(H-gap*2)/2.54)));
  if(stage.style.getPropertyValue('--focus-h')!==h+'px')stage.style.setProperty('--focus-h',h+'px');
+ for(const card of ui.cards)fitCardTitle(card);
  const group=conflictGroup(ui.focus), groupOn=group.length>1&&group.includes(ui.focus)&&!ui.drag&&!ui.raf;
  const first=groupOn?group[0]:0,last=groupOn?group[group.length-1]:0;
  const span=groupOn?last-first+1:1;
